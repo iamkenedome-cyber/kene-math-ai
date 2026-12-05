@@ -19,12 +19,14 @@
       <form id="signupForm" class="auth-form">
         <label>Your name<input id="signupName" required maxlength="60" placeholder="What should we call you?"></label>
         <label>Email address<input id="signupEmail" type="email" required maxlength="120" placeholder="you@example.com"></label>
+        <label>Password<input id="signupPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+        <label>Confirm password<input id="signupConfirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter your password again"></label>
         <label>Learning level<select id="signupLevel" required><option value="">Choose your level</option><option>Primary 1–6</option><option>JSS 1–3</option><option>SS 1–3</option><option>Advanced / Other</option><option>Teacher</option></select></label>
         <button class="primary-button auth-submit" type="submit">Create my learning space →</button>
       </form>
-      <form id="loginForm" class="auth-form" hidden><label>Email address<input id="loginEmail" type="email" required placeholder="Use the email from this device"></label><button class="primary-button auth-submit" type="submit">Continue to my account →</button></form>
-      <p id="authMessage" class="auth-message" role="status">No email verification needed for this preview.</p>
-      <p class="auth-privacy">This preview saves your profile on this device only. Secure accounts and synced learning records will be added with the backend.</p>
+      <form id="loginForm" class="auth-form" hidden><label>Email address<input id="loginEmail" type="email" required autocomplete="username" placeholder="you@example.com"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Your password"></label><button class="primary-button auth-submit" type="submit">Log in to my account →</button></form>
+      <p id="authMessage" class="auth-message" role="status">Create an account to open your learning space. No email verification required.</p>
+      <p class="auth-privacy">Preview account: saved only in this browser on this device. Do not reuse an important password. Cloud accounts and synced records are not connected yet.</p>
     </div>
   </section>
   <div class="app-shell" id="appShell" hidden>
@@ -48,7 +50,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="free-note"><span class="status-dot"></span><div><strong>Free learning, for now</strong><small>All launch features are free.</small></div></div>
-        <div class="profile-mini"><div class="avatar" id="profileAvatar">K</div><div><strong id="profileName">Learner</strong><small id="profileLevel">Your learning space</small></div></div>
+        <div class="profile-mini"><div class="avatar" id="profileAvatar">K</div><div><strong id="profileName">Learner</strong><small id="profileLevel">Your learning space</small></div></div><button type="button" class="nav-link" id="logoutButton" style="margin-top:10px;width:100%">↪ Log out</button>
       </div>
     </aside>
 
