@@ -8,7 +8,26 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="app-shell">
+
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-photo-wrap"><img src="/children-learning.jpg" alt="Two children learning together on a tablet"></div>
+      <div class="auth-brand">Kene Math AI</div>
+      <h1>Little learners. <span>Big possibilities.</span></h1>
+      <p class="auth-caption">Learn maths online, have fun, solve problems and discover just how brilliant you can be!</p>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" id="signupTab">Create account</button><button type="button" class="auth-tab" id="loginTab">Log in</button></div>
+      <form id="signupForm" class="auth-form">
+        <label>Your name<input id="signupName" required maxlength="60" placeholder="What should we call you?"></label>
+        <label>Email address<input id="signupEmail" type="email" required maxlength="120" placeholder="you@example.com"></label>
+        <label>Learning level<select id="signupLevel" required><option value="">Choose your level</option><option>Primary 1–6</option><option>JSS 1–3</option><option>SS 1–3</option><option>Advanced / Other</option><option>Teacher</option></select></label>
+        <button class="primary-button auth-submit" type="submit">Create my learning space →</button>
+      </form>
+      <form id="loginForm" class="auth-form" hidden><label>Email address<input id="loginEmail" type="email" required placeholder="Use the email from this device"></label><button class="primary-button auth-submit" type="submit">Continue to my account →</button></form>
+      <p id="authMessage" class="auth-message" role="status">No email verification needed for this preview.</p>
+      <p class="auth-privacy">This preview saves your profile on this device only. Secure accounts and synced learning records will be added with the backend.</p>
+    </div>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" aria-label="Kene Math AI home">
         <div class="brand-mark">K<span>∑</span></div>
@@ -29,7 +48,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="free-note"><span class="status-dot"></span><div><strong>Free learning, for now</strong><small>All launch features are free.</small></div></div>
-        <div class="profile-mini"><div class="avatar">K</div><div><strong>Guest learner</strong><small>Exploring Kene Math AI</small></div></div>
+        <div class="profile-mini"><div class="avatar" id="profileAvatar">K</div><div><strong id="profileName">Learner</strong><small id="profileLevel">Your learning space</small></div></div>
       </div>
     </aside>
 
@@ -37,7 +56,7 @@
       <header class="topbar">
         <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
         <div class="breadcrumb">Kene Math AI <span>/</span> <b id="pageCrumb">Dashboard</b></div>
-        <div class="top-actions"><span class="free-pill">✦ Free access</span><button class="icon-button" aria-label="Notifications">♧</button></div>
+        <div class="top-actions"><span class="free-pill">✦ Free access</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">☀️ <span>Light mode</span></button><button class="icon-button" aria-label="Notifications">♧</button></div>
       </header>
 
       <section class="page active-page" id="dashboard">

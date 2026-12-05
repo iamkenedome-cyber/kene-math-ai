@@ -1,25 +1,19 @@
-# Kene Math AI — starter project
+# Kene Math AI
+A KeneTech mathematics learning platform starter.
 
-A mobile-first starter interface for Kene Math AI, a free KeneTech mathematics learning platform.
+## Current frontend
+- Responsive dashboard and learning-section navigation
+- Light/dark theme toggle with device preference persistence
+- Welcome/profile entry page using the supplied children-learning photo
+- Local prototype profile creation and return-by-email flow
 
-## Current contents
-- Responsive dashboard and navigation
-- AI tutor preview interface (not connected to Gemini yet)
-- Learning Centre, Practice Centre, Exam Preparation and Math Laboratory sections
-- Teacher Question Centre feature outline
-- Dark navy, slate blue, electric cyan and soft white theme
+## Important account and privacy limitations
+The current profile flow is a **frontend prototype only**. It stores a learner's name, email and learning level in the browser's local storage on that device. It does not verify email, provide secure authentication, synchronise records between devices, or securely protect private student records. The login-by-email flow is only a local demo and must not be treated as production account security.
 
-## Run locally
-This is a static HTML/CSS/JavaScript project. Open `index.html` in a browser, or deploy the repository to Vercel.
+Before collecting real learner accounts or learning histories, connect a trusted authentication provider and database. Use server-managed sessions, secure password hashing if passwords are introduced, access controls so learners can only access their own records, and appropriate parental/guardian consent and data minimisation for children. Never store plaintext passwords or expose private records in frontend code.
 
-## Deploy to Vercel
-1. Create a GitHub repository and upload the project files.
-2. In Vercel, choose **Add New → Project**.
-3. Import the GitHub repository.
-4. Framework preset: **Other**.
-5. Build command: leave empty.
-6. Output directory: leave as `.` (or leave default if Vercel detects static output).
-7. Deploy.
+## Deploy on Vercel
+This is a static HTML/CSS/JS project. Import the repository into Vercel with Framework Preset `Other`; leave Build Command, Output Directory and Install Command empty for this current structure.
 
-## Important
-The AI, database, authentication, question generation and PDF export are not implemented in this starter. They will be built and tested in later phases. Do not add a Gemini key to browser-side files.
+## Not yet connected
+Gemini AI, persistent cloud database, secure authentication, email delivery, AI question generation, PDF export and cross-device learning history require later backend implementation.
