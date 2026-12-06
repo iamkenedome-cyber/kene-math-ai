@@ -26,7 +26,7 @@
       </form>
       <form id="loginForm" class="auth-form" hidden><label>Email address<input id="loginEmail" type="email" required autocomplete="username" placeholder="you@example.com"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Your password"></label><button class="primary-button auth-submit" type="submit">Log in to my account →</button></form>
       <p id="authMessage" class="auth-message" role="status">Create an account to open your learning space. No email verification required.</p>
-      <p class="auth-privacy">Preview account: saved only in this browser on this device. Do not reuse an important password. Cloud accounts and synced records are not connected yet.</p>
+      <p class="auth-privacy">Secure cloud account powered by Supabase. Your password is handled by Supabase Authentication; your learning records are protected by database access policies.</p>
     </div>
   </section>
   <div class="app-shell" id="appShell" hidden>
@@ -110,6 +110,6 @@
       <footer class="footer"><span>© 2026 Kene Math AI</span><span>A KeneTech product · Turning Ideas into Digital Experiences</span></footer>
     </main>
   </div>
-  <script src="/app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

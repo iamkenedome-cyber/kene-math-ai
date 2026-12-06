@@ -1,19 +1,38 @@
 # Kene Math AI
-A KeneTech mathematics learning platform starter.
+A KeneTech mathematics learning platform, built as a mobile-first static website.
 
-## Current frontend
-- Responsive dashboard and learning-section navigation
-- Light/dark theme toggle with device preference persistence
-- Welcome/profile entry page using the supplied children-learning photo
-- Local prototype profile creation and return-by-email flow
+## Supabase connection included
+- Supabase Auth signup and login using email + password.
+- No email verification flow (the Supabase Email provider's **Confirm email** setting must remain OFF).
+- Session persistence and automatic session restoration after refresh.
+- Secure sign-out.
+- Learner profile retrieval from `public.profiles`.
+- Helpers for saving and retrieving learner progress in `public.learning_records`.
+- The frontend uses only the Supabase project URL and publishable key. Never add a `service_role` or secret key to browser code.
 
-## Important account and privacy limitations
-The current profile flow is a **frontend prototype only**. It stores a learner's name, email and learning level in the browser's local storage on that device. It does not verify email, provide secure authentication, synchronise records between devices, or securely protect private student records. The login-by-email flow is only a local demo and must not be treated as production account security.
+## Required Supabase database setup
+The project expects these tables and policies to exist:
 
-Before collecting real learner accounts or learning histories, connect a trusted authentication provider and database. Use server-managed sessions, secure password hashing if passwords are introduced, access controls so learners can only access their own records, and appropriate parental/guardian consent and data minimisation for children. Never store plaintext passwords or expose private records in frontend code.
+### `profiles`
+- `id uuid` primary key referencing `auth.users(id)`
+- `full_name text`, `email text`, `education_level text`, `class_level text`, `created_at timestamptz`
+- RLS enabled; authenticated users may select/update only the row where `auth.uid() = id`.
+- A signup trigger should create a profile from auth user metadata. If no profile exists, the frontend attempts a one-time insert for that signed-in user.
+
+### `learning_records`
+- `id uuid` primary key, `user_id uuid` referencing `auth.users(id)`, `record_type text`, `topic text`, `score numeric`, `total numeric`, `details jsonb`, `created_at timestamptz`
+- RLS enabled; authenticated users may select/insert/update/delete only rows where `auth.uid() = user_id`.
+
+The SQL previously supplied during setup creates these tables, RLS policies, grants, and profile trigger. Do not rerun it blindly if the tables already exist. Verify the policies are present in Supabase Table Editor first.
+
+## Frontend configuration
+`supabase-config.js` contains the Supabase project URL and publishable key. A publishable key is designed for browser use, but it is safe only when RLS is enabled and correctly configured. Do not put database passwords, `service_role` keys, or other secret keys in this repository.
 
 ## Deploy on Vercel
-This is a static HTML/CSS/JS project. Import the repository into Vercel with Framework Preset `Other`; leave Build Command, Output Directory and Install Command empty for this current structure.
+This is a static HTML/CSS/JavaScript project. Import the GitHub repository into Vercel with Framework Preset `Other`; leave Build Command, Output Directory and Install Command empty. Commit/push all files in this folder to the repository root (including `supabase-config.js`).
 
-## Not yet connected
-Gemini AI, persistent cloud database, secure authentication, email delivery, AI question generation, PDF export and cross-device learning history require later backend implementation.
+## Current feature boundaries
+The supplied interface includes Dashboard, AI Tutor, Learning Centre, Practice Centre, Exam Preparation, Math Laboratory and Teacher Question Centre sections. This update connects accounts and learner-record storage; it does **not** implement the Gemini tutor, full lessons/question banks, exam engine, calculators/graphing tools, teacher paper builder or PDF export. Those need separate development. No Gemini API key is included in this ZIP.
+
+## Child privacy
+Collect only information needed to operate the learner account. Keep RLS enabled, do not expose private learner records publicly, and obtain appropriate parent/guardian consent where required for children.
