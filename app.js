@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -228,6 +227,139 @@
     switchTab("login");
   });
 
+  // Gemini-powered tutor. The API key remains server-side in Vercel.
+  const chatForm = $("chatForm");
+  const chatInput = $("chatInput");
+  const chatMessages = $("chatMessages");
+  let tutorMode = "Explain it simply";
+  const tutorHistory = [];
+
+  document.querySelectorAll(".mode").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".mode").forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      tutorMode = button.textContent.replace(/^[^A-Za-z]+/, "").trim();
+      chatInput.placeholder = tutorMode === "Give me a hint"
+        ? "Ask for a hint..."
+        : "Type a maths question...";
+    });
+  });
+
+  function addUserMessage(text) {
+    const bubble = document.createElement("div");
+    bubble.className = "user-message";
+    bubble.textContent = text;
+    chatMessages.appendChild(bubble);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function addTutorMessage(text, isError = false) {
+    const bubble = document.createElement("div");
+    bubble.className = "assistant-message";
+
+    const image = document.createElement("img");
+    image.className = "message-photo";
+    image.src = "/kenedome-founder.jpg";
+    image.alt = "";
+
+    const content = document.createElement("div");
+    content.className = "response-content";
+
+    const paragraphs = String(text).split(/\n{2,}/);
+    paragraphs.forEach(part => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = part;
+      content.appendChild(paragraph);
+    });
+
+    if (isError) content.style.color = "#ff9999";
+
+    bubble.append(image, content);
+    chatMessages.appendChild(bubble);
+
+    if (window.renderMathInElement) {
+      try {
+        renderMathInElement(content, {
+          delimiters: [
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$$", right: "$$", display: true },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (_) {}
+    }
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  chatForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+    if (!message) return;
+
+    const button = chatForm.querySelector("button[type=submit]");
+    const original = button.textContent;
+
+    button.disabled = true;
+    button.textContent = "…";
+    addUserMessage(message);
+    chatInput.value = "";
+
+    try {
+      const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        throw new Error("Please log in again to use the AI tutor.");
+      }
+
+      const profileLevel = $("profileLevel").textContent || "Learner";
+
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${sessionData.session.access_token}`
+        },
+        body: JSON.stringify({
+          message,
+          level: profileLevel,
+          mode: tutorMode,
+          history: tutorHistory
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "The tutor could not answer. Please try again.");
+      }
+
+      tutorHistory.push(
+        { role: "user", text: message },
+        { role: "model", text: result.answer }
+      );
+
+      if (tutorHistory.length > 12) {
+        tutorHistory.splice(0, tutorHistory.length - 12);
+      }
+
+      addTutorMessage(result.answer);
+    } catch (error) {
+      addTutorMessage(
+        error.message || "Connection problem. Please try again.",
+        true
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = original;
+      chatInput.focus();
+    }
+  });
+
   async function restoreSession() {
     const { data, error } = await supabaseClient.auth.getSession();
 
@@ -257,4 +389,3 @@
 
   restoreSession();
 })();
-                               
