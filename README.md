@@ -36,3 +36,11 @@ The supplied interface includes Dashboard, AI Tutor, Learning Centre, Practice C
 
 ## Child privacy
 Collect only information needed to operate the learner account. Keep RLS enabled, do not expose private learner records publicly, and obtain appropriate parent/guardian consent where required for children.
+
+
+## Authentication troubleshooting update
+The app now loads the Supabase client dynamically and displays a startup error if the CDN/module cannot load. Signup and login forms prevent accidental page reloads while the client initializes.
+
+
+## Authentication loading fix
+The Supabase browser SDK is loaded before the application script using the official jsDelivr UMD build. The signup/login tabs initialize independently of the SDK so they remain clickable even if the CDN is unavailable. Public project URL and publishable key are configured in `supabase-config.js`; do not place a service-role or secret key in frontend files.
