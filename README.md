@@ -44,3 +44,11 @@ The app now loads the Supabase client dynamically and displays a startup error i
 
 ## Authentication loading fix
 The Supabase browser SDK is loaded before the application script using the official jsDelivr UMD build. The signup/login tabs initialize independently of the SDK so they remain clickable even if the CDN is unavailable. Public project URL and publishable key are configured in `supabase-config.js`; do not place a service-role or secret key in frontend files.
+
+
+## Gemini AI tutor (Vercel)
+The tutor uses the Vercel serverless function at `/api/chat` and keeps `GEMINI_API_KEY` server-side. Configure these Vercel environment variables for Production, Preview and Development:
+- `GEMINI_API_KEY`: your Google AI Studio key (secret; never commit it)
+- `SUPABASE_URL`: same project URL used by the frontend
+- `SUPABASE_ANON_KEY`: Supabase publishable/anon key (not service role)
+Redeploy after changing environment variables. The API verifies the Supabase access token before forwarding prompts to Gemini. The browser uses KaTeX to render LaTeX math. This requires Vercel's Node.js serverless-function support; deploy the repository root containing `api/chat.js`.

@@ -30,3 +30,20 @@ body[data-theme="light"] .footer{border-color:var(--line);color:#60748b}
 
 /* Welcome and local profile entry */
 [hidden]{display:none!important}.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 0,#12344a 0,#07101f 58%)}.auth-card{width:min(100%,470px);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 70px #0005;text-align:center}.auth-photo-wrap{height:205px;overflow:hidden;border-radius:15px;margin-bottom:20px}.auth-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 42%}.auth-brand{font-size:25px;font-weight:850;letter-spacing:-.8px}.auth-card h1{font-size:21px;margin:9px 0}.auth-card h1 span{color:var(--cyan)}.auth-caption{font-size:12px;color:var(--muted);line-height:1.65;margin:0 auto 18px;max-width:350px}.auth-tabs{display:flex;gap:7px;background:var(--bg);padding:5px;border-radius:11px;margin:16px 0}.auth-tab{flex:1;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:8px;font-size:12px}.auth-tab.active{background:var(--panel2);color:var(--cyan)}.auth-form{text-align:left;display:grid;gap:12px}.auth-form label{font-size:11px;color:var(--muted);display:grid;gap:6px}.auth-form input,.auth-form select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--white);font:inherit;font-size:12px}.auth-submit{width:100%;margin-top:4px}.auth-message{font-size:11px;color:var(--cyan);min-height:17px;margin:13px 0 5px}.auth-privacy{font-size:9px;color:var(--muted);line-height:1.6;margin:0 auto;max-width:380px}body[data-theme="light"] .auth-screen{background:radial-gradient(circle at 50% 0,#d8f4f6 0,#f3f7fc 65%)}@media(max-width:480px){.auth-card{padding:16px}.auth-photo-wrap{height:180px}}
+
+/* Kene Math AI tutor and founder additions */
+.tutor-photo{object-fit:cover;border-radius:50%;width:42px;height:42px;border:2px solid var(--cyan);background:#102b40}
+.message-photo{width:28px;height:28px;object-fit:cover;border-radius:50%;flex-shrink:0}
+.chat-messages{display:flex;flex-direction:column;gap:12px}
+.user-message{align-self:flex-end;max-width:85%;background:#123a4b;border:1px solid #1a6579;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-message{max-width:95%;white-space:normal;overflow-wrap:anywhere}
+.assistant-message .response-content{min-width:0;flex:1}
+.assistant-message .response-content p{margin:0 0 9px;color:#c3d2e1;white-space:pre-wrap}
+.assistant-message .response-content p:last-child{margin-bottom:0}
+.assistant-message .katex-display{overflow-x:auto;overflow-y:hidden;padding:5px 0}
+.chat-form button:disabled{opacity:.55;cursor:wait}
+.mode{cursor:pointer}
+.founder-card{display:flex;align-items:center;gap:22px;margin:28px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.founder-card>img{width:112px;height:112px;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid var(--cyan);flex-shrink:0}
+.founder-card h2{margin:0 0 8px;font-size:21px}.founder-card h3{margin:15px 0 5px;font-size:14px}.founder-card h3 span{color:var(--cyan);font-weight:500}.founder-card p:not(.eyebrow){font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+@media(max-width:520px){.founder-card{align-items:flex-start;gap:13px;padding:15px}.founder-card>img{width:72px;height:72px}.founder-card h2{font-size:18px}}

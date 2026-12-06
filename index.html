@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#07101f">
   <title>Kene Math AI | Learn. Explore. Master Mathematics.</title>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 </head>
 <body>
 
@@ -84,13 +85,13 @@
 
       <section class="page" id="tutor">
         <div class="page-heading"><p class="eyebrow">YOUR STUDY PARTNER</p><h1>AI Math <span>Tutor</span></h1><p class="muted">Ask a question and choose how you want it explained.</p></div>
-        <div class="notice"><b>Setup stage:</b> The tutor interface is ready for development. The secure Gemini connection will be added in a later step; no API key belongs in this page.</div>
+        <div class="notice"><b>Learning with Kene Math AI:</b> Ask in English. Your tutor explains step by step and formats fractions, powers and roots clearly.</div>
         <div class="tutor-layout">
           <div class="chat-panel">
-            <div class="chat-top"><div class="bot-avatar">✳</div><div><strong>Kene Math Tutor</strong><small><i class="status-dot"></i> Learning assistant interface</small></div><span class="tag">PREVIEW</span></div>
+            <div class="chat-top"><img class="bot-avatar tutor-photo" src="/kenedome-founder.jpg" alt="Kenedome, Kene Math AI tutor"><div><strong>Kene Math Tutor</strong><small><i class="status-dot"></i> Your AI study partner</small></div><span class="tag">GEMINI</span></div>
             <div class="chat-messages" id="chatMessages"><div class="assistant-message"><span class="message-icon">✳</span><div><b>Hello, learner!</b><p>I'm your mathematics study partner. When the AI connection is enabled, you’ll be able to ask questions and receive step-by-step explanations here.</p></div></div></div>
             <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Type a maths question..." autocomplete="off"><button class="send-button" type="submit" aria-label="Send message">↑</button></form>
-            <p class="tiny muted">Preview only — AI responses are not connected yet.</p>
+            <p class="tiny muted">Please avoid sharing personal information. AI answers can occasionally contain mistakes; check important work.</p>
           </div>
           <div class="mode-panel"><h3>How should I help?</h3><button class="mode active">✦ Explain it simply</button><button class="mode">▤ Solve step by step</button><button class="mode">◎ Give me a hint</button><button class="mode">✓ Check my working</button></div>
         </div>
@@ -107,11 +108,14 @@
         <div class="teacher-steps"><div class="teacher-step"><span>01</span><b>Choose a topic</b><small>Select level, class and topic.</small></div><div class="teacher-step"><span>02</span><b>Build a question bank</b><small>Add your own questions or generate them with AI.</small></div><div class="teacher-step"><span>03</span><b>Prepare a paper</b><small>Mix easy, medium and hard questions.</small></div><div class="teacher-step"><span>04</span><b>Print or save</b><small>Preview and export a clean PDF.</small></div></div>
         <div class="notice">The teacher workspace is included in the build plan. Question storage, AI generation and PDF printing will be implemented in the teacher-centre development phase.</div>
       </section>
+      <section class="founder-card"><img src="/kenedome-founder.jpg" alt="Kenedome, Founder of KeneTech"><div><p class="eyebrow">ABOUT THE BRAND</p><h2>KeneTech</h2><p>KeneTech is a technology brand focused on creating practical, accessible digital experiences that help people learn, grow and make everyday life easier.</p><h3>Kenedome <span>· Founder</span></h3><p>Kenedome founded KeneTech with a passion for technology, creativity and accessible learning. KENE MATH AI brings that vision to mathematics education—helping learners build confidence through clear explanations and useful digital tools.</p></div></section>
       <footer class="footer"><span>© 2026 Kene Math AI</span><span>A KeneTech product · Turning Ideas into Digital Experiences</span></footer>
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/supabase-config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>
