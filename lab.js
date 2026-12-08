@@ -113,3 +113,4 @@
     $("eqGo").addEventListener("click", () => run("eqOut", () => ($("eqMode").value === "linear" ? linear : quadratic)(num("ea"), num("eb"), num("ec"))));
   });
 })();
+        
