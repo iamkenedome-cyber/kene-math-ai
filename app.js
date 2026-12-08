@@ -138,11 +138,12 @@
 
   const config = window.KENE_SUPABASE_CONFIG;
 
-  if (!window.supabase || !config?.url || !config?.publishableKey) {
-    showMessage(
-      "The login service configuration is missing. Please check the Supabase files.",
-      true
-    );
+  if (!window.supabase) {
+    showMessage("The login library could not load. Check your internet connection and refresh the page.", true);
+    return;
+  }
+  if (!config?.url || !config?.publishableKey) {
+    showMessage("The Supabase settings are missing. Check supabase-config.js.", true);
     return;
   }
 
@@ -604,7 +605,4 @@
 
   pStart.addEventListener("click", async () => {
     if (!pClass.value || !pTopic.value) {
-      quizArea.textContent = "Please choose a class and a topic.";
-      return;
-    }
-    pStart.disabled = true;
+      quizAre
