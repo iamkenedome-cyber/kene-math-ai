@@ -606,3 +606,215 @@
   pStart.addEventListener("click", async () => {
     if (!pClass.value || !pTopic.value) {
       quizAre
+
+    
+  function renderQuiz(questions) {
+    quizArea.textContent = "";
+    const form = document.createElement("form");
+    questions.forEach((q, i) => {
+      const box = document.createElement("fieldset");
+      box.className = "quiz-q";
+      const legend = document.createElement("legend");
+      legend.textContent = `${i + 1}. ${q.question}`;
+      box.appendChild(legend);
+      q.options.forEach((opt, j) => {
+        const label = document.createElement("label");
+        label.className = "quiz-opt";
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q" + i;
+        input.value = String(j);
+        label.append(input, " " + opt);
+        box.appendChild(label);
+      });
+      const fb = document.createElement("div");
+      fb.className = "quiz-fb";
+      box.appendChild(fb);
+      form.appendChild(box);
+    });
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "primary-button";
+    submit.textContent = "Check my answers";
+    form.appendChild(submit);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      markQuiz(form, questions, submit);
+    });
+    quizArea.appendChild(form);
+    mathRender(quizArea);
+  }
+
+  function markQuiz(form, questions, submit) {
+    const fbs = form.querySelectorAll(".quiz-fb");
+    let score = 0;
+    const wrong = [];
+    const answers = [];
+    questions.forEach((q, i) => {
+      const picked = form.querySelector(`input[name="q${i}"]:checked`);
+      const pick = picked ? Number(picked.value) : -1;
+      const ok = pick === q.answer;
+      if (ok) score++; else wrong.push(q);
+      answers.push({ question: q.question, pick, answer: q.answer, correct: ok });
+      fbs[i].className = "quiz-fb " + (ok ? "ok" : "bad");
+      fbs[i].textContent = (ok ? "Correct. " : pick < 0 ? "No answer chosen. " : "Not quite. ") +
+        `Answer: ${q.options[q.answer]}. ${q.explanation}`;
+    });
+    stopTimer();
+    form.querySelectorAll("input").forEach(input => { input.disabled = true; });
+    submit.remove();
+    const summary = document.createElement("div");
+    summary.className = "quiz-score";
+    summary.textContent = `Score: ${score} / ${questions.length} (${Math.round((score / questions.length) * 100)}%)`;
+    const actions = document.createElement("div");
+    actions.className = "quiz-actions";
+    if (wrong.length) {
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "primary-button";
+      retry.textContent = "Retry incorrect questions";
+      retry.addEventListener("click", () => renderQuiz(wrong));
+      actions.appendChild(retry);
+    }
+    form.append(summary, actions);
+    mathRender(form);
+    savePractice(score, questions.length, answers);
+  }
+
+  async function savePractice(score, total, answers) {
+    try {
+      if (!quizMeta) return;
+      await supabaseClient.from("practice_attempts").insert({
+        class_level: quizMeta.cls, topic: quizMeta.topic, difficulty: quizMeta.difficulty, score, total, answers
+      });
+      loadPractice();
+    } catch (_) {}
+  }
+
+  async function loadPractice() {
+    if (!supabaseClient) return;
+    const { data, error } = await supabaseClient.from("practice_attempts")
+      .select("created_at,class_level,topic,difficulty,score,total").order("created_at", { ascending: false }).limit(200);
+    pHistory.textContent = "";
+    if (error) { pHistory.textContent = "Your practice history is unavailable right now."; return; }
+    if (!data.length) { pHistory.textContent = "No attempts yet. Start a practice set above."; renderDash([]); return; }
+    const recent = data.slice(0, 10);
+    renderDash(data);
+    const sum = recent.reduce((a, r) => a + r.score, 0);
+    const tot = recent.reduce((a, r) => a + r.total, 0);
+    const avg = document.createElement("p");
+    avg.className = "muted";
+    avg.textContent = `Accuracy over your last ${recent.length} attempts: ${Math.round((sum / tot) * 100)}%`;
+    pHistory.appendChild(avg);
+    recent.forEach(r => {
+      const row = document.createElement("div");
+      row.className = "attempt-row";
+      const left = document.createElement("span");
+      left.textContent = `${r.topic} · ${r.class_level} · ${r.difficulty}`;
+      const right = document.createElement("b");
+      right.textContent = `${r.score}/${r.total}`;
+      row.append(left, right);
+      pHistory.appendChild(row);
+    });
+  }
+
+  document.querySelectorAll(".exam-card").forEach(card => {
+    const go = () => {
+      $("practiceTimed").checked = true;
+      if (["WAEC", "NECO", "JAMB"].includes(card.querySelector("b").textContent) && curriculum["SS 3"]) {
+        pClass.value = "SS 3";
+        pClass.dispatchEvent(new Event("change"));
+      }
+      navigate("practice");
+    };
+    card.addEventListener("click", go);
+    card.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  });
+
+  // Dashboard: everything below is computed from the learner's saved attempts
+  function renderDash(rows) {
+    const el = $("dashStats");
+    el.textContent = "";
+    if (!rows.length) {
+      el.innerHTML = '<p class="muted">No practice yet. Complete a practice set and your real progress will appear here.</p>';
+      return;
+    }
+    const answered = rows.reduce((a, r) => a + r.total, 0);
+    const correct = rows.reduce((a, r) => a + r.score, 0);
+    const days = new Set(rows.map(r => r.created_at.slice(0, 10)));
+    let streak = 0;
+    const day = new Date();
+    if (!days.has(day.toISOString().slice(0, 10))) day.setDate(day.getDate() - 1);
+    while (days.has(day.toISOString().slice(0, 10))) { streak++; day.setDate(day.getDate() - 1); }
+    const xp = correct * 10 + rows.length * 5;
+    const stats = [["Practice sets", rows.length], ["Questions answered", answered], ["Correct answers", correct],
+      ["Average score", Math.round((correct / answered) * 100) + "%"], ["Day streak", streak], ["XP", `${xp} · Level ${Math.floor(xp / 100) + 1}`]];
+    const grid = document.createElement("div");
+    grid.className = "stat-grid";
+    stats.forEach(([label, value]) => {
+      const box = document.createElement("div");
+      box.className = "stat";
+      const b = document.createElement("b");
+      b.textContent = value;
+      const sp = document.createElement("span");
+      sp.textContent = label;
+      box.append(b, sp);
+      grid.appendChild(box);
+    });
+    el.appendChild(grid);
+    const topics = {};
+    rows.forEach(r => { const t = topics[r.topic] || (topics[r.topic] = { s: 0, t: 0 }); t.s += r.score; t.t += r.total; });
+    const ranked = Object.entries(topics).filter(([, v]) => v.t >= 5).map(([k, v]) => [k, v.s / v.t]).sort((a, b) => b[1] - a[1]);
+    const line = (label, items) => {
+      const p = document.createElement("p");
+      p.className = "dash-line";
+      p.textContent = label + (items.length ? items.map(([k, v]) => `${k} (${Math.round(v * 100)}%)`).join(", ") : "Not enough practice yet (needs 5 or more questions on a topic).");
+      el.appendChild(p);
+    };
+    line("Strongest topics: ", ranked.slice(0, 2));
+    line("Needs more practice: ", ranked.slice(-2).filter(([, v]) => v < 0.7).reverse());
+    const earned = [[rows.length >= 1, "First practice set"], [rows.some(r => r.score === r.total), "Perfect score"],
+      [correct >= 50, "50 correct answers"], [streak >= 3, "3-day streak"], [rows.length >= 10, "10 practice sets"]].filter(x => x[0]);
+    const wrap = document.createElement("div");
+    earned.forEach(([, name]) => { const s = document.createElement("span"); s.className = "badge"; s.textContent = "★ " + name; wrap.appendChild(s); });
+    el.appendChild(wrap);
+  }
+
+  async function restoreSession() {
+    if (recoveryMode) { showForm("recovery"); showMessage("Choose a new password."); return; }
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) {
+      showMessage(error.message, true);
+      return;
+    }
+
+    if (data.session) {
+      const user = data.session.user;
+
+      const { data: profile } = await supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      openLearningSpace(user, profile || {});
+    }
+  }
+
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      recoveryMode = true;
+      showAuth();
+      showForm("recovery");
+      showMessage("Choose a new password.");
+      return;
+    }
+    if (event === "SIGNED_OUT" || !session) {
+      showAuth();
+    }
+  });
+
+  restoreSession();
+})();
+      
