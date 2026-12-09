@@ -1,0 +1,217 @@
+{
+ "status": "DRAFT: AI-drafted outline from general knowledge. NOT verified against NERDC. Term placement is a suggestion only.",
+ "classes": {
+  "Primary 2": {
+   "First Term": [
+    "Whole numbers up to 99",
+    "Addition and subtraction of 2-digit numbers",
+    "Fractions: halves and quarters",
+    "Money"
+   ],
+   "Second Term": [
+    "Multiplication as repeated addition",
+    "Division as equal sharing",
+    "Length",
+    "Two dimensional shapes"
+   ],
+   "Third Term": [
+    "Time: days, weeks and months",
+    "Weight",
+    "Capacity",
+    "Data collection and tally"
+   ]
+  },
+  "Primary 3": {
+   "First Term": [
+    "Whole numbers up to 999 and place value",
+    "Addition and subtraction with regrouping",
+    "Multiplication tables",
+    "Fractions and equivalent fractions"
+   ],
+   "Second Term": [
+    "Division",
+    "Money problems",
+    "Length and perimeter",
+    "Open sentences"
+   ],
+   "Third Term": [
+    "Telling time",
+    "Weight and capacity",
+    "Angles and shapes",
+    "Pictograms"
+   ]
+  },
+  "Primary 4": {
+   "First Term": [
+    "Whole numbers to 1,000,000",
+    "Roman numerals",
+    "Addition and subtraction of large numbers",
+    "Factors and multiples"
+   ],
+   "Second Term": [
+    "Multiplication and division",
+    "Proper and improper fractions",
+    "Introduction to decimals",
+    "Open sentences and simple equations"
+   ],
+   "Third Term": [
+    "Perimeter and area",
+    "Time and money",
+    "Plane shapes and angles",
+    "Bar graphs"
+   ]
+  },
+  "Primary 5": {
+   "First Term": [
+    "Place value and large numbers",
+    "LCM and HCF",
+    "Operations on fractions"
+   ],
+   "Second Term": [
+    "Decimals",
+    "Percentages",
+    "Simple equations"
+   ],
+   "Third Term": [
+    "Area and perimeter",
+    "Volume and capacity",
+    "Angles and triangles",
+    "Averages and data"
+   ]
+  },
+  "Primary 6": {
+   "First Term": [
+    "Whole numbers and estimation",
+    "Fractions and decimals",
+    "Percentages"
+   ],
+   "Second Term": [
+    "Ratio and proportion",
+    "Profit, loss and simple interest",
+    "Simple algebra"
+   ],
+   "Third Term": [
+    "Circles and solid shapes",
+    "Area and volume",
+    "Mean and statistics"
+   ]
+  },
+  "JSS 1": {
+   "First Term": [
+    "Whole numbers and place value",
+    "Number bases",
+    "LCM and HCF",
+    "Fractions"
+   ],
+   "Second Term": [
+    "Decimals and approximation",
+    "Algebraic expressions",
+    "Simple equations",
+    "Lines and angles"
+   ],
+   "Third Term": [
+    "Percentages",
+    "Ratio and rates",
+    "Plane shapes",
+    "Data presentation"
+   ]
+  },
+  "JSS 2": {
+   "First Term": [
+    "Directed numbers",
+    "Indices",
+    "Algebraic simplification",
+    "Linear equations"
+   ],
+   "Second Term": [
+    "Ratio, rate and proportion",
+    "Percentage applications",
+    "Angles in polygons",
+    "Congruence"
+   ],
+   "Third Term": [
+    "Bearings",
+    "Pythagoras theorem",
+    "Area and volume",
+    "Statistics: mean, median, mode"
+   ]
+  },
+  "JSS 3": {
+   "First Term": [
+    "Factorisation",
+    "Quadratic equations",
+    "Variation",
+    "Standard form"
+   ],
+   "Second Term": [
+    "Graphs of linear equations",
+    "Simultaneous equations",
+    "Trigonometric ratios",
+    "Pythagoras applications"
+   ],
+   "Third Term": [
+    "Surface area and volume",
+    "Probability",
+    "Statistics",
+    "Revision for BECE"
+   ]
+  },
+  "SS 1": {
+   "First Term": [
+    "Number bases",
+    "Modular arithmetic",
+    "Indices and logarithms",
+    "Sets"
+   ],
+   "Second Term": [
+    "Surds",
+    "Simple equations and variation",
+    "Quadratic equations",
+    "Logical reasoning"
+   ],
+   "Third Term": [
+    "Constructions",
+    "Trigonometric ratios",
+    "Mensuration",
+    "Data presentation"
+   ]
+  },
+  "SS 2": {
+   "First Term": [
+    "Sequences and series",
+    "Quadratic functions and graphs",
+    "Inequalities",
+    "Logarithms applications"
+   ],
+   "Second Term": [
+    "Coordinate geometry",
+    "Trigonometry",
+    "Circle geometry",
+    "Mensuration"
+   ],
+   "Third Term": [
+    "Statistics",
+    "Probability",
+    "Variation applications",
+    "Revision"
+   ]
+  },
+  "SS 3": {
+   "First Term": [
+    "Matrices and determinants",
+    "Vectors",
+    "Circle theorems"
+   ],
+   "Second Term": [
+    "Statistics: dispersion",
+    "Probability",
+    "Introduction to differentiation"
+   ],
+   "Third Term": [
+    "WAEC and NECO revision",
+    "JAMB revision",
+    "Past-style practice"
+   ]
+  }
+ }
+}
