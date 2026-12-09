@@ -6,6 +6,26 @@ const MODES = {
   "Check my working": "Read the learner's working line by line, praise what is correct, find the first mistake, explain why it is wrong and show the correction.",
   "Give me a hint": "Give a hint that nudges the learner toward the next step without revealing the final answer."
 };
+const MODELS = [process.env.GEMINI_MODEL, "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"].filter(Boolean);
+async function callGemini(apiKey, payload) {
+  let last = { ok: false, status: 502, data: {} };
+  for (const model of MODELS) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok) return { ok: true, status: 200, data };
+      console.error("Gemini error", model, r.status, data?.error?.message);
+      last = { ok: false, status: r.status, data };
+    } catch (e) {
+      console.error("Gemini fetch failed", model, e.message);
+    }
+  }
+  return last;
+}
 const hits = new Map();
 function limited(id) {
   const now = Date.now();
@@ -46,16 +66,10 @@ export default async function handler(req, res) {
 
     const system = `You are Kene Math AI, a patient, encouraging mathematics tutor following the Nigerian school curriculum. Communicate ONLY in clear, natural English. Adapt vocabulary to the learner level: ${level}. Current help mode: ${mode}. Mode instructions: ${MODES[mode]} Teach rather than merely give answers. Be gentle with mistakes. Use familiar Nigerian examples (naira, markets, transport, school) when helpful. Format mathematics using LaTeX delimiters: inline \\( ... \\) and display \\[ ... \\]. Use \\frac{a}{b}, x^{2}, \\sqrt{x}. Explain unfamiliar notation in plain English. Use **bold** sparingly for key terms. Do not wrap the whole response in code fences. Check every calculation before answering; if uncertain, say so.`;
     const contents = [...history, { role: "user", parts: [{ text: question }] }];
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { temperature: 0.35, maxOutputTokens: 1800 } })
-    });
-    const data = await response.json();
-    if (!response.ok) {
-      console.error("Gemini error:", data?.error?.message);
-      if (response.status === 429) return res.status(429).json({ error: "The tutor is very busy right now. Please try again in a minute." });
-      return res.status(502).json({ error: "The AI tutor could not answer right now. Please try again." });
+    const { ok, status, data } = await callGemini(apiKey, { systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { maxOutputTokens: 4096 } });
+    if (!ok) {
+      if (status === 429) return res.status(429).json({ error: "The tutor is very busy right now. Please try again in a minute." });
+      return res.status(502).json({ error: `The AI tutor could not answer right now (error ${status}). Please try again.` });
     }
     const answer = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim();
     if (!answer) return res.status(502).json({ error: "The tutor returned an empty response. Please try again." });
@@ -63,4 +77,4 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(500).json({ error: "The AI tutor could not connect. Please try again shortly." });
   }
-      }
+  }
