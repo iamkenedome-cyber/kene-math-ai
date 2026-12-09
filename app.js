@@ -101,6 +101,7 @@
     const sidebar = $("sidebar");
     const menuButton = $("menuButton");
     sidebar.classList.remove("open");
+    document.body.classList.remove("menu-open");
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Open menu");
   }
@@ -109,20 +110,31 @@
     const sidebar = $("sidebar");
     const menuButton = $("menuButton");
     const isOpen = sidebar.classList.toggle("open");
+    document.body.classList.toggle("menu-open", isOpen);
     menuButton.setAttribute("aria-expanded", String(isOpen));
     menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   });
+
+  $("sidebarClose").addEventListener("click", closeMobileMenu);
+  $("menuOverlay").addEventListener("click", closeMobileMenu);
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMobileMenu();
   });
 
+  // Theme button shows a sun in dark mode (click for light) and a moon in light mode (click for dark)
+  function setThemeButton(isLight) {
+    const sun = '<svg class="ti" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    const moon = '<svg class="ti" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+    $("themeToggle").innerHTML = isLight
+      ? moon + '<span class="tl">Dark mode</span>'
+      : sun + '<span class="tl">Light mode</span>';
+  }
+
   $("themeToggle").addEventListener("click", () => {
     const light = document.body.dataset.theme !== "light";
     document.body.dataset.theme = light ? "light" : "dark";
-    $("themeToggle").innerHTML = light
-      ? "🌙 <span>Dark mode</span>"
-      : "☀️ <span>Light mode</span>";
+    setThemeButton(light);
 
     $("themeToggle").setAttribute(
       "aria-label",
@@ -134,7 +146,7 @@
 
   if (localStorage.getItem("kene-theme") === "light") {
     document.body.dataset.theme = "light";
-    $("themeToggle").innerHTML = "🌙 <span>Dark mode</span>";
+    setThemeButton(true);
   }
 
   const config = window.KENE_SUPABASE_CONFIG;
@@ -322,6 +334,170 @@
     bubble.textContent = text;
     chatMessages.appendChild(bubble);
     chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function addTutorMessage(text, isError = false) {
+    const bubble = document.createElement("div");
+    bubble.className = "assistant-message";
+
+    const image = document.createElement("img");
+    image.className = "message-photo";
+    image.src = "/kenedome-founder.jpg";
+    image.alt = "";
+
+    const content = document.createElement("div");
+    content.className = "response-content";
+
+    const paragraphs = String(text).split(/\n{2,}/);
+    paragraphs.forEach(part => {
+      const paragraph = document.createElement("p");
+      part.split(/\*\*(.+?)\*\*/g).forEach((chunk, i) => {
+        if (i % 2) {
+          const b = document.createElement("strong");
+          b.textContent = chunk;
+          paragraph.appendChild(b);
+        } else paragraph.appendChild(document.createTextNode(chunk));
+      });
+      content.appendChild(paragraph);
+    });
+
+    if (isError) content.style.color = "#ff9999";
+
+    bubble.append(image, content);
+    chatMessages.appendChild(bubble);
+
+    if (window.renderMathInElement) {
+      try {
+        renderMathInElement(content, {
+          delimiters: [
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$$", right: "$$", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (_) {}
+    }
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  chatForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+    if (!message) return;
+
+    const button = chatForm.querySelector("button[type=submit]");
+    const original = button.textContent;
+
+    button.disabled = true;
+    button.textContent = "…";
+    addUserMessage(message);
+    chatInput.value = "";
+
+    const typing = document.createElement("div");
+    typing.className = "assistant-message typing-message";
+    typing.innerHTML = '<img class="message-photo" src="/kenedome-founder.jpg" alt=""><div class="typing-content"><b>Kene AI is thinking</b><span class="typing-dots"><i></i><i></i><i></i></span><small>Preparing your explanation…</small></div>';
+    chatMessages.appendChild(typing);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    try {
+      const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        throw new Error("Please log in again to use the AI tutor.");
+      }
+
+      const profileLevel = $("profileLevel").textContent || "Learner";
+
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${sessionData.session.access_token}`
+        },
+        body: JSON.stringify({
+          message,
+          level: profileLevel,
+          mode: tutorMode,
+          history: tutorHistory.slice(-8)
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "The tutor could not answer. Please try again.");
+      }
+
+      tutorHistory.push(
+        { role: "user", text: message },
+        { role: "model", text: result.answer }
+      );
+
+      if (tutorHistory.length > 100) tutorHistory.splice(0, tutorHistory.length - 100);
+
+      typing.remove();
+      addTutorMessage(result.answer);
+      saveChat();
+    } catch (error) {
+      typing.remove();
+      addTutorMessage(
+        error.message || "Connection problem. Please try again.",
+        true
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = original;
+      chatInput.focus();
+    }
+  });
+
+  const savedChats = $("savedChats");
+  const greetingHTML = chatMessages.innerHTML;
+  let currentChatId = null;
+
+  function resetChat() {
+    currentChatId = null;
+    tutorHistory.length = 0;
+    chatMessages.innerHTML = greetingHTML;
+  }
+
+  async function saveChat() {
+    try {
+      if (!tutorHistory.length) return;
+      const row = { messages: tutorHistory, updated_at: new Date().toISOString() };
+      if (currentChatId) {
+        await supabaseClient.from("chat_conversations").update(row).eq("id", currentChatId);
+      } else {
+        const title = tutorHistory[0].text.slice(0, 50);
+        const { data } = await supabaseClient.from("chat_conversations").insert({ ...row, title }).select("id").single();
+        if (data) currentChatId = data.id;
+      }
+      loadChats();
+    } catch (_) {}
+  }
+
+  async function loadChats() {
+    if (!supabaseClient) return;
+    const { data, error } = await supabaseClient.from("chat_conversations").select("id,title").order("updated_at", { ascending: false }).limit(20);
+    savedChats.textContent = "";
+    if (error) { savedChats.textContent = "Saved chats are unavailable right now."; return; }
+    if (!data.length) { savedChats.textContent = "No saved chats yet."; return; }
+    data.forEach(chat => {
+      const row = document.createElement("div");
+      row.className = "saved-chat";
+      const open = document.createElement("button");
+      open.type = "button";
+      open.textContent = chat.title || "Chat";
+      open.addEventListener("click", () => openChat(chat.id));
+      const del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "✕";
+      del.setAttribute("aria-label", "Delete chat");
+      del.addEventListener("click", async () => {ssages.scrollHeight;
   }
 
   function addTutorMessage(text, isError = false) {
