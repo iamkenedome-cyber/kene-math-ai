@@ -94,6 +94,15 @@
       catch (e) { out.textContent = e.message; out.style.color = "#ff9999"; }
     };
     $("calcGo").addEventListener("click", () => run("calcOut", () => calc($("calcIn").value)));
+    $("keypad").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const inp = $("calcIn");
+      if (b.dataset.act === "clear") { inp.value = ""; $("calcOut").textContent = ""; }
+      else if (b.dataset.act === "back") inp.value = inp.value.slice(0, -1);
+      else if (b.dataset.ins !== undefined) inp.value += b.dataset.ins;
+      inp.focus();
+    });
     $("calcIn").addEventListener("keydown", e => { if (e.key === "Enter") $("calcGo").click(); });
     $("fracGo").addEventListener("click", () => run("fracOut", () => {
       const r = fraction(num("fa"), num("fb"), $("fop").value, num("fc"), num("fd"));
@@ -113,4 +122,3 @@
     $("eqGo").addEventListener("click", () => run("eqOut", () => ($("eqMode").value === "linear" ? linear : quadratic)(num("ea"), num("eb"), num("ec"))));
   });
 })();
-          
