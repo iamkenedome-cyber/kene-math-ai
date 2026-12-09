@@ -1,5 +1,25 @@
 const CLASSES = ["Primary 1","Primary 2","Primary 3","Primary 4","Primary 5","Primary 6","JSS 1","JSS 2","JSS 3","SS 1","SS 2","SS 3"];
 const LEVELS = ["Easy", "Medium", "Hard"];
+const MODELS = [process.env.GEMINI_MODEL, "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"].filter(Boolean);
+async function callGemini(apiKey, payload) {
+  let last = { ok: false, status: 502, data: {} };
+  for (const model of MODELS) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok) return { ok: true, status: 200, data };
+      console.error("Gemini error", model, r.status, data?.error?.message);
+      last = { ok: false, status: r.status, data };
+    } catch (e) {
+      console.error("Gemini fetch failed", model, e.message);
+    }
+  }
+  return last;
+}
 const hits = new Map();
 function limited(id) {
   const now = Date.now();
@@ -34,23 +54,17 @@ export default async function handler(req, res) {
     if (!cls || !topic) return res.status(400).json({ error: "Please choose a class and a topic." });
 
     const prompt = `Write ${count} multiple-choice mathematics questions for a Nigerian ${cls} learner on the topic "${topic}". Difficulty: ${difficulty}. Use vocabulary suited to ${cls}. Use Nigerian contexts (naira, markets, transport, school) where natural. Each question has exactly 4 distinct options and exactly one correct option; "answer" is its 0-based index. Work out every answer carefully and double-check it before writing. "explanation" is 1-2 sentences showing the working. Write mathematics with LaTeX delimiters \\( ... \\). Do not repeat questions.`;
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.4, maxOutputTokens: 4096, responseMimeType: "application/json",
-          responseSchema: { type: "ARRAY", items: { type: "OBJECT",
-            properties: { question: { type: "STRING" }, options: { type: "ARRAY", items: { type: "STRING" } }, answer: { type: "INTEGER" }, explanation: { type: "STRING" } },
-            required: ["question", "options", "answer", "explanation"] } }
-        }
-      })
+    const { ok, status, data } = await callGemini(apiKey, {
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: {
+        maxOutputTokens: 8192, responseMimeType: "application/json",
+        responseSchema: { type: "ARRAY", items: { type: "OBJECT",
+          properties: { question: { type: "STRING" }, options: { type: "ARRAY", items: { type: "STRING" } }, answer: { type: "INTEGER" }, explanation: { type: "STRING" } },
+          required: ["question", "options", "answer", "explanation"] } }
+      }
     });
-    const data = await response.json();
-    if (!response.ok) {
-      console.error("Gemini error:", data?.error?.message);
-      return res.status(response.status === 429 ? 429 : 502).json({ error: "Could not prepare questions right now. Please try again shortly." });
+    if (!ok) {
+      return res.status(status === 429 ? 429 : 502).json({ error: `Could not prepare questions right now (error ${status}). Please try again shortly.` });
     }
     let items = [];
     try { items = JSON.parse(data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "[]"); } catch (_) {}
@@ -64,4 +78,4 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(500).json({ error: "Could not connect. Please try again shortly." });
   }
-          }
+}
