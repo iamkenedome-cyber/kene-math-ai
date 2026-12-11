@@ -14,6 +14,7 @@
   const authMessage = $("authMessage");
 
   let supabaseClient = null;
+  let currentUser = null;
 
   function showMessage(message, error = false) {
     if (!authMessage) return;
@@ -45,6 +46,7 @@
   $("loginTab").addEventListener("click", () => switchTab("login"));
 
   function openLearningSpace(user, profile = {}) {
+    currentUser = user;
     authScreen.hidden = true;
     appShell.hidden = false;
 
@@ -86,10 +88,12 @@
       practice: "Practice Centre",
       exams: "Exam Preparation",
       lab: "Math Laboratory",
-      teacher: "Teacher Question Centre"
+      teacher: "Teacher Question Centre",
+      settings: "Settings"
     };
 
     $("pageCrumb").textContent = pageNames[page] || "Dashboard";
+    if (page === "settings") renderSettings();
     closeMobileMenu();
   }
 
@@ -591,7 +595,7 @@
   const pTopic = $("practiceTopic");
   const pDiff = $("practiceDiff");
   const pStart = $("practiceStart");
-const quizArea = $("quizArea");
+  const quizArea = $("quizArea");
   const pHistory = $("practiceHistory");
   let quizMeta = null;
 
@@ -959,6 +963,102 @@ const quizArea = $("quizArea");
     el.appendChild(wrap);
   }
 
+  // Settings page: display and tutor/practice preferences are saved on this device; name and password go to the account
+  const PREF = { motion: "kene-motion", mode: "kene-default-mode", diff: "kene-default-diff", count: "kene-default-count" };
+
+  function setTheme(name) {
+    const light = name === "light";
+    document.body.dataset.theme = light ? "light" : "dark";
+    localStorage.setItem("kene-theme", light ? "light" : "dark");
+    $("themeToggle").innerHTML = light ? ICON.moon + "<span>Dark mode</span>" : ICON.sun + "<span>Light mode</span>";
+    renderSettings();
+  }
+
+  function setMotion(on) {
+    document.body.classList.toggle("reduce-motion", on);
+    localStorage.setItem(PREF.motion, on ? "1" : "0");
+  }
+
+  function applyDefaultMode() {
+    const want = localStorage.getItem(PREF.mode);
+    const button = want && document.querySelector(`.mode[data-mode="${want}"]`);
+    if (button && !button.classList.contains("active")) button.click();
+  }
+
+  function renderSettings() {
+    const light = document.body.dataset.theme === "light";
+    $("segDark").classList.toggle("active", !light);
+    $("segLight").classList.toggle("active", light);
+    $("segDark").setAttribute("aria-pressed", String(!light));
+    $("segLight").setAttribute("aria-pressed", String(light));
+    $("setMotion").checked = localStorage.getItem(PREF.motion) === "1";
+    const name = $("profileName").textContent || "Learner";
+    $("setName").textContent = name;
+    $("setAvatar").textContent = name.charAt(0).toUpperCase();
+    $("setEmail").textContent = currentUser?.email || "";
+    if (document.activeElement !== $("setNameInput")) $("setNameInput").value = name;
+    $("setMode").value = localStorage.getItem(PREF.mode) || "Explain it to me";
+    $("setDiff").value = localStorage.getItem(PREF.diff) || "Medium";
+    $("setCount").value = localStorage.getItem(PREF.count) || "10";
+  }
+
+  $("segLight").addEventListener("click", () => setTheme("light"));
+  $("segDark").addEventListener("click", () => setTheme("dark"));
+  $("setMotion").addEventListener("change", e => setMotion(e.target.checked));
+  $("setMode").addEventListener("change", e => {
+    localStorage.setItem(PREF.mode, e.target.value);
+    applyDefaultMode();
+  });
+  $("setDiff").addEventListener("change", e => {
+    localStorage.setItem(PREF.diff, e.target.value);
+    pDiff.value = e.target.value;
+  });
+  $("setCount").addEventListener("change", () => {
+    const v = Math.min(50, Math.max(10, parseInt($("setCount").value, 10) || 10));
+    $("setCount").value = String(v);
+    localStorage.setItem(PREF.count, String(v));
+    $("practiceCount").value = String(v);
+  });
+  $("nameForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const name = $("setNameInput").value.trim();
+    const msg = $("nameMsg");
+    if (!name) { msg.textContent = "Please enter a name."; msg.style.color = "#ff9999"; return; }
+    msg.style.color = "";
+    msg.textContent = "Saving…";
+    try {
+      const { error } = await supabaseClient.auth.updateUser({ data: { full_name: name } });
+      if (error) throw error;
+      $("profileName").textContent = name;
+      $("profileAvatar").textContent = name.charAt(0).toUpperCase();
+      msg.textContent = "Name saved.";
+      renderSettings();
+    } catch (error) {
+      msg.textContent = error.message || "Could not save your name.";
+      msg.style.color = "#ff9999";
+    }
+  });
+  $("setReset").addEventListener("click", async () => {
+    const msg = $("resetMsg");
+    if (!currentUser?.email) { msg.textContent = "Log in again to reset your password."; return; }
+    try {
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(currentUser.email, { redirectTo: location.origin });
+      if (error) throw error;
+      msg.style.color = "";
+      msg.textContent = "A reset link has been sent to " + currentUser.email + ".";
+    } catch (error) {
+      msg.style.color = "#ff9999";
+      msg.textContent = error.message || "Could not send the reset link.";
+    }
+  });
+  $("setLogout").addEventListener("click", () => $("logoutButton").click());
+
+  // Apply saved preferences on load
+  if (localStorage.getItem(PREF.motion) === "1") setMotion(true);
+  pDiff.value = localStorage.getItem(PREF.diff) || "Medium";
+  $("practiceCount").value = localStorage.getItem(PREF.count) || "10";
+  applyDefaultMode();
+
   async function restoreSession() {
     if (recoveryMode) { showForm("recovery"); showMessage("Choose a new password."); return; }
     const { data, error } = await supabaseClient.auth.getSession();
@@ -996,4 +1096,3 @@ const quizArea = $("quizArea");
 
   restoreSession();
 })();
-          
