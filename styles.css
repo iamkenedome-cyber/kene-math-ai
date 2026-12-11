@@ -97,7 +97,7 @@ body{background-image:radial-gradient(ellipse at 12% 8%,rgba(18,217,233,.055),tr
 .page.active-page{animation:page-arrive .38s cubic-bezier(.2,.75,.25,1) both}
 .assistant-message:not(.typing-message),.user-message{animation:message-arrive .28s cubic-bezier(.2,.75,.25,1) both}
 .typing-message{position:relative;overflow:hidden}
-..soon-badge{display:inline-block;font-size:11px;font-style:normal;font-weight:700;color:#f3c86b;border:1px solid #5a4a22;background:#45381e;border-radius:20px;padding:4px 10px;margin-top:8px}
+.soon-badge{display:inline-block;font-size:11px;font-style:normal;font-weight:700;color:#f3c86b;border:1px solid #5a4a22;background:#45381e;border-radius:20px;padding:4px 10px;margin-top:8px}
 .tool-card{position:relative}.tool-card .soon-badge{position:absolute;top:10px;right:10px;margin:0}
 .text-button{background:none;border:0;color:var(--cyan);cursor:pointer;font-size:13px;padding:8px 0}
 .saved-list{display:grid;gap:6px;font-size:13px;color:var(--muted)}
@@ -158,3 +158,40 @@ body[data-theme="light"] .restricted{background:#fff0f0;color:#7a1f1f}
 .practice-controls input[type=number]{display:block;width:100%;margin-top:6px;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--white);font-size:15px}
 body[data-theme="light"] .user-message{background:#d4eef4;border-color:#6fbfcd;color:#0b2a3a}
 body[data-theme="light"] .quiz-q,body[data-theme="light"] .lab-card{background:#fff;color:#17283d}
+
+/* Portrait phone layout (Android, upright) */
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe{max-width:100%;height:auto}
+@media (max-width:900px){
+  .app-shell{display:block}
+  .main-area{padding:0 14px;width:100%}
+  .topbar{flex-wrap:wrap;gap:8px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .breadcrumb{font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top-actions{gap:6px}
+  .page{padding-top:16px;min-height:auto}
+  .page-heading h1,.welcome-row h1{font-size:24px;line-height:1.2}
+  .hero-card{grid-template-columns:1fr!important;padding:18px}
+  .hero-copy h2{font-size:22px}
+  .feature-grid,.lab-grid,.exam-grid,.teacher-steps,.stat-grid{grid-template-columns:1fr!important}
+  .tutor-layout{grid-template-columns:1fr!important;gap:14px}
+  .mode-panel{order:2}
+  .chat-messages{max-height:55vh;min-height:260px}
+  .practice-controls{grid-template-columns:1fr!important}
+  .lab-row{flex-wrap:wrap}
+  .lab-row input{min-width:0;flex:1 1 40%}
+  .section-heading{flex-wrap:wrap;gap:6px}
+  .founder-card{grid-template-columns:1fr!important;text-align:left}
+  .founder-card img{width:100%;max-width:260px;height:auto}
+  .footer{flex-direction:column;gap:6px;text-align:center}
+  .sidebar{max-width:84vw}
+}
+@media (max-width:480px){
+  .main-area{padding:0 10px}
+  .free-pill{display:none}
+  .theme-toggle span{display:none}
+  .restricted-title{font-size:34px;letter-spacing:3px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .sidebar{overflow-y:auto}
+  .page{min-height:auto}
+}
