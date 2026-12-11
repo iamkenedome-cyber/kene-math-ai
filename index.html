@@ -34,6 +34,7 @@
   </section>
   <div class="app-shell" id="appShell" hidden>
     <aside class="sidebar" id="sidebar">
+      <button type="button" class="sidebar-close" id="sideClose" aria-label="Close menu">✕</button>
       <a class="brand" href="#" aria-label="Kene Math AI home">
         <div class="brand-mark">K<span>∑</span></div>
         <div><strong>Kene Math AI</strong><small>POWERED BY KENETECH</small></div>
@@ -61,7 +62,7 @@
       <header class="topbar">
         <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button>
         <div class="breadcrumb">Kene Math AI <span>/</span> <b id="pageCrumb">Dashboard</b></div>
-        <div class="top-actions"><span class="free-pill">✦ Free access</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">☀️ <span>Light mode</span></button></div>
+        <div class="top-actions"><span class="free-pill">✦ Free access</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg> <span>Light mode</span></button></div>
       </header>
 
       <section class="page active-page" id="dashboard">
@@ -104,7 +105,7 @@
       <section class="page" id="learning"><div class="page-heading"><p class="eyebrow">BUILD YOUR FOUNDATION</p><h1>Learning <span>Centre</span></h1><p class="muted">Pick a class, then tap a topic to learn it with Kene AI.</p></div><div class="class-picker"><label>Choose your class <select id="classSelect"><option value="">Loading…</option></select></label></div><p id="classStatus" class="muted"></p><div id="topicList"></div></section>
 
       <section class="page" id="practice"><div class="page-heading"><p class="eyebrow">LEARN BY DOING</p><h1>Practice <span>Centre</span></h1><p class="muted">Choose a topic and challenge yourself.</p></div><div class="notice">Questions are written by AI for your chosen topic and marked automatically. They can occasionally contain mistakes, so check anything that looks wrong with your teacher.</div>
-<div class="practice-controls"><label>Class<select id="practiceClass"><option value="">Loading…</option></select></label><label>Topic<select id="practiceTopic"><option value="">Select a class first</option></select></label><label>Difficulty<select id="practiceDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label><label class="timed"><input type="checkbox" id="practiceTimed"> Timed: 10 questions, 10 minutes</label><button type="button" class="primary-button" id="practiceStart">Start practice</button></div>
+<div class="practice-controls"><label>Class<select id="practiceClass"><option value="">Loading…</option></select></label><label>Topic<select id="practiceTopic"><option value="">Select a class first</option></select></label><label>Difficulty<select id="practiceDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label><label>Number of questions (10–50)<input id="practiceCount" type="number" min="10" max="50" value="10"></label><label class="timed"><input type="checkbox" id="practiceTimed"> Timed (1 minute per question)</label><button type="button" class="primary-button" id="practiceStart">Start practice</button></div>
 <div id="quizArea" aria-live="polite"></div>
 <h2 class="practice-h">Your recent practice</h2><div id="practiceHistory" class="muted">No attempts yet.</div></section>
       <section class="page" id="exams"><div class="page-heading"><p class="eyebrow">PREPARE WITH PURPOSE</p><h1>Exam <span>Preparation</span></h1><p class="muted">A dedicated space for Nigerian mathematics examination preparation.</p></div><div class="notice">Exam practice is timed and uses AI-written questions in the style of each exam. These are not official past papers.</div><div class="exam-grid"><div class="exam-card" role="button" tabindex="0" style="cursor:pointer"><b>WAEC</b><span>Senior secondary preparation</span></div><div class="exam-card" role="button" tabindex="0" style="cursor:pointer"><b>NECO</b><span>Senior secondary preparation</span></div><div class="exam-card" role="button" tabindex="0" style="cursor:pointer"><b>JAMB</b><span>UTME mathematics practice</span></div><div class="exam-card" role="button" tabindex="0" style="cursor:pointer"><b>School Exams</b><span>Class tests and revision</span></div></div></section>
@@ -119,16 +120,16 @@
       <section class="page" id="teacher">
         <div class="page-heading"><p class="eyebrow">FOR EDUCATORS</p><h1>Teacher Question <span>Centre</span></h1><p class="muted">Create question collections, build papers and prepare them for printing.</p></div>
         <div class="teacher-steps"><div class="teacher-step"><span>01</span><b>Choose a topic</b><small>Select level, class and topic.</small></div><div class="teacher-step"><span>02</span><b>Build a question bank</b><small>Write and save your own questions.</small></div><div class="teacher-step"><span>03</span><b>Prepare a paper</b><small>Mix easy, medium and hard questions.</small></div><div class="teacher-step"><span>04</span><b>Print or save</b><small>Preview and export a clean PDF.</small></div></div>
-        <div id="teacherLocked" class="notice">This area is for approved teachers. If you are a teacher, ask an administrator to approve your account. Student accounts cannot open it.</div>
+        <div id="teacherLocked" class="restricted"><div class="restricted-title">RESTRICTED</div><p>Teacher Question Centre is only for approved teacher accounts. Your account is a student account, so this area is locked for you.</p><p class="muted">If you are a teacher, ask an administrator to approve your account.</p></div>
         <div id="teacherTools" hidden style="display:grid;gap:14px">
-          <div class="lab-card"><h3>Add a question</h3>
+          <div class="lab-card"><h3>Set objective or theory questions</h3><p class="muted small">Add options for an objective question. Leave options blank for a theory question.</p>
             <div class="t-grid"><select id="qClass" aria-label="Class"></select><select id="qTopic" aria-label="Topic"><option value="">Topic</option></select><select id="qDiff" aria-label="Difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select><input id="qMarks" type="number" min="1" value="1" aria-label="Marks"></div>
             <textarea id="qText" rows="3" placeholder="Write the question" aria-label="Question"></textarea>
             <div class="t-grid"><input id="qOpt0" placeholder="Option A (optional)"><input id="qOpt1" placeholder="Option B"><input id="qOpt2" placeholder="Option C"><input id="qOpt3" placeholder="Option D"></div>
             <input id="qAns" placeholder="Correct answer or marking guide" aria-label="Answer">
             <button type="button" class="primary-button" id="qSave">Save question</button><p id="qMsg" class="lab-out"></p></div>
           <div class="lab-card"><h3>Your question bank</h3>
-             <div class="t-grid"><select id="fClass" aria-label="Filter by class"></select><select id="fDiff" aria-label="Filter by difficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select><input id="fSearch" placeholder="Search questions" aria-label="Search"></div>
+            <div class="t-grid"><select id="fClass" aria-label="Filter by class"></select><select id="fDiff" aria-label="Filter by difficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select><input id="fSearch" placeholder="Search questions" aria-label="Search"></div>
             <p id="qCount" class="muted"></p><div id="qList"></div></div>
           <div class="lab-card"><h3>Build a paper from the ticked questions</h3>
             <div class="t-grid"><input id="pSchool" placeholder="School name"><input id="pTitle" placeholder="Exam title"><input id="pDuration" placeholder="Time allowed, e.g. 1 hour"></div>
