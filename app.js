@@ -105,7 +105,7 @@
     const sidebar = $("sidebar");
     const menuButton = $("menuButton");
     sidebar.classList.remove("open");
-    $("scrim").classList.remove("show");
+    if ($("scrim")) $("scrim").classList.remove("show");
     document.body.classList.remove("menu-open");
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Open menu");
@@ -115,14 +115,14 @@
     const sidebar = $("sidebar");
     const menuButton = $("menuButton");
     const isOpen = sidebar.classList.toggle("open");
-    $("scrim").classList.toggle("show", isOpen);
+    if ($("scrim")) $("scrim").classList.toggle("show", isOpen);
     document.body.classList.toggle("menu-open", isOpen);
     menuButton.setAttribute("aria-expanded", String(isOpen));
     menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   });
 
-  $("sideClose").addEventListener("click", closeMobileMenu);
-  $("scrim").addEventListener("click", closeMobileMenu);
+  if ($("sideClose")) $("sideClose").addEventListener("click", closeMobileMenu);
+  if ($("scrim")) $("scrim").addEventListener("click", closeMobileMenu);
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMobileMenu();
@@ -591,7 +591,7 @@
   const pTopic = $("practiceTopic");
   const pDiff = $("practiceDiff");
   const pStart = $("practiceStart");
-  const quizArea = $("quizArea");
+const quizArea = $("quizArea");
   const pHistory = $("practiceHistory");
   let quizMeta = null;
 
@@ -996,4 +996,4 @@
 
   restoreSession();
 })();
-           
+          
