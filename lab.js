@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const gd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+  const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
   const fmt = n => (Number.isInteger(n) ? String(n) : String(+n.toFixed(6)));
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const EPS = 1e-9;
