@@ -759,3 +759,7 @@ body[data-theme="light"] .key{background:#fff;color:#17283d;border-color:#c3d2e0
 .teacher-page-body{display:none}
 .is-teacher .teacher-page-body{display:grid;gap:14px}
    
+
+.angle-row{display:flex;align-items:center;justify-content:space-between;margin:2px 0 8px;font-size:13px;color:var(--muted)}
+.angle-toggle{min-width:64px;padding:7px 14px;border:1px solid var(--cyan);border-radius:999px;background:transparent;color:var(--cyan);font-weight:800;font-size:13px;cursor:pointer}
+.angle-toggle[aria-pressed="true"]{background:var(--cyan);color:#05202b}
