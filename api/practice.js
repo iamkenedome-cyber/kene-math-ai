@@ -1,15 +1,19 @@
 const CLASSES = ["Primary 1","Primary 2","Primary 3","Primary 4","Primary 5","Primary 6","JSS 1","JSS 2","JSS 3","SS 1","SS 2","SS 3"];
 const LEVELS = ["Easy", "Medium", "Hard"];
 const MODELS = [process.env.GEMINI_MODEL, "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"].filter(Boolean);
-async function callGemini(apiKey, payload) {
+async function callGemini(apiKey, payload, level) {
   let last = { ok: false, status: 502, data: {} };
   for (const model of MODELS) {
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      const send = body => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(body)
       });
+      let r = level && model.startsWith("gemini-3")
+        ? await send({ ...payload, generationConfig: { ...payload.generationConfig, thinkingConfig: { thinkingLevel: level } } })
+        : await send(payload);
+      if (r.status === 400 && level && model.startsWith("gemini-3")) r = await send(payload);
       const data = await r.json().catch(() => ({}));
       if (r.ok) return { ok: true, status: 200, data };
       console.error("Gemini error", model, r.status, data?.error?.message);
@@ -50,7 +54,7 @@ export default async function handler(req, res) {
     const cls = CLASSES.includes(b.cls) ? b.cls : null;
     const topic = typeof b.topic === "string" ? b.topic.trim().slice(0, 100) : "";
     const difficulty = LEVELS.includes(b.difficulty) ? b.difficulty : "Medium";
-    const count = Math.min(10, Math.max(3, parseInt(b.count, 10) || 5));
+    const count = Math.min(50, Math.max(10, parseInt(b.count, 10) || 10));
     if (!cls || !topic) return res.status(400).json({ error: "Please choose a class and a topic." });
 
     const prompt = `Write ${count} multiple-choice mathematics questions for a Nigerian ${cls} learner on the topic "${topic}". Difficulty: ${difficulty}. Use vocabulary suited to ${cls}. Use Nigerian contexts (naira, markets, transport, school) where natural. Each question has exactly 4 distinct options and exactly one correct option; "answer" is its 0-based index. Work out every answer carefully and double-check it before writing. "explanation" is 1-2 sentences showing the working. Write mathematics with LaTeX delimiters \\( ... \\). Do not repeat questions.`;
@@ -78,4 +82,4 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(500).json({ error: "Could not connect. Please try again shortly." });
   }
-}
+                     }
