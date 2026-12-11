@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07101f">
+  <title>Kene Math AI | Learn. Explore. Master Mathematics.</title>
+  <link rel="stylesheet" href="/styles.css?v=20261212a">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-photo-wrap"><img src="/children-learning.jpg" alt="Two children learning together on a tablet"></div>
+    <div class="auth-brand">KENE MATH AI</div>
+    <h1>Little learners. <span>Big possibilities.</span></h1>
+    <p class="auth-caption">Learn maths online, have fun, solve problems and discover just how brilliant you can be.</p>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="signupTab">Create account</button>
+      <button type="button" class="auth-tab" id="loginTab">Log in</button>
+    </div>
+
+    <form id="signupForm" class="auth-form">
+      <label>Your name<input id="signupName" required maxlength="60" placeholder="What should we call you?"></label>
+      <label>Email address<input id="signupEmail" type="email" required maxlength="120" placeholder="you@example.com"></label>
+      <label>Password<input id="signupPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+      <label>Confirm password<input id="signupConfirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter your password again"></label>
+      <label>Learning level
+        <select id="signupLevel" required>
+          <option value="">Choose your level</option>
+          <option>Primary 1–6</option>
+          <option>JSS 1–3</option>
+          <option>SS 1–3</option>
+          <option>Advanced / Other</option>
+          <option>Teacher</option>
+        </select>
+      </label>
+      <button class="primary-button" type="submit">Create my learning space →</button>
+    </form>
+
+    <form id="loginForm" class="auth-form" hidden>
+      <label>Email address<input id="loginEmail" type="email" required autocomplete="username" placeholder="you@example.com"></label>
+      <label>Password<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+      <button class="primary-button" type="submit">Log in to my account →</button>
+      <button type="button" class="text-button" id="forgotLink">Forgot password?</button>
+    </form>
+
+    <form id="forgotForm" class="auth-form" hidden>
+      <label>Email address<input id="forgotEmail" type="email" required autocomplete="username" placeholder="you@example.com"></label>
+      <button class="primary-button" type="submit">Send reset link →</button>
+      <button type="button" class="text-button" id="backToLogin">← Back to log in</button>
+    </form>
+
+    <form id="recoveryForm" class="auth-form" hidden>
+      <label>New password<input id="newPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+      <button class="primary-button" type="submit">Save new password →</button>
+    </form>
+
+    <p id="authMessage" class="auth-message" role="status">Create an account to open your learning space.</p>
+    <p class="auth-privacy">Secure cloud account powered by Supabase. Your password is handled by Supabase Authentication, and your learning records are protected by database access policies.</p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div class="app-shell" id="appShell" hidden>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <button type="button" class="sidebar-close" id="sideClose" aria-label="Close menu">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <a class="brand" href="#" aria-label="Kene Math AI home">
+      <div class="brand-mark">K</div>
+      <div><strong>Kene Math AI</strong><small>POWERED BY KENETECH</small></div>
+    </a>
+
+    <div class="nav-label">LEARNING SPACE</div>
+    <nav class="main-nav">
+      <button class="nav-link active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+      <button class="nav-link" data-page="tutor"><span>✳</span>AI Math Tutor</button>
+      <button class="nav-link" data-page="learning"><span>▤</span>Learning Centre</button>
+      <button class="nav-link" data-page="practice"><span>◈</span>Practice Centre</button>
+      <button class="nav-link" data-page="exams"><span>▣</span>Exam Preparation</button>
+      <button class="nav-link" data-page="lab"><span>ƒ</span>Math Laboratory</button>
+      <button class="nav-link" data-page="formulas"><span>∑</span>Formula Book</button>
+    </nav>
+
+    <div class="nav-label">FOR EDUCATORS</div>
+    <nav class="main-nav">
+      <button class="nav-link" data-page="teacher"><span>✎</span>Teacher Question Centre</button>
+      <button class="nav-link teacher-nav" data-page="setObjective" hidden><span>☑</span>Set Objective Questions</button>
+      <button class="nav-link teacher-nav" data-page="setTheory" hidden><span>✍</span>Set Theory Questions</button>
+      <button class="nav-link teacher-nav" data-page="tools" hidden><span>⚒</span>Teacher Tools</button>
+    </nav>
+
+    <div class="nav-label">ACCOUNT</div>
+    <nav class="main-nav">
+      <button class="nav-link" data-page="settings"><span>⚙</span>Settings</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="free-note"><span class="status-dot"></span><div><strong>Free learning, for now</strong><small>All launch features are free.</small></div></div>
+      <div class="profile-mini">
+        <div class="avatar" id="profileAvatar">K</div>
+        <div><strong id="profileName">Learner</strong><small id="profileLevel">Your learning space</small></div>
+      </div>
+      <button type="button" class="nav-link" id="logoutButton">↪ Log out</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <main class="main-area">
+    <header class="topbar">
+      <a class="topbar-brand" href="#" aria-label="Kene Math AI home">
+        <span class="topbar-brand-mark">K</span>
+        <span class="topbar-brand-text"><strong>KENE MATH AI</strong><small>MATHEMATICS MADE EASIER</small></span>
+      </a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="breadcrumb">Kene Math AI <span>/</span> <b id="pageCrumb">Dashboard</b></div>
+      <div class="top-actions">
+        <span class="free-pill">✦ Free access</span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span>Light mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <section class="page active-page" id="dashboard">
+      <div class="teacher-dash" id="teacherDash" hidden>
+        <div class="welcome-row">
+          <div><p class="eyebrow">Educator workspace</p><h1>Welcome, <span>teacher</span>.</h1><p class="muted">Manage your question bank and prepare printable papers.</p></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">YOUR QUESTION BANK</p><h2>At a glance</h2></div></div>
+        <div id="teacherDashStats" class="stat-grid"></div>
+        <div class="section-heading"><div><p class="eyebrow">QUICK ACTIONS</p><h2>Start here</h2></div></div>
+        <div class="feature-grid">
+          <button class="feature-card" type="button" data-go="teacher"><span class="feature-icon cyan">✎</span><strong>Teacher Question Centre</strong><small>Add questions and build papers.</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card" type="button" data-go="tutor"><span class="feature-icon cyan">✳</span><strong>AI Math Tutor</strong><small>Prepare explanations for your class.</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card" type="button" data-go="setObjective"><span class="feature-icon blue">☑</span><strong>Set Objective Questions</strong><small>Write multiple-choice questions.</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card" type="button" data-go="setTheory"><span class="feature-icon purple">✍</span><strong>Set Theory Questions</strong><small>Write written-answer questions.</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card" type="button" data-go="lab"><span class="feature-icon green">ƒ</span><strong>Math Laboratory</strong><small>Check calculations quickly.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="formulas"><span class="feature-icon gold">∑</span><strong>Formula Book</strong><small>Over 40 key formulas, searchable.</small><span class="card-arrow">↗</span></button>
+        </div>
+      </div>
+
+      <div class="learner-dash">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">Your mathematics space</p>
+          <h1>Learn something <span>great</span> today.</h1>
+          <p class="muted">Build confidence one question at a time.</p>
+        </div>
+        <div class="date-chip">✦ Made for curious minds</div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="tag">MEET YOUR AI STUDY PARTNER</span>
+          <h2>Mathematics, made<br>easier to understand.</h2>
+          <p>Ask questions, explore lessons and practise at your own pace. No pressure, just progress.</p>
+          <button class="primary-button" type="button" data-go="tutor">Start learning →</button>
+        </div>
+        <div class="math-art" aria-hidden="true">
+          <div class="orbit"></div><div class="orbit orbit-two"></div>
+          <div class="math-symbol">∑</div>
+          <span class="float f1">x² + y²</span><span class="float f2">π</span><span class="float f3">√</span>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">Your progress</p><h2>Real results from your practice</h2></div>
+      </div>
+      <div id="dashStats"><p class="muted">Log in and complete a practice set to see your progress.</p></div>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">Explore</p><h2>Your learning tools</h2></div>
+        <span class="muted small">Choose where to begin</span>
+      </div>
+      <div class="feature-grid">
+        <button class="feature-card" type="button" data-go="tutor"><span class="feature-icon cyan">✳</span><strong>AI Math Tutor</strong><small>Get clear, step-by-step help.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="learning"><span class="feature-icon blue">▤</span><strong>Learning Centre</strong><small>Explore topics by class and level.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="practice"><span class="feature-icon purple">◈</span><strong>Practice Centre</strong><small>Strengthen your maths skills.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="exams"><span class="feature-icon gold">▣</span><strong>Exam Preparation</strong><small>Prepare with focused revision.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="lab"><span class="feature-icon green">ƒ</span><strong>Math Laboratory</strong><small>Explore useful maths tools.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="teacher"><span class="feature-icon cyan">✎</span><strong>Teacher Question Centre</strong><small>Create, organise and print questions.</small><span class="card-arrow">↗</span></button>
+      </div>
+
+      <p class="bottom-note"><span>✦</span> Small steps today can lead to big progress tomorrow.</p>
+
+      <section class="founder-card" aria-labelledby="founderTitle">
+        <img src="/kenedome-founder.jpg" alt="Kenedome, founder of KeneTech">
+        <div>
+          <p class="eyebrow">About the brand</p>
+          <h2 id="founderTitle">The Visionary Behind KeneTech — Kenedome</h2>
+          <p>I am Kenedome, the founder and creator behind KeneTech, a technology brand driven by creativity, innovation and the desire to build meaningful digital solutions.</p>
+          <h3>My vision</h3>
+          <p>My vision is to make technology and education more accessible, practical and useful to people everywhere.</p>
+          <p>One of my biggest ambitions is to build Kene Math AI into a complete mathematics learning platform where learners of all ages and educational levels can access the Nigerian curriculum, understand difficult mathematical concepts, receive personalised AI tutoring, practise, prepare for examinations and monitor their progress.</p>
+          <p>I believe learning should not be limited by someone's location, background or access to traditional educational resources. Through technology and artificial intelligence, I want to make quality mathematics education more engaging and accessible, starting from Nigeria and reaching learners around the world.</p>
+          <p>KeneTech represents my commitment to turning ideas into practical digital products, combining creativity, technology and continuous learning. My goal is simple: build technology that teaches, inspires, empowers and creates opportunities.</p>
+          <h3>Explore the KeneTech universe</h3>
+          <div class="project-list">
+            <p><b>Christmas Wonderland</b> · Published. Kenedome's first published project, a festive interactive digital experience.</p>
+            <p><b>Kene Fit Hub</b> · Published and live. A fitness and wellness project.</p>
+            <p><b>Kene Questionnaire</b> · <span class="soon-badge">Coming soon</span> A planned interactive questionnaire platform.</p>
+            <p><b>KeneTech Academy</b> · <span class="soon-badge">Coming soon</span> A planned technology learning platform for beginners.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    </section>
+
+    <!-- ---------- TUTOR ---------- -->
+    <section class="page" id="tutor">
+      <div class="page-heading">
+        <p class="eyebrow">Your study partner</p>
+        <h1>AI Math <span>Tutor</span></h1>
+        <p class="muted">Ask a question and choose how you want it explained.</p>
+      </div>
+      <div class="notice"><b>Learning with Kene Math AI:</b> ask in English. Your tutor explains step by step and formats fractions, powers and roots clearly. Please do not share personal information.</div>
+
+      <div class="tutor-layout">
+        <div class="chat-panel">
+          <div class="chat-top">
+            <img class="bot-avatar tutor-photo" src="/kenedome-founder.jpg" alt="Kene AI">
+            <div>
+              <strong>Kene AI</strong>
+              <small><i class="status-dot"></i> Your personal mathematics tutor</small>
+            </div>
+            <span class="tag">KENETECH</span>
+          </div>
+
+          <div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+            <div class="assistant-message">
+              <span class="message-icon">✳</span>
+              <div><b>Hello, learner!</b><p>I'm your Kene AI study partner. Ask me a maths question and I'll help you understand it step by step.</p></div>
+            </div>
+          </div>
+
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" aria-label="Your maths question" placeholder="Type a maths question..." autocomplete="off">
+            <button class="send-button" type="submit" aria-label="Send message">↑</button>
+          </form>
+          <p class="tiny muted">AI answers can occasionally contain mistakes. Check important work.</p>
+        </div>
+
+        <aside class="mode-panel">
+          <h3>How should I help?</h3>
+          <button type="button" class="mode active" data-mode="Explain it to me" aria-pressed="true">✦ Explain it to me</button>
+          <button type="button" class="mode" data-mode="Solve step by step" aria-pressed="false">▤ Solve step by step</button>
+          <button type="button" class="mode" data-mode="Teach me like a teacher" aria-pressed="false">☰ Teach me like a teacher</button>
+          <button type="button" class="mode" data-mode="Test my knowledge" aria-pressed="false">? Test my knowledge</button>
+          <button type="button" class="mode" data-mode="Check my working" aria-pressed="false">✓ Check my working</button>
+          <button type="button" class="mode" data-mode="Give me a hint" aria-pressed="false">◎ Give me a hint</button>
+
+          <h3 class="saved-heading">Your chats</h3>
+          <button type="button" class="primary-button new-chat-button" id="newChatButton">＋ New chat</button>
+          <div id="savedChats" class="saved-list">No saved chats yet.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ---------- LEARNING CENTRE ---------- -->
+    <section class="page" id="learning">
+      <div class="page-heading">
+        <p class="eyebrow">Build your foundation</p>
+        <h1>Learning <span>Centre</span></h1>
+        <p class="muted">Pick a class, then tap a topic to learn it with Kene AI.</p>
+      </div>
+      <div class="class-picker">
+        <label>Choose your class
+          <select id="classSelect"><option value="">Loading…</option></select>
+        </label>
+      </div>
+      <p id="classStatus" class="muted"></p>
+      <div id="topicList"></div>
+    </section>
+
+    <!-- ---------- PRACTICE CENTRE ---------- -->
+    <section class="page" id="practice">
+      <div class="page-heading">
+        <p class="eyebrow">Learn by doing</p>
+        <h1>Practice <span>Centre</span></h1>
+        <p class="muted">Choose a class, topic and difficulty, then challenge yourself.</p>
+      </div>
+      <div class="notice">Questions are written by AI for your chosen topic and marked automatically. They can occasionally contain mistakes, so check anything that looks wrong with your teacher.</div>
+
+      <div class="practice-controls">
+        <label>Class<select id="practiceClass"><option value="">Loading…</option></select></label>
+        <label>Topic<select id="practiceTopic"><option value="">Select a class first</option></select></label>
+        <label>Difficulty
+          <select id="practiceDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+        </label>
+        <label>Number of questions (10–50)<input id="practiceCount" type="number" min="10" max="50" value="10"></label>
+        <label class="timed"><input type="checkbox" id="practiceTimed"> Timed (1 minute per question)</label>
+        <button type="button" class="primary-button" id="practiceStart">Start practice</button>
+      </div>
+
+      <div id="quizArea" aria-live="polite"></div>
+      <h2 class="practice-h">Your recent practice</h2>
+      <div id="practiceHistory" class="muted">No attempts yet.</div>
+    </section>
+
+    <!-- ---------- EXAMS ---------- -->
+    <section class="page" id="exams">
+      <div class="page-heading">
+        <p class="eyebrow">Prepare with purpose</p>
+        <h1>Exam <span>Preparation</span></h1>
+        <p class="muted">Timed practice for Nigerian mathematics examinations.</p>
+      </div>
+      <div class="notice">Exam practice is timed and uses AI-written questions in the style of each exam. These are not official past papers.</div>
+      <div class="exam-grid">
+        <div class="exam-card" role="button" tabindex="0"><b>WAEC</b><span>Senior secondary preparation</span></div>
+        <div class="exam-card" role="button" tabindex="0"><b>NECO</b><span>Senior secondary preparation</span></div>
+        <div class="exam-card" role="button" tabindex="0"><b>JAMB</b><span>UTME mathematics practice</span></div>
+        <div class="exam-card" role="button" tabindex="0"><b>School Exams</b><span>Class tests and revision</span></div>
+      </div>
+    </section>
+
+    <!-- ---------- MATH LAB ---------- -->
+    <section class="page" id="lab">
+      <div class="page-heading">
+        <p class="eyebrow">Explore mathematics</p>
+        <h1>Math <span>Laboratory</span></h1>
+        <p class="muted">Useful tools for calculations and quick checks.</p>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-card">
+          <h3>Calculator</h3>
+          <input id="calcIn" aria-label="Expression" placeholder="Tap keys or type, e.g. 2*(3+4)^2">
+          <div class="angle-row"><span>Angle mode</span><button type="button" class="angle-toggle" id="angleToggle" aria-pressed="false" aria-label="Switch between degrees and radians">DEG</button></div>
+          <div class="keypad" id="keypad"><button type="button" class="key clr" data-act="clear">C</button><button type="button" class="key clr" data-act="back" aria-label="Delete last">⌫</button><button type="button" class="key op" data-ins="(">(</button><button type="button" class="key op" data-ins=")">)</button><button type="button" class="key fn" data-ins="sin(">sin</button><button type="button" class="key fn" data-ins="cos(">cos</button><button type="button" class="key fn" data-ins="tan(">tan</button><button type="button" class="key fn" data-ins="log(">log</button><button type="button" class="key fn" data-ins="asin(">sin⁻¹</button><button type="button" class="key fn" data-ins="acos(">cos⁻¹</button><button type="button" class="key fn" data-ins="atan(">tan⁻¹</button><button type="button" class="key fn" data-ins="cot(">cot</button><button type="button" class="key fn" data-ins="sec(">sec</button><button type="button" class="key fn" data-ins="cosec(">cosec</button><button type="button" class="key fn" data-ins="e">e</button><button type="button" class="key fn" data-ins="abs(">abs</button><button type="button" class="key fn" data-ins="sqrt(">√</button><button type="button" class="key fn" data-ins="ln(">ln</button><button type="button" class="key op" data-ins="^">^</button><button type="button" class="key op" data-ins="/">÷</button><button type="button" class="key" data-ins="7">7</button><button type="button" class="key" data-ins="8">8</button><button type="button" class="key" data-ins="9">9</button><button type="button" class="key op" data-ins="*">×</button><button type="button" class="key" data-ins="4">4</button><button type="button" class="key" data-ins="5">5</button><button type="button" class="key" data-ins="6">6</button><button type="button" class="key op" data-ins="-">−</button><button type="button" class="key" data-ins="1">1</button><button type="button" class="key" data-ins="2">2</button><button type="button" class="key" data-ins="3">3</button><button type="button" class="key op" data-ins="+">+</button><button type="button" class="key" data-ins="0">0</button><button type="button" class="key" data-ins=".">.</button><button type="button" class="key fn" data-ins="pi">π</button><button type="button" class="key eq" id="calcGo" aria-label="Equals">=</button></div>
+          <p id="calcOut" class="lab-out" aria-live="polite"></p>
+          <small class="muted">Use the keys or type. Trig uses degrees (DEG) or radians (RAD) — tap the angle mode button to switch. Use = to calculate.</small>
+        </div>
+        <div class="lab-card">
+          <h3>Fraction calculator</h3>
+          <div class="lab-row"><input id="fa" type="number" aria-label="Numerator 1" placeholder="1"><span>/</span><input id="fb" type="number" aria-label="Denominator 1" placeholder="2"></div>
+          <select id="fop" aria-label="Operation"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>
+          <div class="lab-row"><input id="fc" type="number" aria-label="Numerator 2" placeholder="1"><span>/</span><input id="fd" type="number" aria-label="Denominator 2" placeholder="3"></div>
+          <button type="button" class="primary-button" id="fracGo">Work it out</button>
+          <p id="fracOut" class="lab-out"></p>
+        </div>
+        <div class="lab-card">
+          <h3>Percentage</h3>
+          <select id="pctMode" aria-label="Type"><option value="of">X% of Y</option><option value="what">X is what % of Y</option><option value="change">Change from X to Y</option></select>
+          <div class="lab-row"><input id="pa" type="number" aria-label="X" placeholder="X"><input id="pb" type="number" aria-label="Y" placeholder="Y"></div>
+          <button type="button" class="primary-button" id="pctGo">Calculate</button>
+          <p id="pctOut" class="lab-out"></p>
+        </div>
+        <div class="lab-card">
+          <h3>Unit converter</h3>
+          <select id="ucCat" aria-label="Category"></select>
+          <input id="ucVal" type="number" aria-label="Value" placeholder="Value">
+          <div class="lab-row"><select id="ucFrom" aria-label="From"></select><span>→</span><select id="ucTo" aria-label="To"></select></div>
+          <p id="ucOut" class="lab-out"></p>
+        </div>
+        <div class="lab-card">
+          <h3>Equation solver</h3>
+          <select id="eqMode" aria-label="Equation type"><option value="linear">ax + b = c</option><option value="quadratic">ax² + bx + c = 0</option></select>
+          <div class="lab-row"><input id="ea" type="number" aria-label="a" placeholder="a"><input id="eb" type="number" aria-label="b" placeholder="b"><input id="ec" type="number" aria-label="c" placeholder="c"></div>
+          <button type="button" class="primary-button" id="eqGo">Solve</button>
+          <p id="eqOut" class="lab-out"></p>
+        </div>
+      </div>
+      <p class="muted small">Graph plotter, geometry tools and formula explorer are planned.</p>
+    </section>
+
+    <!-- ---------- TEACHER ---------- -->
+    <section class="page" id="teacher">
+      <div class="page-heading">
+        <p class="eyebrow">For educators</p>
+        <h1>Teacher Question <span>Centre</span></h1>
+        <p class="muted">Create question collections, build papers and prepare them for printing.</p>
+      </div>
+
+      <div id="teacherLocked" class="restricted" hidden>
+        <div class="restricted-title">RESTRICTED</div>
+        <p id="lockReason">The Teacher Question Centre is only for approved teacher accounts. Your account does not currently have teacher access, so this area is locked for you.</p>
+        <p>Teachers: please create a new account and choose “Teacher” as your level.</p>
+      </div>
+
+      <div id="teacherTools" hidden>
+        <div class="teacher-steps">
+          <div class="teacher-step"><span>01</span><b>Choose a topic</b><small>Select class and topic.</small></div>
+          <div class="teacher-step"><span>02</span><b>Build a question bank</b><small>Write objective and theory questions.</small></div>
+          <div class="teacher-step"><span>03</span><b>Prepare a paper</b><small>Mix easy, medium and hard questions.</small></div>
+          <div class="teacher-step"><span>04</span><b>Print or save</b><small>Preview and export as PDF.</small></div>
+        </div>
+
+        <p id="qMsg" class="lab-out"></p>
+
+        <div class="lab-card">
+          <h3>Your question bank</h3>
+          <div class="t-grid">
+            <select id="fClass" aria-label="Filter by class"></select>
+            <select id="fDiff" aria-label="Filter by difficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+            <input id="fSearch" placeholder="Search questions" aria-label="Search">
+          </div>
+          <p id="qCount" class="muted small"></p>
+          <div id="qList"></div>
+        </div>
+
+        <div class="lab-card">
+          <h3>Build a paper from the ticked questions</h3>
+          <div class="t-grid">
+            <input id="pSchool" placeholder="School name">
+            <input id="pTitle" placeholder="Exam title">
+            <input id="pDuration" placeholder="Time allowed, e.g. 1 hour">
+          </div>
+          <textarea id="pInstr" rows="2" placeholder="Instructions for students" aria-label="Instructions"></textarea>
+          <label class="timed"><input id="pAnswers" type="checkbox"> Add a marking scheme page</label>
+          <button type="button" class="primary-button" id="pBuild">Preview and print (or save as PDF)</button>
+          <small class="muted">In the print window choose "Save as PDF". Ticks reset if you reload the page.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <section class="page" id="settings">
+      <div class="page-heading">
+        <p class="eyebrow">Your account</p>
+        <h1>Settings</h1>
+        <p class="muted">Personalise how Kene Math AI works for you.</p>
+      </div>
+
+      <div class="settings-group">
+        <h2 class="settings-title"><span class="s-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Profile</h2>
+        <div class="settings-card">
+          <div class="profile-row">
+            <div class="avatar avatar-lg" id="setAvatar">K</div>
+            <div class="profile-text">
+              <strong id="setName">Learner</strong>
+              <small class="muted" id="setEmail"></small>
+            </div>
+          </div>
+          <form id="nameForm" class="setting-stack">
+            <label>Display name
+              <input id="setNameInput" maxlength="60" autocomplete="name" placeholder="Your name">
+            </label>
+            <div class="setting-actions">
+              <button class="primary-button" type="submit">Save name</button>
+              <small id="nameMsg" class="muted" role="status"></small>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h2 class="settings-title"><span class="s-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>Appearance</h2>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>Theme</strong>
+              <small class="muted">Dark is easier on the eyes at night. Light is softer in daylight.</small>
+            </div>
+            <div class="seg" role="group" aria-label="Theme">
+              <button type="button" id="segDark" aria-pressed="true">Dark</button>
+              <button type="button" id="segLight" aria-pressed="false">Light</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>Reduce motion</strong>
+              <small class="muted">Turns off animations across the site.</small>
+            </div>
+            <label class="switch-wrap"><input type="checkbox" id="setMotion" class="switch" aria-label="Reduce motion"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h2 class="settings-title"><span class="s-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></span>Tutor and practice</h2>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>Default tutor mode</strong>
+              <small class="muted">How Kene AI explains answers when you open the tutor.</small>
+            </div>
+            <select id="setMode" class="setting-select" aria-label="Default tutor mode">
+              <option>Explain it to me</option>
+              <option>Solve step by step</option>
+              <option>Teach me like a teacher</option>
+              <option>Test my knowledge</option>
+              <option>Check my working</option>
+              <option>Give me a hint</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>Default difficulty</strong>
+              <small class="muted">Used when you start a practice set.</small>
+            </div>
+            <select id="setDiff" class="setting-select" aria-label="Default difficulty">
+              <option>Easy</option>
+              <option selected>Medium</option>
+              <option>Hard</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>Default number of questions</strong>
+              <small class="muted">Between 10 and 50.</small>
+            </div>
+            <input id="setCount" type="number" min="10" max="50" value="10" class="setting-number" aria-label="Default number of questions">
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h2 class="settings-title"><span class="s-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Account</h2>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>Reset password</strong>
+              <small class="muted">We will email you a secure link to choose a new password.</small>
+            </div>
+            <div class="setting-actions">
+              <button class="primary-button" type="button" id="setReset">Send reset link</button>
+            </div>
+          </div>
+          <small id="resetMsg" class="muted setting-msg" role="status"></small>
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>Log out</strong>
+              <small class="muted">Sign out of this device.</small>
+            </div>
+            <button class="seg-danger" type="button" id="setLogout">Log out</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="muted small settings-note">Preferences such as theme and default mode are saved on this device. Your name and password are saved to your account.</p>
+    </section>
+
+    <section class="page" id="setObjective">
+        <div class="page-heading"><p class="eyebrow">For educators</p><h1>Set Objective <span>Questions</span></h1><p class="muted">Write multiple-choice questions with four options and the correct answer.</p></div>
+        <div class="teacher-page-body" hidden>
+          <div class="lab-card">
+            <h3>Add an objective question</h3>
+            <div class="t-grid">
+              <select id="oClass" aria-label="Class"></select>
+              <select id="oTopic" aria-label="Topic"><option value="">Topic</option></select>
+              <select id="oDiff" aria-label="Difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+              <input id="oMarks" type="number" min="1" value="1" aria-label="Marks">
+            </div>
+            <textarea id="oText" rows="3" placeholder="Write the question" aria-label="Question"></textarea>
+            <div class="t-grid">
+              <input id="oOpt0" placeholder="Option A">
+              <input id="oOpt1" placeholder="Option B">
+              <input id="oOpt2" placeholder="Option C">
+              <input id="oOpt3" placeholder="Option D">
+            </div>
+            <input id="oAns" placeholder="Correct option, e.g. B" aria-label="Correct answer">
+            <button type="button" class="primary-button" id="oSave">Save objective question</button>
+            <p id="oMsg" class="lab-out"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="setTheory">
+        <div class="page-heading"><p class="eyebrow">For educators</p><h1>Set Theory <span>Questions</span></h1><p class="muted">Write written-answer questions with a marking guide. No options are needed.</p></div>
+        <div class="teacher-page-body" hidden>
+          <div class="lab-card">
+            <h3>Add a theory question</h3>
+            <div class="t-grid">
+              <select id="thClass" aria-label="Class"></select>
+              <select id="thTopic" aria-label="Topic"><option value="">Topic</option></select>
+              <select id="thDiff" aria-label="Difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+              <input id="thMarks" type="number" min="1" value="5" aria-label="Marks">
+            </div>
+            <textarea id="thText" rows="4" placeholder="Write the theory question" aria-label="Theory question"></textarea>
+            <textarea id="thAns" rows="3" placeholder="Marking guide or model answer" aria-label="Marking guide"></textarea>
+            <button type="button" class="primary-button" id="thSave">Save theory question</button>
+            <p id="thMsg" class="lab-out"></p>
+          </div>
+        </div>
+      </section>
+
+    <!-- ---------- FORMULA BOOK ---------- -->
+    <section class="page" id="formulas">
+      <div class="page-heading">
+        <p class="eyebrow">Reference</p>
+        <h1>Formula <span>Book</span></h1>
+        <p class="muted">Key formulas for school and examination mathematics. Search or choose a topic.</p>
+      </div>
+      <div class="formula-tools">
+        <input id="formulaSearch" type="search" placeholder="Search formulas, e.g. circle or interest" aria-label="Search formulas" autocomplete="off">
+        <div class="formula-chips" role="group" aria-label="Topics"><button type="button" class="formula-chip active" data-cat="All" aria-pressed="true">All</button><button type="button" class="formula-chip" data-cat="Algebra" aria-pressed="false">Algebra</button><button type="button" class="formula-chip" data-cat="Coordinates" aria-pressed="false">Coordinates</button><button type="button" class="formula-chip" data-cat="Geometry" aria-pressed="false">Geometry</button><button type="button" class="formula-chip" data-cat="Mensuration" aria-pressed="false">Mensuration</button><button type="button" class="formula-chip" data-cat="Number and money" aria-pressed="false">Number and money</button><button type="button" class="formula-chip" data-cat="Sequences" aria-pressed="false">Sequences</button><button type="button" class="formula-chip" data-cat="Statistics" aria-pressed="false">Statistics</button><button type="button" class="formula-chip" data-cat="Trigonometry" aria-pressed="false">Trigonometry</button></div>
+        <p id="formulaCount" class="muted small"></p>
+      </div>
+      <div class="formula-grid">
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Quadratic formula</h3><p class="formula">x = (−b ± √(b² − 4ac)) ÷ 2a</p></article>
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Discriminant</h3><p class="formula">Δ = b² − 4ac</p></article>
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Difference of two squares</h3><p class="formula">a² − b² = (a − b)(a + b)</p></article>
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Square of a sum</h3><p class="formula">(a + b)² = a² + 2ab + b²</p></article>
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Square of a difference</h3><p class="formula">(a − b)² = a² − 2ab + b²</p></article>
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Index law: multiply</h3><p class="formula">aᵐ × aⁿ = aᵐ⁺ⁿ</p></article>
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Index law: divide</h3><p class="formula">aᵐ ÷ aⁿ = aᵐ⁻ⁿ</p></article>
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Index law: power of a power</h3><p class="formula">(aᵐ)ⁿ = aᵐⁿ</p></article>
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Zero index</h3><p class="formula">a⁰ = 1 (a ≠ 0)</p></article>
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Negative index</h3><p class="formula">a⁻ⁿ = 1 ÷ aⁿ</p></article>
+        <article class="formula-item" data-cat="Algebra"><span class="formula-cat">Algebra</span><h3>Straight line</h3><p class="formula">y = mx + c</p></article>
+        <article class="formula-item" data-cat="Coordinates"><span class="formula-cat">Coordinates</span><h3>Gradient</h3><p class="formula">m = (y₂ − y₁) ÷ (x₂ − x₁)</p></article>
+        <article class="formula-item" data-cat="Coordinates"><span class="formula-cat">Coordinates</span><h3>Distance between two points</h3><p class="formula">d = √((x₂ − x₁)² + (y₂ − y₁)²)</p></article>
+        <article class="formula-item" data-cat="Coordinates"><span class="formula-cat">Coordinates</span><h3>Midpoint</h3><p class="formula">((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2)</p></article>
+        <article class="formula-item" data-cat="Sequences"><span class="formula-cat">Sequences</span><h3>Arithmetic: nth term</h3><p class="formula">Tₙ = a + (n − 1)d</p></article>
+        <article class="formula-item" data-cat="Sequences"><span class="formula-cat">Sequences</span><h3>Arithmetic: sum of n terms</h3><p class="formula">Sₙ = n ÷ 2 × (2a + (n − 1)d)</p></article>
+        <article class="formula-item" data-cat="Sequences"><span class="formula-cat">Sequences</span><h3>Geometric: nth term</h3><p class="formula">Tₙ = arⁿ⁻¹</p></article>
+        <article class="formula-item" data-cat="Sequences"><span class="formula-cat">Sequences</span><h3>Geometric: sum of n terms</h3><p class="formula">Sₙ = a(rⁿ − 1) ÷ (r − 1)</p></article>
+        <article class="formula-item" data-cat="Number and money"><span class="formula-cat">Number and money</span><h3>Percentage</h3><p class="formula">Percentage = (part ÷ whole) × 100</p></article>
+        <article class="formula-item" data-cat="Number and money"><span class="formula-cat">Number and money</span><h3>Percentage change</h3><p class="formula">Change % = (change ÷ original) × 100</p></article>
+        <article class="formula-item" data-cat="Number and money"><span class="formula-cat">Number and money</span><h3>Profit percentage</h3><p class="formula">Profit % = (profit ÷ cost price) × 100</p></article>
+        <article class="formula-item" data-cat="Number and money"><span class="formula-cat">Number and money</span><h3>Simple interest</h3><p class="formula">I = PRT ÷ 100</p></article>
+        <article class="formula-item" data-cat="Number and money"><span class="formula-cat">Number and money</span><h3>Compound interest</h3><p class="formula">A = P(1 + R ÷ 100)ⁿ</p></article>
+        <article class="formula-item" data-cat="Number and money"><span class="formula-cat">Number and money</span><h3>Average (mean)</h3><p class="formula">Mean = sum of values ÷ number of values</p></article>
+        <article class="formula-item" data-cat="Number and money"><span class="formula-cat">Number and money</span><h3>Sharing in a ratio</h3><p class="formula">Share = (ratio part ÷ total parts) × total</p></article>
+        <article class="formula-item" data-cat="Geometry"><span class="formula-cat">Geometry</span><h3>Pythagoras theorem</h3><p class="formula">a² + b² = c² (c is the longest side)</p></article>
+        <article class="formula-item" data-cat="Geometry"><span class="formula-cat">Geometry</span><h3>Area of a rectangle</h3><p class="formula">A = l × w</p></article>
+        <article class="formula-item" data-cat="Geometry"><span class="formula-cat">Geometry</span><h3>Area of a triangle</h3><p class="formula">A = ½ × b × h</p></article>
+        <article class="formula-item" data-cat="Geometry"><span class="formula-cat">Geometry</span><h3>Area of a trapezium</h3><p class="formula">A = ½ (a + b) × h</p></article>
+        <article class="formula-item" data-cat="Geometry"><span class="formula-cat">Geometry</span><h3>Area of a circle</h3><p class="formula">A = πr²</p></article>
+        <article class="formula-item" data-cat="Geometry"><span class="formula-cat">Geometry</span><h3>Circumference of a circle</h3><p class="formula">C = 2πr</p></article>
+        <article class="formula-item" data-cat="Geometry"><span class="formula-cat">Geometry</span><h3>Sum of interior angles of a polygon</h3><p class="formula">(n − 2) × 180°</p></article>
+        <article class="formula-item" data-cat="Geometry"><span class="formula-cat">Geometry</span><h3>Each interior angle of a regular polygon</h3><p class="formula">[(n − 2) × 180°] ÷ n</p></article>
+        <article class="formula-item" data-cat="Mensuration"><span class="formula-cat">Mensuration</span><h3>Volume of a cuboid</h3><p class="formula">V = l × w × h</p></article>
+        <article class="formula-item" data-cat="Mensuration"><span class="formula-cat">Mensuration</span><h3>Volume of a cylinder</h3><p class="formula">V = πr²h</p></article>
+        <article class="formula-item" data-cat="Mensuration"><span class="formula-cat">Mensuration</span><h3>Volume of a cone</h3><p class="formula">V = ⅓ πr²h</p></article>
+        <article class="formula-item" data-cat="Mensuration"><span class="formula-cat">Mensuration</span><h3>Volume of a sphere</h3><p class="formula">V = ⁴⁄₃ πr³</p></article>
+        <article class="formula-item" data-cat="Mensuration"><span class="formula-cat">Mensuration</span><h3>Surface area of a sphere</h3><p class="formula">A = 4πr²</p></article>
+        <article class="formula-item" data-cat="Mensuration"><span class="formula-cat">Mensuration</span><h3>Surface area of a cylinder</h3><p class="formula">A = 2πr² + 2πrh</p></article>
+        <article class="formula-item" data-cat="Trigonometry"><span class="formula-cat">Trigonometry</span><h3>Sine ratio</h3><p class="formula">sin θ = opposite ÷ hypotenuse</p></article>
+        <article class="formula-item" data-cat="Trigonometry"><span class="formula-cat">Trigonometry</span><h3>Cosine ratio</h3><p class="formula">cos θ = adjacent ÷ hypotenuse</p></article>
+        <article class="formula-item" data-cat="Trigonometry"><span class="formula-cat">Trigonometry</span><h3>Tangent ratio</h3><p class="formula">tan θ = opposite ÷ adjacent</p></article>
+        <article class="formula-item" data-cat="Trigonometry"><span class="formula-cat">Trigonometry</span><h3>Pythagorean identity</h3><p class="formula">sin²θ + cos²θ = 1</p></article>
+        <article class="formula-item" data-cat="Statistics"><span class="formula-cat">Statistics</span><h3>Range</h3><p class="formula">Range = largest value − smallest value</p></article>
+        <article class="formula-item" data-cat="Statistics"><span class="formula-cat">Statistics</span><h3>Probability of an event</h3><p class="formula">P(A) = favourable outcomes ÷ total outcomes</p></article>
+        <article class="formula-item" data-cat="Statistics"><span class="formula-cat">Statistics</span><h3>Probability of not A</h3><p class="formula">P(not A) = 1 − P(A)</p></article>
+      </div>
+    </section>
+
+    <!-- ---------- TEACHER TOOLS HUB ---------- -->
+    <section class="page" id="tools">
+      <div class="page-heading">
+        <p class="eyebrow">For educators</p>
+        <h1>Teacher <span>Tools</span></h1>
+        <p class="muted">Everything you need to write, organise and print mathematics assessments.</p>
+      </div>
+      <div class="feature-grid">
+        <button class="feature-card" type="button" data-go="tool-theory"><span class="feature-icon cyan">✎</span><strong>Manual Theory Question Creator</strong><small>Write your own theory questions, one at a time.</small><span class="tool-badge ready">Ready</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="tool-bank"><span class="feature-icon cyan">▤</span><strong>Question Bank</strong><small>Save, organise, search and reuse your questions.</small><span class="tool-badge ready">Ready</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="tool-paper"><span class="feature-icon cyan">▣</span><strong>Examination Paper Builder</strong><small>Combine questions into a professional examination paper.</small><span class="tool-badge partial">Partly ready</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="tool-answers"><span class="feature-icon cyan">✓</span><strong>Answer Key Generator</strong><small>Generate separate answers and explanations for each paper.</small><span class="soon-badge">Coming soon</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="tool-marking"><span class="feature-icon cyan">☑</span><strong>Marking Scheme Generator</strong><small>Prepare marking guides with mark allocations.</small><span class="soon-badge">Coming soon</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="tool-assistant"><span class="feature-icon cyan">✳</span><strong>AI Teacher Assistant</strong><small>Mathematics explanations and teaching help.</small><span class="soon-badge">Coming soon</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="tool-lesson"><span class="feature-icon cyan">☰</span><strong>Lesson Note Generator</strong><small>Prepare professional mathematics lesson notes.</small><span class="soon-badge">Coming soon</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="tool-curriculum"><span class="feature-icon cyan">▦</span><strong>Curriculum Centre</strong><small>Access Primary 1 to SS3 curriculum topics.</small><span class="soon-badge">Coming soon</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="tool-print"><span class="feature-icon cyan">⎙</span><strong>Print and Export Centre</strong><small>Download and print examination papers as PDF.</small><span class="tool-badge partial">Partly ready</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="tool-resources"><span class="feature-icon cyan">ƒ</span><strong>Resource Centre</strong><small>Mathematics formulas and teaching references.</small><span class="tool-badge ready">Ready</span><span class="card-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="tool-theory">
+      <div class="page-heading">
+        <p class="eyebrow">Teacher tools</p>
+        <h1>Manual Theory Question Creator</h1>
+        <p class="muted">Write your own theory questions, one at a time.</p>
+      </div>
+        <div class="lab-card">
+          <div><span class="tool-badge ready">Ready</span></div>
+          
+          <button type="button" class="primary-button" data-go="setTheory">Open theory questions →</button>
+        </div>
+        <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
+    <section class="page" id="tool-bank">
+      <div class="page-heading">
+        <p class="eyebrow">Teacher tools</p>
+        <h1>Question Bank</h1>
+        <p class="muted">Save, organise, search and reuse your questions.</p>
+      </div>
+        <div class="lab-card">
+          <div><span class="tool-badge ready">Ready</span></div>
+          
+          <button type="button" class="primary-button" data-go="teacher">Open question bank →</button>
+        </div>
+        <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
+    <section class="page" id="tool-paper">
+      <div class="page-heading">
+        <p class="eyebrow">Teacher tools</p>
+        <h1>Examination Paper Builder</h1>
+        <p class="muted">Combine questions into a professional examination paper.</p>
+      </div>
+        <div class="lab-card">
+          <div><span class="tool-badge partial">Partly ready</span></div>
+          <p class="muted small">Printing works now. The school heading form (location, term, session, subject, class and time) is coming next.</p>
+          <button type="button" class="primary-button" data-go="teacher">Open paper builder →</button>
+        </div>
+        <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
+    <section class="page" id="tool-answers">
+      <div class="page-heading">
+        <p class="eyebrow">Teacher tools</p>
+        <h1>Answer Key Generator</h1>
+        <p class="muted">Generate separate answers and explanations for each paper.</p>
+      </div>
+        <div class="lab-card">
+          <div><span class="soon-badge">Coming soon</span></div>
+          <p class="muted">This tool is not built yet. Here is what it will do:</p>
+          <ul class="tool-list"><li>A separate answer page for every paper</li><li>Explanations taken from the answers you enter</li></ul>
+        </div>
+        <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
+    <section class="page" id="tool-marking">
+      <div class="page-heading">
+        <p class="eyebrow">Teacher tools</p>
+        <h1>Marking Scheme Generator</h1>
+        <p class="muted">Prepare marking guides with mark allocations.</p>
+      </div>
+        <div class="lab-card">
+          <div><span class="soon-badge">Coming soon</span></div>
+          <p class="muted">This tool is not built yet. Here is what it will do:</p>
+          <ul class="tool-list"><li>Marks listed for each question</li><li>Model answers for theory questions</li></ul>
+        </div>
+        <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
+    <section class="page" id="tool-assistant">
+      <div class="page-heading">
+        <p class="eyebrow">Teacher tools</p>
+        <h1>AI Teacher Assistant</h1>
+        <p class="muted">Mathematics explanations and teaching help.</p>
+      </div>
+        <div class="lab-card">
+          <div><span class="soon-badge">Coming soon</span></div>
+          <p class="muted">This tool is not built yet. Here is what it will do:</p>
+          <ul class="tool-list"><li>Explanations written for teachers</li><li>Uses the same Kene AI tutor as learners</li></ul>
+        </div>
+        <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
+    <section class="page" id="tool-lesson">
+      <div class="page-heading">
+        <p class="eyebrow">Teacher tools</p>
+        <h1>Lesson Note Generator</h1>
+        <p class="muted">Prepare professional mathematics lesson notes.</p>
+      </div>
+        <div class="lab-card">
+          <div><span class="soon-badge">Coming soon</span></div>
+          <p class="muted">This tool is not built yet. Here is what it will do:</p>
+          <ul class="tool-list"><li>Objectives, introduction, examples and summary</li><li>Built around the topic you choose</li></ul>
+        </div>
+        <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
+    <section class="page" id="tool-curriculum">
+      <div class="page-heading">
+        <p class="eyebrow">Teacher tools</p>
+        <h1>Curriculum Centre</h1>
+        <p class="muted">Access Primary 1 to SS3 curriculum topics.</p>
+      </div>
+        <div class="lab-card">
+          <div><span class="soon-badge">Coming soon</span></div>
+          <p class="muted">This tool is not built yet. Here is what it will do:</p>
+          <ul class="tool-list"><li>Primary 1 topics, verified from NERDC</li><li>Other classes wait for the official NERDC text</li></ul>
+        </div>
+        <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
+    <section class="page" id="tool-print">
+      <div class="page-heading">
+        <p class="eyebrow">Teacher tools</p>
+        <h1>Print and Export Centre</h1>
+        <p class="muted">Download and print examination papers as PDF.</p>
+      </div>
+        <div class="lab-card">
+          <div><span class="tool-badge partial">Partly ready</span></div>
+          <p class="muted small">Printing from the paper builder works now. A separate download area is coming.</p>
+          <button type="button" class="primary-button" data-go="teacher">Open to print →</button>
+        </div>
+        <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
+    <section class="page" id="tool-resources">
+      <div class="page-heading">
+        <p class="eyebrow">Teacher tools</p>
+        <h1>Resource Centre</h1>
+        <p class="muted">Mathematics formulas and teaching references.</p>
+      </div>
+        <div class="lab-card">
+          <h3>Geometry</h3>
+          <p>Area of a rectangle = length × width</p>
+          <p>Area of a triangle = ½ × base × height</p>
+          <p>Area of a circle = πr²</p>
+          <p>Circumference of a circle = 2πr</p>
+          <p>Pythagoras: a² + b² = c² (c is the longest side)</p>
+          <p>Volume of a cuboid = length × width × height</p>
+          <p>Volume of a cylinder = πr²h</p>
+          <p>Sum of angles in a triangle = 180°</p>
+          <p>Sum of interior angles of a polygon with n sides = (n − 2) × 180°</p>
+        </div>
+        <div class="lab-card">
+          <h3>Number and money</h3>
+          <p>Percentage = (part ÷ whole) × 100</p>
+          <p>Simple interest I = PRT ÷ 100 (P = principal, R = rate, T = time in years)</p>
+          <p>Average = sum of values ÷ number of values</p>
+        </div>
+        <div class="lab-card">
+          <h3>Algebra</h3>
+          <p>Quadratic formula: x = (−b ± √(b² − 4ac)) ÷ 2a</p>
+          <p>Gradient = (y₂ − y₁) ÷ (x₂ − x₁)</p>
+          <p>Straight line: y = mx + c (m = gradient, c = y-intercept)</p>
+        </div>
+        <p class="muted small">Formulas are standard mathematics. Check them against your NERDC scheme before setting them in an examination.</p>
+        <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
+      <footer class="footer">
+      <span>© 2026 Kene Math AI</span>
+      <span>A KeneTech product · Turning Ideas into Digital Experiences</span>
+    </footer>
+  </main>
+</div>
+
+<div id="printArea" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/supabase-config.js?v=20261211b"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="/lab.js?v=20261211f"></script>
+<script src="/app.js?v=20261212a"></script>
+</body>
+</html>
