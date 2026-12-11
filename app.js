@@ -2,6 +2,10 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
+  const ICON = {
+    sun: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg> ',
+    moon: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> '
+  };
 
   const authScreen = $("authScreen");
   const appShell = $("appShell");
@@ -113,6 +117,8 @@
     menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   });
 
+  $("sideClose").addEventListener("click", closeMobileMenu);
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMobileMenu();
   });
@@ -121,8 +127,8 @@
     const light = document.body.dataset.theme !== "light";
     document.body.dataset.theme = light ? "light" : "dark";
     $("themeToggle").innerHTML = light
-      ? "🌙 <span>Dark mode</span>"
-      : "☀️ <span>Light mode</span>";
+      ? ICON.moon + "<span>Dark mode</span>"
+      : ICON.sun + "<span>Light mode</span>";
 
     $("themeToggle").setAttribute(
       "aria-label",
@@ -134,7 +140,7 @@
 
   if (localStorage.getItem("kene-theme") === "light") {
     document.body.dataset.theme = "light";
-    $("themeToggle").innerHTML = "🌙 <span>Dark mode</span>";
+    $("themeToggle").innerHTML = ICON.moon + "<span>Dark mode</span>";
   }
 
   const config = window.KENE_SUPABASE_CONFIG;
@@ -294,6 +300,7 @@
     resetChat();
     tTools.hidden = true;
     tLocked.hidden = false;
+    document.body.classList.remove("is-teacher");
     switchTab("login");
   });
 
@@ -588,7 +595,7 @@
   }
 
   pClass.addEventListener("change", () => {
-    const d = curriculum[pClass.value];
+   const d = curriculum[pClass.value];
     pTopic.innerHTML = '<option value="">Select topic</option>' +
       (d ? d.groups.flatMap(g => g.topics).map(t => `<option>${t}</option>`).join("") : "");
   });
@@ -606,6 +613,8 @@
     } catch (_) {}
   }
 
+  function practiceCountValue() { return Math.min(50, Math.max(10, parseInt($("practiceCount").value, 10) || 10)); }
+
   pStart.addEventListener("click", async () => {
     if (!pClass.value || !pTopic.value) {
       quizArea.textContent = "Please choose a class and a topic.";
@@ -620,13 +629,13 @@
       const response = await fetch("/api/practice", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${sd.session.access_token}` },
-        body: JSON.stringify({ cls: pClass.value, topic: pTopic.value, difficulty: pDiff.value, count: $("practiceTimed").checked ? 10 : 5 })
+        body: JSON.stringify({ cls: pClass.value, topic: pTopic.value, difficulty: pDiff.value, count: practiceCountValue() })
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Could not prepare questions.");
       quizMeta = { cls: pClass.value, topic: pTopic.value, difficulty: pDiff.value };
       renderQuiz(result.questions);
-      if ($("practiceTimed").checked) startTimer(600);
+      if ($("practiceTimed").checked) startTimer(practiceCountValue() * 60);
     } catch (error) {
       quizArea.textContent = error.message || "Could not prepare questions.";
     } finally {
@@ -773,6 +782,7 @@
     const ok = !!data;
     tLocked.hidden = ok;
     tTools.hidden = !ok;
+    document.body.classList.toggle("is-teacher", ok);
     if (!ok) return;
     const classes = Object.keys(curriculum).map(c => `<option>${c}</option>`).join("");
     $("qClass").innerHTML = '<option value="">Class</option>' + classes;
@@ -981,4 +991,3 @@
 
   restoreSession();
 })();
-      
