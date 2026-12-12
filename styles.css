@@ -858,3 +858,17 @@ body.reduce-motion::before,body.reduce-motion::after,.pie-slice{animation:none!i
 .ai-actions{display:flex;flex-wrap:wrap;gap:8px}
 .ai-actions button{padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--white);font-size:13px}
 .ai-actions button:disabled{opacity:.4}
+
+/* Compact calculator on phones */
+@media (max-width:560px){
+  .calc-display{padding:10px 12px;gap:4px}
+  .calc-display input{font-size:15px;padding:2px 2px}
+  .calc-result{min-height:30px;font-size:24px}
+  .calc-result.preview{font-size:15px}
+  .calc-result.error{font-size:13px}
+  .angle-row{padding:2px 0;font-size:13px}
+  .angle-toggle{padding:5px 10px;font-size:12px}
+  .keypad{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .keypad .key{min-height:38px;padding:6px 2px;font-size:13px;border-radius:9px}
+  #calcGo{min-height:40px;grid-column:1 / -1}
+}
