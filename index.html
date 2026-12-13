@@ -86,6 +86,7 @@
       <button class="nav-link" data-page="exams"><span>▣</span>Exam Preparation</button>
       <button class="nav-link" data-page="lab"><span>ƒ</span>Math Laboratory</button>
       <button class="nav-link" data-page="formulas"><span>∑</span>Formula Book</button>
+      <button class="nav-link" data-page="results"><span>▥</span>My Results</button>
     </nav>
 
     <div class="nav-label">FOR EDUCATORS</div>
@@ -391,6 +392,7 @@
           <h3>Your question bank</h3>
           <div class="t-grid">
             <select id="fClass" aria-label="Filter by class"></select>
+            <select id="fSubject" aria-label="Filter by subject"></select>
             <select id="fDiff" aria-label="Filter by difficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
             <input id="fSearch" placeholder="Search questions" aria-label="Search">
           </div>
@@ -402,7 +404,12 @@
           <h3>Build a paper from the ticked questions</h3>
           <div class="t-grid">
             <input id="pSchool" placeholder="School name">
-            <input id="pTitle" placeholder="Exam title">
+            <input id="pLocation" placeholder="School location, e.g. Ibadan, Oyo State">
+            <select id="pTerm" aria-label="Examination term"><option value="">Examination term</option><option>First Term</option><option>Second Term</option><option>Third Term</option></select>
+            <input id="pSession" placeholder="Academic session, e.g. 2025/2026">
+            <input id="pTitle" placeholder="Exam title, e.g. Promotion Examination">
+            <input id="pSubject" placeholder="Subject, e.g. Mathematics">
+            <select id="pClass" aria-label="Class"><option value="">Class</option></select>
             <input id="pDuration" placeholder="Time allowed, e.g. 1 hour">
           </div>
           <textarea id="pInstr" rows="2" placeholder="Instructions for students" aria-label="Instructions"></textarea>
@@ -537,7 +544,8 @@
             <h3>Add an objective question</h3>
             <div class="t-grid">
               <select id="oClass" aria-label="Class"></select>
-              <select id="oTopic" aria-label="Topic"><option value="">Topic</option></select>
+              <select id="oSubject" aria-label="Subject"></select>
+              <input id="oTopic" list="topicOptions" aria-label="Topic" placeholder="Topic (type or pick)">
               <select id="oDiff" aria-label="Difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
               <input id="oMarks" type="number" min="1" value="1" aria-label="Marks">
             </div>
@@ -558,7 +566,8 @@
             <p class="muted small">The AI writes the questions and answers. Review them below, then save only the ones you want.</p>
             <div class="t-grid">
               <select id="aiOClass" aria-label="Class"></select>
-              <select id="aiOTopic" aria-label="Topic"><option value="">Topic</option></select>
+              <select id="aiOSubject" aria-label="Subject"></select>
+              <input id="aiOTopic" list="topicOptions" aria-label="Topic" placeholder="Topic (type or pick)">
               <select id="aiODiff" aria-label="Difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
               <input id="aiOCount" type="number" min="1" max="30" value="10" aria-label="Number of questions">
             </div>
@@ -576,7 +585,8 @@
             <h3>Add a theory question</h3>
             <div class="t-grid">
               <select id="thClass" aria-label="Class"></select>
-              <select id="thTopic" aria-label="Topic"><option value="">Topic</option></select>
+              <select id="thSubject" aria-label="Subject"></select>
+              <input id="thTopic" list="topicOptions" aria-label="Topic" placeholder="Topic (type or pick)">
               <select id="thDiff" aria-label="Difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
               <input id="thMarks" type="number" min="1" value="5" aria-label="Marks">
             </div>
@@ -591,7 +601,8 @@
             <p class="muted small">The AI writes the questions and answers. Review them below, then save only the ones you want.</p>
             <div class="t-grid">
               <select id="aiTClass" aria-label="Class"></select>
-              <select id="aiTTopic" aria-label="Topic"><option value="">Topic</option></select>
+              <select id="aiTSubject" aria-label="Subject"></select>
+              <input id="aiTTopic" list="topicOptions" aria-label="Topic" placeholder="Topic (type or pick)">
               <select id="aiTDiff" aria-label="Difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
               <input id="aiTCount" type="number" min="1" max="30" value="10" aria-label="Number of questions">
             </div>
@@ -601,6 +612,16 @@
           </div>
         </div>
       </section>
+
+    <!-- ---------- MY RESULTS ---------- -->
+    <section class="page" id="results">
+      <div class="page-heading">
+        <p class="eyebrow">Your progress</p>
+        <h1>My <span>Results</span></h1>
+        <p class="muted">How you have done in your practice, by answer and by topic.</p>
+      </div>
+      <div id="resultsBody"><p class="muted">Complete a practice set to see your results here.</p></div>
+    </section>
 
     <!-- ---------- FORMULA BOOK ---------- -->
     <section class="page" id="formulas">
@@ -863,6 +884,7 @@
   </main>
 </div>
 
+<datalist id="topicOptions"></datalist>
 <div id="printArea" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>

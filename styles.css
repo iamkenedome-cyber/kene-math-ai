@@ -872,3 +872,23 @@ body.reduce-motion::before,body.reduce-motion::after,.pie-slice{animation:none!i
   .keypad .key{min-height:38px;padding:6px 2px;font-size:13px;border-radius:9px}
   #calcGo{min-height:40px;grid-column:1 / -1}
 }
+
+/* Printed paper heading */
+@media print{
+  #printArea .phead{text-align:center;font-weight:700;margin:2px 0}
+  #printArea h1,#printArea h2{text-align:center}
+}
+
+/* Question bank: edit and duplicate */
+.q-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;flex-shrink:0}
+.q-actions button{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--white);font-size:13px}
+.q-actions button:hover{border-color:var(--cyan)}
+.q-editor{display:grid;gap:10px;margin:6px 0 14px;padding:14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.q-editor textarea{min-height:64px}
+
+/* My Results: accuracy bars by topic */
+.topic-bar{display:grid;gap:6px;margin:12px 0}
+.topic-bar-label{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.topic-bar-label b{color:var(--cyan)}
+.topic-track{height:12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.topic-fill{height:100%;border-radius:999px;transition:width .6s ease}
