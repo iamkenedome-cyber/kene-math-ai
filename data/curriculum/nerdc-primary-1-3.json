@@ -1,0 +1,585 @@
+{
+ "status": "Topics and performance objectives copied from the official NERDC document. Terms and weeks are not in this document, so they are left blank.",
+ "sourceTitle": "NERDC Mathematics Curriculum, Primary 1–3 (pri1-3_maths.pdf)",
+ "sourceUrl": "https://nerdc.gov.ng/content_manager/primary/pri1-3_maths.pdf",
+ "classes": {
+  "Primary 1": {
+   "themes": [
+    {
+     "theme": "Number and Numeration",
+     "topics": [
+      {
+       "title": "Whole numbers 1-5",
+       "objectives": [
+        "sort and classify number of objects in a group or collection",
+        "identify number of objects in a group or collection",
+        "count correctly up to 5",
+        "write correctly numbers 1-5",
+        "arrange numbers 1-5 in order of their magnitudes"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Whole number 0 (Zero)",
+       "objectives": [
+        "recognize that the symbol 0 stands for nothingness",
+        "read the number 0",
+        "write 0"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Whole numbers 6-9",
+       "objectives": [
+        "sort and classify numbers of objects in a group or collection",
+        "identify number of objects in a group or collection",
+        "count and read correctly from 1-9",
+        "write correctly numbers 6-9",
+        "arrange the numbers 6-9 in order of their magnitudes"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Whole number 10",
+       "objectives": [
+        "recognize 10 as a group",
+        "use place value limited to tens and units"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Whole numbers 1-99",
+       "objectives": [
+        "identify and read correctly the numbers 1-99",
+        "write correctly the numbers 1-99"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Fractions",
+       "objectives": [
+        "identify ½ and ¼ using concrete objects and shapes"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Basic Operations",
+     "topics": [
+      {
+       "title": "Addition",
+       "objectives": [
+        "add two whole numbers from 1 to 3 with sum less than 5",
+        "add two or three whole numbers from 1 to 8 with sum not up to 10",
+        "add two or three numbers from 0 to 9 with sum not greater than 18",
+        "add 2-digit whole numbers with sum not greater than 40 without exchanging or renaming",
+        "cross check accuracy in addition"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Subtraction",
+       "objectives": [
+        "subtract from whole numbers not greater than 9",
+        "subtract from whole numbers not greater than 18",
+        "cross check accuracy in subtraction"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Addition (finding missing numbers)",
+       "objectives": [
+        "find missing numbers in a statement",
+        "cross-check the correctness of addition in everyday life"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Subtraction (finding missing numbers)",
+       "objectives": [
+        "find missing numbers in a statement",
+        "cross-check the correctness of subtraction in everyday life"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Algebraic Processes",
+     "topics": [
+      {
+       "title": "Open Sentences",
+       "objectives": [
+        "find missing numbers in an open sentence",
+        "solve simple related open sentences"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Mensuration and Geometry",
+     "topics": [
+      {
+       "title": "Money",
+       "objectives": [
+        "recognize different denominations of Nigerian coins",
+        "add coins to obtain sums not exceeding 25k",
+        "calculate change obtainable from 10k or less",
+        "trace coins using brown and white papers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Length",
+       "objectives": [
+        "develop the idea of length",
+        "compare length of two or three objects",
+        "order similar objects according to lengths",
+        "measure length and distance in their natural units",
+        "apply the length and ordering of lengths in our environment"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Time",
+       "objectives": [
+        "demonstrate knowledge of the idea of time",
+        "mention when certain things are done at home and school"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Weight",
+       "objectives": [
+        "compare the weights of some common objects in the school using the terms light and heavy"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Three dimensional shapes",
+       "objectives": [
+        "sort out cubes, cuboids, cylinders and spheres",
+        "identify and name cuboids, cubes, cylinders and spheres",
+        "distinguish between cuboids and cubes",
+        "mention solid shapes in homes and environment"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Two dimensional shapes",
+       "objectives": [
+        "identify a square, a rectangle and a circle",
+        "match and name a square, a rectangle and a circle",
+        "distinguish between squares and rectangles",
+        "mention square, rectangular and circular shapes in homes"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Everyday Statistics",
+     "topics": [
+      {
+       "title": "Data collection",
+       "objectives": [
+        "collect data on their ages at home and school",
+        "collect data on their heights"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    }
+   ]
+  },
+  "Primary 2": {
+   "themes": [
+    {
+     "theme": "Number and Numeration",
+     "topics": [
+      {
+       "title": "Whole numbers 1-200",
+       "objectives": [
+        "count numbers correctly from 1-200",
+        "identify and read numbers from 1-200",
+        "identify order and write numbers up to 200"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Fractions",
+       "objectives": [
+        "divide a collection of concrete objects into two equal parts and four equal parts",
+        "obtain ¾ of a concrete object"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Basic Operations",
+     "topics": [
+      {
+       "title": "Addition",
+       "objectives": [
+        "add 2-digit numbers without exchanging or renaming",
+        "add 3-digit numbers without exchanging or renaming",
+        "add 2-digit numbers with exchanging or renaming",
+        "add 3 numbers taking two at a time"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Subtraction",
+       "objectives": [
+        "subtract 2-digit numbers without exchanging or renaming",
+        "subtract 2-digit numbers with exchanging and renaming",
+        "apply addition and subtraction in everyday activities"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Multiplication",
+       "objectives": [
+        "multiply numbers using repeated additions",
+        "apply correctness in multiplications as important in everyday activities"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Algebraic Processes",
+     "topics": [
+      {
+       "title": "Open Sentences",
+       "objectives": [
+        "find missing numbers in an open sentence",
+        "solve simple related quantitative aptitude problems"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Mensuration and Geometry",
+     "topics": [
+      {
+       "title": "Money",
+       "objectives": [
+        "enumerate the uses of money",
+        "recognize all types of Nigerian coins and bank notes",
+        "change money up to N20 into small units and shop with money not greater than N20"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Length",
+       "objectives": [
+        "compare their natural units with another, e.g. arm's length",
+        "identify the differences in arm's length and other parts of the body used for measurement",
+        "use metres and centimetres as standard measuring units",
+        "identify the need for lengths and measurement using standardized units"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Time",
+       "objectives": [
+        "give time to the hour and half",
+        "name and arrange days of the week"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Weight",
+       "objectives": [
+        "order objects according to their weights"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Capacity",
+       "objectives": [
+        "identify and name objects that could be used for measuring capacity, e.g. cups, empty containers, buckets",
+        "order containers based on their capacities"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Area",
+       "objectives": [
+        "compare areas of surfaces",
+        "identify the use of standard measuring units"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Three dimensional shapes",
+       "objectives": [
+        "identify and count the flat faces of a cube and a cuboid",
+        "identify and count the corners of a cube and a cuboid",
+        "identify and count the edges of a cube and a cuboid",
+        "identify objects at home that are cuboids and cubes",
+        "identify the curved surfaces of a cylinder",
+        "mention three-dimensional objects in their homes that are cylinders and spheres"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Two dimensional shapes",
+       "objectives": [
+        "identify a square, a rectangle, a circle and a triangle",
+        "indicate which corner of a 2-dimensional shape is a 'square corner'"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Everyday Statistics",
+     "topics": [
+      {
+       "title": "Data collection",
+       "objectives": [
+        "collect data and arrange them in arrays",
+        "collect data and arrange them in groups, such as a group of boys and a group of girls"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    }
+   ]
+  },
+  "Primary 3": {
+   "themes": [
+    {
+     "theme": "Number and Numeration",
+     "topics": [
+      {
+       "title": "Whole numbers up to 999",
+       "objectives": [
+        "count correctly numbers up to 999",
+        "state the place value of a digit in a 3-digit number",
+        "order whole numbers and use the symbols < and >",
+        "mention the need for counting and ordering"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Fractions",
+       "objectives": [
+        "state the fraction of a group of concrete objects",
+        "divide shapes into ½, ⅓, ¼ etc.",
+        "write fractions which have the same value as a given fraction",
+        "use the symbol < or > to order fractions"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Basic Operations",
+     "topics": [
+      {
+       "title": "Addition",
+       "objectives": [
+        "add 2-digit numbers with exchanging or renaming",
+        "add 3-digit numbers",
+        "add 3 numbers taking two at a time",
+        "add fractions with the same denominator",
+        "mention the need for correct addition of numbers and fractions in everyday activities"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Subtraction",
+       "objectives": [
+        "subtract 2-digit numbers with exchanging or renaming",
+        "subtract 3-digit numbers",
+        "subtract 3 numbers taking two at a time",
+        "subtract fractions with the same denominator",
+        "mention the need for correct subtraction of numbers and fractions in everyday activities"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Multiplication",
+       "objectives": [
+        "multiply from 1 × 1 to 9 × 9",
+        "multiply a 2-digit number by a 1-digit number",
+        "multiply three 1-digit numbers taking two at a time",
+        "carry out correct multiplication in everyday activities"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Division",
+       "objectives": [
+        "divide whole numbers not exceeding 48 by 2, 3, 4, 5 and 6 without remainder",
+        "express whole numbers not exceeding 48 as products of factors",
+        "find a missing factor in a given number",
+        "distinguish between factors and multiples",
+        "carry out correct division in everyday activities"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Algebraic Processes",
+     "topics": [
+      {
+       "title": "Open Sentences",
+       "objectives": [
+        "find missing numbers in an open sentence",
+        "identify the relationship between addition and subtraction",
+        "solve related quantitative aptitude problems"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Mensuration and Geometry",
+     "topics": [
+      {
+       "title": "Money",
+       "objectives": [
+        "change money not exceeding N20 into smaller units",
+        "shop effectively with money not greater than N20 using addition and subtraction",
+        "perform simple multiplication involving money with a product not exceeding N20"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Length",
+       "objectives": [
+        "measure the length and/or width of a room, table, building and straight-edged materials",
+        "mention the importance and benefits of standard units of measurement",
+        "find perimeters of regular figures in metres and centimetres by measurement",
+        "identify the perimeter of regular shapes in their environment"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Length II",
+       "objectives": [
+        "compare non-standard measures, e.g. arm's length",
+        "identify the differences in non-standard measures",
+        "use metres and centimetres as standard measuring units",
+        "identify the need for lengths and measurement using standardized units"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Time",
+       "objectives": [
+        "say time accurately in hours and minutes",
+        "give dates in day and month",
+        "mention the importance of time in daily life activities"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Weight",
+       "objectives": [
+        "measure the weights of objects in grams and kilograms",
+        "make meaningful comparisons of the weight of objects such as rocks and minerals",
+        "appreciate the need for grams and kilograms as standard units of measure for transactions"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Capacity",
+       "objectives": [
+        "identify litre as a unit of measuring capacity",
+        "measure liquid, e.g. water, using a graduated cylinder up to any stated number of litres",
+        "identify the need for accuracy in measuring liquids"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Symmetry",
+       "objectives": [
+        "identify shapes with line(s) of symmetry",
+        "identify lines of symmetry in everyday life",
+        "state the properties of squares, rectangles and triangles",
+        "identify that some shapes in everyday life are square, rectangular, triangular and circular",
+        "distinguish between curves and straight lines",
+        "identify the presence of straight lines and curves in real-life situations",
+        "draw squares, rectangles, triangles and circles"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Everyday Statistics",
+     "topics": [
+      {
+       "title": "Pictograms",
+       "objectives": [
+        "read and represent information in pictograms using vertical and horizontal arrangements",
+        "represent information on a pictogram",
+        "identify the most common feature of a pictogram (the mode)",
+        "mention the usefulness of a pictogram and of the mode"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    }
+   ]
+  }
+ }
+         }
