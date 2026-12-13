@@ -892,3 +892,6 @@ body.reduce-motion::before,body.reduce-motion::after,.pie-slice{animation:none!i
 .topic-bar-label b{color:var(--cyan)}
 .topic-track{height:12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
 .topic-fill{height:100%;border-radius:999px;transition:width .6s ease}
+
+/* Teachers do not have student results */
+.is-teacher .nav-link[data-page="results"]{display:none!important}
