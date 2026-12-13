@@ -23,6 +23,22 @@ async function callGemini(apiKey, payload) {
   return last;
 }
 
+// Daily allowance per learner, stored in Supabase (counts survive restarts and cannot be bypassed from the browser)
+async function useDailyAllowance(supabaseUrl, anonKey, token, feature, limit) {
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(new Date());
+  try {
+    const r = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/consume_daily_usage`, {
+      method: "POST",
+      headers: { apikey: anonKey, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_day: day, p_feature: feature, p_limit: limit })
+    });
+    if (!r.ok) { console.error("Usage check failed", r.status); return "error"; }
+    return (await r.json()) === true ? "ok" : "limit";
+  } catch (e) {
+    console.error("Usage check error", e.message);
+    return "error";
+  }
+}
 const hits = new Map();
 function limited(id) {
   const now = Date.now();
@@ -67,11 +83,15 @@ export default async function handler(req, res) {
     if (!userCheck.ok) return res.status(401).json({ error: "Your session has expired. Please log in again." });
     const user = await userCheck.json();
     if (limited(user.id || token.slice(-20))) return res.status(429).json({ error: "Please wait a minute before generating more questions." });
+    const usage = await useDailyAllowance(supabaseUrl, supabaseAnonKey, token, "teacher", 30);
+    if (usage === "error") return res.status(503).json({ error: "Usage check is not available right now. Please try again shortly." });
+    if (usage === "limit") return res.status(429).json({ error: "You have reached today's limit for this feature. Please come back tomorrow." });
 
     const b = req.body || {};
     const kind = KINDS.includes(b.kind) ? b.kind : null;
     const cls = CLASSES.includes(b.cls) ? b.cls : null;
     const topic = typeof b.topic === "string" ? b.topic.trim().slice(0, 100) : "";
+    const subject = typeof b.subject === "string" && b.subject.trim() ? b.subject.trim().slice(0, 60) : "Mathematics";
     const difficulty = LEVELS.includes(b.difficulty) ? b.difficulty : "Medium";
     const count = Math.min(10, Math.max(1, parseInt(b.count, 10) || 10));
     const avoid = Array.isArray(b.avoid) ? b.avoid.filter(x => typeof x === "string").slice(0, 50).map(x => x.slice(0, 200)) : [];
@@ -81,10 +101,10 @@ export default async function handler(req, res) {
     const common = `for a Nigerian ${cls} learner on the topic "${topic}". Difficulty: ${difficulty}. Use vocabulary suited to ${cls} and Nigerian contexts (naira, markets, transport, school) where natural. Write mathematics with LaTeX delimiters \\( ... \\). Work every answer out carefully and check it before writing.${avoidText}`;
     let prompt, schema;
     if (kind === "objective") {
-      prompt = `Write ${count} multiple-choice mathematics questions ${common} Each question has exactly 4 distinct options and exactly one correct option. "correct" is the 0-based index of the correct option. "answer" is the worked solution in 1-4 sentences. "marks" is 1, 2 or 3.`;
+      prompt = `Write ${count} multiple-choice ${subject} questions ${common} Each question has exactly 4 distinct options and exactly one correct option. "correct" is the 0-based index of the correct option. "answer" is the worked solution in 1-4 sentences. "marks" is 1, 2 or 3.`;
       schema = OBJECTIVE_SCHEMA;
     } else {
-      prompt = `Write ${count} theory mathematics questions ${common} Each question has a short "stem" (may be an empty string) and 2 or 3 "parts", in order (they will be labelled a, b and c). Each part has "text" (the question for that part), "marks" (1 to 5) and "answer" (a model answer showing the key working, 1-5 sentences).`;
+      prompt = `Write ${count} theory ${subject} questions ${common} Each question has a short "stem" (may be an empty string) and 2 or 3 "parts", in order (they will be labelled a, b and c). Each part has "text" (the question for that part), "marks" (1 to 5) and "answer" (a model answer showing the key working, 1-5 sentences).`;
       schema = THEORY_SCHEMA;
     }
 
@@ -117,4 +137,4 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(500).json({ error: "Could not connect. Please try again shortly." });
   }
-}
+    }
