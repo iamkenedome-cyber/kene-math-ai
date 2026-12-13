@@ -1,0 +1,661 @@
+{
+ "status": "Topics and performance objectives copied from the official NERDC document. Terms and weeks are not in this document, so they are left blank.",
+ "sourceTitle": "NERDC Mathematics Curriculum, JSS 1–3 (jss1-3_maths.pdf)",
+ "sourceUrl": "https://nerdc.gov.ng/content_manager/jss/jss1-3_maths.pdf",
+ "classes": {
+  "JSS 1": {
+   "themes": [
+    {
+     "theme": "Numbers and Numeration",
+     "topics": [
+      {
+       "title": "Whole numbers (millions, billions and trillions)",
+       "objectives": [
+        "count and write in millions and billions",
+        "count and write in trillions",
+        "apply the counting, writing and reading of large numbers in everyday life",
+        "solve problems in quantitative aptitude reasoning using large numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "LCM",
+       "objectives": [
+        "identify common multiples of two or more whole numbers",
+        "find the LCM of whole numbers using the factor, multiple and index methods"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "HCF",
+       "objectives": [
+        "identify common factors of whole numbers",
+        "find the HCF of whole numbers",
+        "identify the difference between LCM and HCF",
+        "solve problems on quantitative aptitude involving LCM and HCF"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Counting in base 2",
+       "objectives": [
+        "count in groups of twos"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Conversion of base 10 numerals to binary numbers",
+       "objectives": [
+        "convert base 10 numerals to binary numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Fractions",
+       "objectives": [
+        "identify equivalent fractions of any given fraction",
+        "apply equivalent fractions in sharing of commodities, e.g. food, money",
+        "solve problems in quantitative aptitude reasoning in equivalent fractions",
+        "arrange given fractions in ascending or descending order",
+        "convert fractions to decimals and decimals to fractions",
+        "convert fractions to percentages and percentages to fractions"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Basic Operations",
+     "topics": [
+      {
+       "title": "Addition and subtraction",
+       "objectives": [
+        "add and subtract any given numbers correctly",
+        "state the place value of each number in the sum or difference",
+        "draw and use a number line to illustrate directed numbers",
+        "add and subtract positive and negative integers on the number line",
+        "interpret and relate positive and negative numbers to everyday activities"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Addition and subtraction of fractions",
+       "objectives": [
+        "solve given problems on addition and subtraction of fractions",
+        "solve word problems involving addition and subtraction of fractions"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Multiplication and division of fractions",
+       "objectives": [
+        "solve problems on multiplication of fractions",
+        "solve problems on division of fractions",
+        "solve word problems involving multiplication and division of fractions"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Estimation",
+       "objectives": [
+        "estimate the dimensions and distances within the school",
+        "estimate the capacity and mass of given objects",
+        "estimate other things in day-to-day activities",
+        "solve problems on quantitative reasoning in estimation"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Approximation",
+       "objectives": [
+        "approximate answers to addition and subtraction problems to a given degree of accuracy",
+        "approximate answers to multiplication and division problems to a given degree of accuracy",
+        "round numbers to the nearest 10, 100 and 1000",
+        "apply approximation involving basic operations in everyday life",
+        "solve problems on quantitative reasoning in approximation"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Addition of numbers in base 2",
+       "objectives": [
+        "add two or three 3-digit binary numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Subtraction of numbers in base 2",
+       "objectives": [
+        "subtract two 3-digit binary numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Multiplication of numbers in base 2",
+       "objectives": [
+        "multiply two 2-digit binary numbers"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Algebraic Processes",
+     "topics": [
+      {
+       "title": "Use of symbols",
+       "objectives": [
+        "solve problems expressed in open sentences",
+        "identify the relationship between addition and subtraction, and between multiplication and division",
+        "use letters to represent symbols or shapes in open sentences",
+        "solve open sentences involving two arithmetic operations",
+        "solve word problems involving the use of symbols",
+        "solve quantitative aptitude problems on the use of symbols"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Simplification of algebraic expressions",
+       "objectives": [
+        "identify and collect like terms in a given expression",
+        "identify the coefficient of a given algebraic term, including positive and negative coefficients",
+        "perform basic arithmetic operations on expressions of similar terms",
+        "insert and remove brackets and simplify expressions",
+        "solve related word problems and quantitative aptitude problems"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Simple equations",
+       "objectives": [
+        "translate word sentences into mathematical equations",
+        "use mathematical equations to represent word sentences",
+        "solve simple equations and cross-check the answers"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Mensuration and Geometry",
+     "topics": [
+      {
+       "title": "Plane shapes",
+       "objectives": [
+        "state the similarities and differences between square, rectangle, triangle, trapezium, parallelogram and circle",
+        "find the perimeter of regular plane shapes",
+        "find the area of plane shapes such as squares, rectangles and parallelograms",
+        "find the area of real-life plane objects"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Three dimensional figures",
+       "objectives": [
+        "identify the properties of cubes and cuboids",
+        "identify the properties of pyramids and cones",
+        "identify the properties of cylinders and spheres",
+        "find the volume of a cube and a cuboid"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Construction",
+       "objectives": [
+        "construct parallel and perpendicular lines",
+        "bisect a given line segment",
+        "construct angles of 90 and 60 degrees"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Angles",
+       "objectives": [
+        "measure angles",
+        "identify vertically opposite, adjacent, alternate and corresponding angles",
+        "state the properties of angles",
+        "identify angles at a point and angles on a straight line, and state their properties"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Everyday Statistics",
+     "topics": [
+      {
+       "title": "Need for statistics",
+       "objectives": [
+        "list the purposes of statistics",
+        "recognize the usefulness of statistics for planning purposes",
+        "apply the occurrence of chance events and probabilities in everyday life",
+        "recognize the usefulness of statistics for prediction"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Data collection",
+       "objectives": [
+        "collect data in the class"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Median",
+       "objectives": [
+        "define the median",
+        "find the median of a given set of data, from odd-numbered and even-numbered data"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    }
+   ]
+  },
+  "JSS 2": {
+   "themes": [
+    {
+     "theme": "Numbers and Numeration",
+     "topics": [
+      {
+       "title": "Whole numbers",
+       "objectives": [
+        "express any whole number in standard form",
+        "express decimal numbers in standard form",
+        "find the prime factors of numbers not greater than 200",
+        "express numbers as products of their prime factors",
+        "find the LCM of numbers",
+        "find the HCF of numbers",
+        "identify perfect squares, find squares, and find square roots of perfect squares using the factor method",
+        "find the square root of any given number",
+        "solve quantitative reasoning problems on these contents"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Fractions",
+       "objectives": [
+        "convert simple fractions to ratios, decimals and percentages, and vice versa",
+        "solve quantitative reasoning problems on conversions of fractions to ratios, decimals and percentages"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Basic Operations",
+     "topics": [
+      {
+       "title": "Transactions in homes and offices",
+       "objectives": [
+        "solve problems relating to household and office arithmetic",
+        "solve simple commercial arithmetic relating to profit, interest, discount and commission"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Approximation",
+       "objectives": [
+        "approximate numbers to a given degree of accuracy, using decimal places and significant figures",
+        "solve quantitative reasoning problems related to approximation"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Multiplication and division of directed numbers",
+       "objectives": [
+        "obtain squares and square roots of numbers from tables",
+        "interpret and use tables, charts, records and schedules",
+        "carry out correct multiplication and division involving directed numbers"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Algebraic Processes",
+     "topics": [
+      {
+       "title": "Algebraic expressions",
+       "objectives": [
+        "expand a given algebraic expression",
+        "factorize simple algebraic expressions",
+        "use a quadratic equation box to expand and factorize quadratic expressions",
+        "solve quantitative reasoning problems",
+        "simplify algebraic expressions on fractions with monomial denominators",
+        "interpret and solve word problems involving algebraic fractions"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Simple equations",
+       "objectives": [
+        "solve problems on simple equations"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Linear inequalities",
+       "objectives": [
+        "identify a linear inequality in one variable",
+        "solve a linear inequality in one variable",
+        "represent solutions of linear inequalities in one variable on a number line",
+        "solve word problems involving linear inequalities in one variable"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Graphs",
+       "objectives": [
+        "identify the x-axis and y-axis",
+        "plot points on the Cartesian plane",
+        "prepare a table of values",
+        "plot the graph of linear equations in two variables",
+        "interpret the plotted graph",
+        "plot linear graphs from real-life situations",
+        "solve quantitative aptitude problems"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Mensuration and Geometry",
+     "topics": [
+      {
+       "title": "Plane figures and shapes",
+       "objectives": [
+        "state the properties of parallelogram, rhombus and kite",
+        "identify these shapes in their environment",
+        "draw plane objects to scale",
+        "convert actual length to scale and vice versa",
+        "apply scale drawing to solve measurement problems",
+        "solve quantitative aptitude problems related to plane shapes and scale drawing"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Angles",
+       "objectives": [
+        "find the sum of angles of triangles",
+        "find the sum of angles in a quadrilateral",
+        "find the sum of the interior angles of a polygon",
+        "distinguish between angles of elevation and angles of depression",
+        "use angles of elevation and depression in calculating distances and heights using scale drawing",
+        "identify the relationship between angles of elevation and depression",
+        "solve quantitative aptitude problems related to angles"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Bearing",
+       "objectives": [
+        "identify the cardinal points",
+        "locate the position of objects using 3-digit bearings and compass bearings",
+        "find distances between objects using scale drawing"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Construction",
+       "objectives": [
+        "construct triangles given two sides and the included angle, two angles and the side between them, or all three sides",
+        "bisect any given angle"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Everyday Statistics",
+     "topics": [
+      {
+       "title": "Data presentation",
+       "objectives": [
+        "present data in an ordered form",
+        "construct frequency tables from given data",
+        "draw pie charts",
+        "read information from pie charts",
+        "generate and use data for statistical purposes",
+        "interpret and use tables, charts, records and schedules"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Probability",
+       "objectives": [
+        "discuss the occurrence of chance events in everyday life",
+        "determine the probability of certain events",
+        "apply the occurrence of chance events and probabilities in everyday life"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    }
+   ]
+  },
+  "JSS 3": {
+   "themes": [
+    {
+     "theme": "Numbers and Numeration",
+     "topics": [
+      {
+       "title": "Whole numbers",
+       "objectives": [
+        "revise basic operations in the binary system",
+        "convert numbers in binary to other bases and vice versa",
+        "solve quantitative aptitude problems on binary number systems",
+        "use a computer to do simple mathematical calculations",
+        "translate word problems into numerical expressions",
+        "simplify expressions involving brackets and fractions",
+        "solve problems involving direct and inverse proportions and apply them to practical problems",
+        "solve problems on compound interest and apply it in daily life"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Rational and non-rational numbers",
+       "objectives": [
+        "identify rational and non-rational numbers",
+        "determine practically the approximate value of the number pi"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Basic Operations",
+     "topics": [
+      {
+       "title": "Addition of numbers in base 2",
+       "objectives": [
+        "add two or three 3-digit binary numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Subtraction of numbers in base 2",
+       "objectives": [
+        "subtract two 3-digit binary numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Multiplication of numbers in base 2",
+       "objectives": [
+        "multiply two 2-digit binary numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Division of numbers in base 2",
+       "objectives": [
+        "divide two 3-digit binary numbers"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Algebraic Processes",
+     "topics": [
+      {
+       "title": "Factorization",
+       "objectives": [
+        "factorize simple algebraic expressions",
+        "factorize quadratic algebraic expressions using the quadratic equation box",
+        "solve word problems involving factorization"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Simple equations involving fractions",
+       "objectives": [
+        "solve simple equations involving fractions",
+        "solve simple word problems leading to equations involving fractions"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Simultaneous linear equations",
+       "objectives": [
+        "compile a table of values for linear functions",
+        "solve simultaneous linear equations in two variables graphically",
+        "solve simultaneous linear equations in two variables using the elimination method",
+        "apply the elimination method to real-life problems",
+        "solve simultaneous linear equations in two variables using the substitution method",
+        "apply the substitution method to real-life problems"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Mensuration and Geometry",
+     "topics": [
+      {
+       "title": "Similar shapes",
+       "objectives": [
+        "identify similar figures: triangles, rectangles, squares, cubes and cuboids",
+        "identify the presence of similar shapes in the environment",
+        "enlarge figures using scale factors",
+        "calculate lengths, areas and volumes of similar figures",
+        "solve quantitative reasoning problems involving similar shapes"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Trigonometry",
+       "objectives": [
+        "identify sine, cosine and tangent of an acute angle",
+        "solve problems on the applications of trigonometric ratios to finding distances and lengths",
+        "apply trigonometric ratios in solving real-world problems"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Area of plane figures",
+       "objectives": [
+        "find the area of triangles",
+        "find the area of parallelograms",
+        "find the area of trapeziums",
+        "find the area of circles and sectors",
+        "solve word problems involving areas",
+        "solve quantitative aptitude problems on areas"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Construction",
+       "objectives": [
+        "construct angles of 45 degrees and 30 degrees",
+        "copy a given angle using a pair of compasses",
+        "construct simple plane shapes"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Everyday Statistics",
+     "topics": [
+      {
+       "title": "Measures of central tendency",
+       "objectives": [
+        "review previous work on mean, median and mode",
+        "calculate the median of given data",
+        "find the mode of given data",
+        "calculate the mean of given data",
+        "find the range of given data",
+        "apply measures of central tendency to analyze given information"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Data presentation (pie charts)",
+       "objectives": [
+        "represent and interpret information on pie charts"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    }
+   ]
+  }
+ }
+}    
+ 
