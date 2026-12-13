@@ -1,6 +1,6 @@
 const CLASSES = ["Primary 1","Primary 2","Primary 3","Primary 4","Primary 5","Primary 6","JSS 1","JSS 2","JSS 3","SS 1","SS 2","SS 3"];
 const LEVELS = ["Easy", "Medium", "Hard"];
-const MODELS = [process.env.GEMINI_MODEL, "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"].filter(Boolean);
+const MODELS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"].filter(Boolean);
 async function callGemini(apiKey, payload, level) {
   let last = { ok: false, status: 502, data: {} };
   for (const model of MODELS) {
@@ -23,6 +23,22 @@ async function callGemini(apiKey, payload, level) {
     }
   }
   return last;
+}
+// Daily allowance per learner, stored in Supabase (counts survive restarts and cannot be bypassed from the browser)
+async function useDailyAllowance(supabaseUrl, anonKey, token, feature, limit) {
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(new Date());
+  try {
+    const r = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/consume_daily_usage`, {
+      method: "POST",
+      headers: { apikey: anonKey, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_day: day, p_feature: feature, p_limit: limit })
+    });
+    if (!r.ok) { console.error("Usage check failed", r.status); return "error"; }
+    return (await r.json()) === true ? "ok" : "limit";
+  } catch (e) {
+    console.error("Usage check error", e.message);
+    return "error";
+  }
 }
 const hits = new Map();
 function limited(id) {
@@ -49,6 +65,9 @@ export default async function handler(req, res) {
     if (!userCheck.ok) return res.status(401).json({ error: "Your session has expired. Please log in again." });
     const user = await userCheck.json();
     if (limited(user.id || token.slice(-20))) return res.status(429).json({ error: "Please wait a minute before starting another practice set." });
+    const usage = await useDailyAllowance(supabaseUrl, supabaseAnonKey, token, "practice", 30);
+    if (usage === "error") return res.status(503).json({ error: "Usage check is not available right now. Please try again shortly." });
+    if (usage === "limit") return res.status(429).json({ error: "You have reached today's limit for this feature. Please come back tomorrow." });
 
     const b = req.body || {};
     const cls = CLASSES.includes(b.cls) ? b.cls : null;
@@ -83,4 +102,4 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(500).json({ error: "Could not connect. Please try again shortly." });
   }
-  }
+                                  }
