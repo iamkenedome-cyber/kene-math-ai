@@ -1,7 +1,7 @@
 const CLASSES = ["Primary 1","Primary 2","Primary 3","Primary 4","Primary 5","Primary 6","JSS 1","JSS 2","JSS 3","SS 1","SS 2","SS 3"];
 const LEVELS = ["Easy", "Medium", "Hard"];
 const KINDS = ["objective", "theory"];
-const MODELS = [process.env.GEMINI_MODEL, "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"].filter(Boolean);
+const MODELS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"].filter(Boolean);
 
 async function callGemini(apiKey, payload) {
   let last = { ok: false, status: 502, data: {} };
@@ -137,4 +137,5 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(500).json({ error: "Could not connect. Please try again shortly." });
   }
-    }
+                                      }
+                                                                 
