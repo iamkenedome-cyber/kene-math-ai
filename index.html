@@ -232,6 +232,7 @@
         <button class="feature-card" type="button" data-go="teacher"><span class="feature-icon cyan">✎</span><strong>Teacher Question Centre</strong><small>Create, organise and print questions.</small><span class="card-arrow">↗</span></button>
       </div>
 
+      <div class="lab-card" style="margin-bottom:14px"><span class="soon-badge">Coming soon</span><h3>Leaderboard</h3><p class="muted small">See how you rank among learners. Coming later.</p></div>
       <p class="bottom-note"><span>✦</span> Small steps today can lead to big progress tomorrow.</p>
 
 
@@ -400,7 +401,11 @@
           <p id="eqOut" class="lab-out"></p>
         </div>
       </div>
-      <p class="muted small">Graph plotter, geometry tools and formula explorer are planned.</p>
+      <div class="lab-grid">
+        <div class="lab-card"><span class="soon-badge">Coming soon</span><h3>Graph plotter</h3><p class="muted small">Plot equations and see their graphs.</p></div>
+        <div class="lab-card"><span class="soon-badge">Coming soon</span><h3>Geometry tools</h3><p class="muted small">Construct and measure shapes step by step.</p></div>
+        <div class="lab-card"><span class="soon-badge">Coming soon</span><h3>Formula explorer</h3><p class="muted small">Explore how formulas change as values change.</p></div>
+      </div>
     </section>
 
     <!-- ---------- TEACHER ---------- -->
@@ -573,6 +578,18 @@
         </div>
       </div>
 
+      <div class="settings-group">
+        <h2 class="settings-title"><span class="s-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M12 15h9M18 15v3M21 15v-2"/></svg></span>Sign-in</h2>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>Passkey sign-in</strong>
+              <small class="muted">Sign in with your phone's fingerprint or face unlock. Coming soon.</small>
+            </div>
+            <span class="soon-badge">Coming soon</span>
+          </div>
+        </div>
+      </div>
       <p class="muted small settings-note">Preferences such as theme and default mode are saved on this device. Your name and password are saved to your account.</p>
     </section>
 
@@ -610,6 +627,7 @@
               <select id="aiODiff" aria-label="Difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
               <input id="aiOCount" type="number" min="1" max="30" value="10" aria-label="Number of questions">
             </div>
+            <p class="muted small">Selecting two or more topics at once: coming soon.</p>
             <button type="button" class="primary-button" id="aiOGo">Generate questions</button>
             <p id="aiOMsg" class="lab-out" aria-live="polite"></p>
             <div id="aiOPreview" class="ai-preview" hidden></div>
@@ -645,6 +663,7 @@
               <select id="aiTDiff" aria-label="Difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
               <input id="aiTCount" type="number" min="1" max="30" value="10" aria-label="Number of questions">
             </div>
+            <p class="muted small">Selecting two or more topics at once: coming soon.</p>
             <button type="button" class="primary-button" id="aiTGo">Generate questions</button>
             <p id="aiTMsg" class="lab-out" aria-live="polite"></p>
             <div id="aiTPreview" class="ai-preview" hidden></div>
