@@ -1,0 +1,157 @@
+{
+ "status": "Published SS2 first-term science topic outlines (2025), supplied by you. Not yet verified against the official NERDC scheme. These cover the first term only; the second and third terms are not included. Topics are not arranged by week.",
+ "sourceTitle": "SS2 Science Subjects – First Term Topic Outline (2025)",
+ "sourceUrl": "https://lmis.nerdcportals.com.ng/s2_science",
+ "groups": [
+  {
+   "name": "Biology",
+   "topics": [
+    "Classification of Living Organisms",
+    "Kingdom Monera and Protista",
+    "Kingdom Fungi",
+    "Kingdom Plantae – Bryophytes and Pteridophytes",
+    "Kingdom Plantae – Gymnosperms and Angiosperms",
+    "Kingdom Animalia – Invertebrates",
+    "Kingdom Animalia – Vertebrates",
+    "Digestive System in Humans",
+    "Circulatory System in Humans",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Chemistry",
+   "topics": [
+    "Periodic Table – Development and Arrangement",
+    "Groups and Periods",
+    "Trends in the Periodic Table",
+    "Chemical Bonding – Ionic and Covalent Bonding",
+    "Chemical Bonding – Metallic Bonding",
+    "Gas Laws – Boyle's Law",
+    "Gas Laws – Charles' Law",
+    "Ideal Gas Equation",
+    "Solutions – Types and Properties",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Physics",
+   "topics": [
+    "Pressure in Fluids",
+    "Archimedes' Principle",
+    "Law of Flotation",
+    "Machines – Simple Machines and Their Uses",
+    "Work, Energy and Power – Calculations",
+    "Heat – Expansion of Solids, Liquids and Gases",
+    "Heat Transfer – Conduction, Convection and Radiation",
+    "Sound – Production and Properties",
+    "Wave Motion – Types and Properties",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Agricultural Science",
+   "topics": [
+    "Farm Structures and Buildings",
+    "Farm Fencing",
+    "Farm Irrigation",
+    "Agricultural Mechanization",
+    "Farm Power Sources",
+    "Crop Pests – Identification and Control",
+    "Crop Diseases – Causes and Control",
+    "Pasture and Forage Crops",
+    "Rangeland Management",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Further Mathematics",
+   "topics": [
+    "Functions – Types and Notation",
+    "Graphs of Functions",
+    "Inequalities and Regions",
+    "Coordinate Geometry – Straight Line",
+    "Circle Geometry",
+    "Trigonometric Ratios of Special Angles",
+    "Trigonometric Identities",
+    "Differentiation – Applications",
+    "Integration – Applications",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Physical Education",
+   "topics": [
+    "Physical Fitness and Health",
+    "Safety Rules in Physical Activities",
+    "Athletics – Sprinting Techniques",
+    "Athletics – Hurdles",
+    "Ball Games – Basketball Basics",
+    "Ball Games – Volleyball Basics",
+    "Racket Games – Badminton",
+    "Swimming – Basic Strokes",
+    "Sports Injuries and Prevention",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Health Education",
+   "topics": [
+    "Personal and Community Health",
+    "Food Hygiene and Sanitation",
+    "Water Supply and Sanitation",
+    "Waste Disposal Methods",
+    "Immunization and Vaccination",
+    "First Aid – Practical",
+    "Communicable Diseases – Examples",
+    "Non-Communicable Diseases – Examples",
+    "Health Organizations – WHO, UNICEF and Red Cross",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Food and Nutrition",
+   "topics": [
+    "Food Nutrients – Review and Classification",
+    "Energy-Giving Foods – Functions and Deficiency",
+    "Protective Foods – Vitamins and Minerals",
+    "Body-Building Foods – Proteins",
+    "Food Spoilage – Causes",
+    "Food Preservation – Traditional Methods",
+    "Food Preservation – Modern Methods",
+    "Food Storage Facilities",
+    "Kitchen Equipment and Their Uses",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Geography",
+   "topics": [
+    "Earth's Internal Structure",
+    "Types of Rocks",
+    "Weathering and Erosion",
+    "Agents of Denudation – Water",
+    "Agents of Denudation – Wind",
+    "River Processes and Landforms",
+    "Lakes and Their Importance",
+    "Ocean Currents and Tides",
+    "Climate of Nigeria",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Technical Drawing",
+   "topics": [
+    "Review of Basic Drawing Instruments",
+    "Scales and Scaling Techniques",
+    "Dimensioning",
+    "Orthographic Projection – First Angle",
+    "Orthographic Projection – Third Angle",
+    "Isometric Projection",
+    "Oblique Projection",
+    "Sectional Views",
+    "Building Drawing – Foundation",
+    "Revision and Tests"
+   ]
+  }
+ ]
+     }
