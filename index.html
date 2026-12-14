@@ -186,6 +186,7 @@
           <button class="feature-card" type="button" data-go="tools"><span class="feature-icon cyan">⚒</span><strong>Teacher Tools</strong><small>Question bank, papers and printing.</small><span class="card-arrow">↗</span></button>
           <button class="feature-card" type="button" data-go="lab"><span class="feature-icon green">ƒ</span><strong>Math Laboratory</strong><small>Check calculations quickly.</small><span class="card-arrow">↗</span></button>
         <button class="feature-card" type="button" data-go="formulas"><span class="feature-icon gold">∑</span><strong>Formula Book</strong><small>Over 40 key formulas, searchable.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card admin-only" type="button" data-go="admin-home"><span class="feature-icon gold">⚙</span><strong>Admin dashboard</strong><small>Manage users, academics, content and the system.</small><span class="card-arrow">↗</span></button>
         </div>
       </div>
 
@@ -780,41 +781,15 @@
     <section class="page" id="admin-home">
       <div class="page-heading">
         <p class="eyebrow">Admin</p>
-        <h1>Control <span>Centre</span></h1>
-        <p class="muted">Everything for running Kene Math AI, in one place.</p>
+        <h1>Admin <span>Dashboard</span></h1>
+        <p class="muted">Choose an area to manage.</p>
       </div>
-      <div class="stat-grid admin-stats">
-        <div class="stat"><b>—</b><span>Students</span></div>
-        <div class="stat"><b>—</b><span>Teachers</span></div>
-        <div class="stat"><b>—</b><span>Questions saved</span></div>
-        <div class="stat"><b>—</b><span>AI requests today</span></div>
-      </div>
-      <p class="muted small">Live numbers connect in the next stage. Until then, nothing is shown as a real figure.</p>
-      <div class="admin-grid">
-          <div class="admin-card">
-            <h3>Overview</h3>
-            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-home">Executive Dashboard</button><button type="button" class="admin-chip" data-go="admin-analytics">Analytics & Reports</button></div>
-          </div>
-          <div class="admin-card">
-            <h3>User Management</h3>
-            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-students">Students</button><button type="button" class="admin-chip" data-go="admin-teachers">Teachers</button><button type="button" class="admin-chip" data-go="admin-schools">Schools</button></div>
-          </div>
-          <div class="admin-card">
-            <h3>Academic Management</h3>
-            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-curriculum">Curriculum Management</button><button type="button" class="admin-chip" data-go="admin-questions">Questions & Examinations</button><button type="button" class="admin-chip" data-go="admin-performance">Student Performance</button></div>
-          </div>
-          <div class="admin-card">
-            <h3>Ai Management</h3>
-            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-ai-control">AI Control Centre</button><button type="button" class="admin-chip" data-go="admin-ai-usage">AI Usage & Monitoring</button></div>
-          </div>
-          <div class="admin-card">
-            <h3>Business &amp; Content</h3>
-            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-subscriptions">Subscriptions & Payments</button><button type="button" class="admin-chip" data-go="admin-content">Website Content</button><button type="button" class="admin-chip" data-go="admin-announcements">Announcements</button></div>
-          </div>
-          <div class="admin-card">
-            <h3>System</h3>
-            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-security">Security & Permissions</button><button type="button" class="admin-chip" data-go="admin-backups">Database & Backups</button><button type="button" class="admin-chip" data-go="admin-health">System Health</button><button type="button" class="admin-chip" data-go="admin-features">Feature Controls</button><button type="button" class="admin-chip" data-go="admin-support">Support & Feedback</button><button type="button" class="admin-chip" data-go="admin-settings">Settings</button></div>
-          </div>
+      <div class="feature-grid">
+        <button type="button" class="feature-card" data-go="admin-sec-users"><span class="feature-icon cyan">✳</span><strong>User Management</strong><small>3 options</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-sec-academic"><span class="feature-icon cyan">✳</span><strong>Academic Management</strong><small>3 options</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-sec-business"><span class="feature-icon cyan">✳</span><strong>Business and Content</strong><small>3 options</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-sec-ai"><span class="feature-icon cyan">✳</span><strong>AI Management</strong><small>2 options</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-sec-system"><span class="feature-icon cyan">✳</span><strong>System</strong><small>6 options</small><span class="card-arrow">↗</span></button>
       </div>
     </section>
 
@@ -1052,6 +1027,77 @@
       </div>
     </section>
 
+    <section class="page" id="admin-sec-users">
+      <div class="page-heading">
+        <p class="eyebrow">Admin</p>
+        <h1>User Management</h1>
+        <p class="muted">Choose an option.</p>
+      </div>
+      <div class="feature-grid">
+        <button type="button" class="feature-card" data-go="admin-students"><span class="feature-icon blue">▣</span><strong>Students</strong><small>View, search and manage student accounts.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-teachers"><span class="feature-icon blue">▣</span><strong>Teachers</strong><small>Approve, suspend or remove teacher accounts.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-schools"><span class="feature-icon blue">▣</span><strong>Schools</strong><small>Register schools and link teachers to them.</small><span class="card-arrow">↗</span></button>
+      </div>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
+    </section>
+
+    <section class="page" id="admin-sec-academic">
+      <div class="page-heading">
+        <p class="eyebrow">Admin</p>
+        <h1>Academic Management</h1>
+        <p class="muted">Choose an option.</p>
+      </div>
+      <div class="feature-grid">
+        <button type="button" class="feature-card" data-go="admin-curriculum"><span class="feature-icon blue">▣</span><strong>Curriculum Management</strong><small>Manage class topics, subjects and curriculum files.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-questions"><span class="feature-icon blue">▣</span><strong>Questions & Examinations</strong><small>Review the question bank and examination papers.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-performance"><span class="feature-icon blue">▣</span><strong>Student Performance</strong><small>See how learners are doing by topic and class.</small><span class="card-arrow">↗</span></button>
+      </div>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
+    </section>
+
+    <section class="page" id="admin-sec-business">
+      <div class="page-heading">
+        <p class="eyebrow">Admin</p>
+        <h1>Business and Content</h1>
+        <p class="muted">Choose an option.</p>
+      </div>
+      <div class="feature-grid">
+        <button type="button" class="feature-card" data-go="admin-subscriptions"><span class="feature-icon blue">▣</span><strong>Subscriptions & Payments</strong><small>Plans, payments and billing status.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-content"><span class="feature-icon blue">▣</span><strong>Website Content</strong><small>Edit the founder section, project portfolio and page text.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-announcements"><span class="feature-icon blue">▣</span><strong>Announcements</strong><small>Post notices for students and teachers.</small><span class="card-arrow">↗</span></button>
+      </div>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
+    </section>
+
+    <section class="page" id="admin-sec-system">
+      <div class="page-heading">
+        <p class="eyebrow">Admin</p>
+        <h1>System</h1>
+        <p class="muted">Choose an option.</p>
+      </div>
+      <div class="feature-grid">
+        <button type="button" class="feature-card" data-go="admin-security"><span class="feature-icon blue">▣</span><strong>Security & Permissions</strong><small>Roles, access rules and the audit trail.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-backups"><span class="feature-icon blue">▣</span><strong>Database & Backups</strong><small>Backup status and data export.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-health"><span class="feature-icon blue">▣</span><strong>System Health</strong><small>Service status and uptime.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-features"><span class="feature-icon blue">▣</span><strong>Feature Controls</strong><small>Switch features on or off for everyone.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-support"><span class="feature-icon blue">▣</span><strong>Support & Feedback</strong><small>Messages and feedback from users.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-settings"><span class="feature-icon blue">▣</span><strong>Settings</strong><small>Admin preferences and site settings.</small><span class="card-arrow">↗</span></button>
+      </div>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
+    </section>
+
+    <section class="page" id="admin-sec-ai">
+      <div class="page-heading">
+        <p class="eyebrow">Admin</p>
+        <h1>AI Management</h1>
+        <p class="muted">Choose an option.</p>
+      </div>
+      <div class="feature-grid">
+        <button type="button" class="feature-card" data-go="admin-ai-control"><span class="feature-icon cyan">✳</span><strong>AI Control Centre</strong><small>Choose the AI models, fallbacks and safety settings.</small><span class="card-arrow">↗</span></button>
+        <button type="button" class="feature-card" data-go="admin-ai-usage"><span class="feature-icon blue">▣</span><strong>AI Usage &amp; Monitoring</strong><small>Track AI requests, daily limits and errors.</small><span class="card-arrow">↗</span></button>
+      </div>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
+    </section>
     <!-- ---------- TEACHER TOOLS HUB ---------- -->
     <section class="page" id="tools">
       <div class="page-heading">

@@ -907,3 +907,7 @@ body.reduce-motion::before,body.reduce-motion::after,.pie-slice{animation:none!i
 .admin-chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--white);font-size:13px;cursor:pointer}
 .admin-chip:hover{border-color:var(--cyan)}
 .admin-stats{margin-bottom:8px}
+
+/* Admin dashboard button on the homepage: admins only */
+.admin-only{display:none!important}
+.is-admin .admin-only{display:grid!important}
