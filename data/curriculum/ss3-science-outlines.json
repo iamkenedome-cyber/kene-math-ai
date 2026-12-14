@@ -1,0 +1,157 @@
+{
+ "status": "Published SS3 first-term science topic outlines (2025), supplied by you. Not yet verified against the official NERDC scheme. These cover the first term only; the second and third terms are not included. Topics are not arranged by week.",
+ "sourceTitle": "SS3 Science Subjects – First Term Topic Outline (2025)",
+ "sourceUrl": "https://itsmyschoollibrary.wordpress.com/2025/10/09/new-scheme-of-work-for-ss3-first-term-nerdc-2025/",
+ "groups": [
+  {
+   "name": "Biology",
+   "topics": [
+    "Evolution – Theories",
+    "Evidence of Evolution",
+    "Ecology – Ecosystems and Components",
+    "Energy Flow in Ecosystems",
+    "Pollution – Causes and Control",
+    "Conservation of Natural Resources",
+    "Adaptations of Organisms",
+    "Biotechnology – Applications",
+    "Revision of Genetics",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Chemistry",
+   "topics": [
+    "Organic Chemistry – Hydrocarbons (Alkanes)",
+    "Organic Chemistry – Alkenes",
+    "Organic Chemistry – Alkynes",
+    "Aromatic Hydrocarbons – Benzene",
+    "Alcohols and Ethers",
+    "Carboxylic Acids and Esters",
+    "Polymers – Natural and Synthetic",
+    "Industrial Chemistry – Petrochemicals",
+    "Qualitative Analysis – Tests for Functional Groups",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Physics",
+   "topics": [
+    "Simple Harmonic Motion",
+    "Waves – Properties",
+    "Sound Waves",
+    "Light Waves – Diffraction and Interference",
+    "Electromagnetic Waves",
+    "Nuclear Physics – Radioactivity",
+    "Modern Physics – Photoelectric Effect",
+    "Relativity – Introduction",
+    "Electronics – Diodes and Transistors",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Agricultural Science",
+   "topics": [
+    "Farm Management and Records",
+    "Agricultural Marketing",
+    "Co-operative Societies in Agriculture",
+    "Farm Budgeting",
+    "Agricultural Extension Services",
+    "Effects of Population on Agriculture",
+    "Land Tenure Systems",
+    "Agricultural Finance",
+    "Revision of Crop and Animal Production",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Further Mathematics",
+   "topics": [
+    "Revision of Algebraic Processes",
+    "Partial Fractions",
+    "Binomial Expansion",
+    "Differentiation – Applications",
+    "Integration – Applications",
+    "Differential Equations – Introduction",
+    "Matrices and Determinants",
+    "Vectors – Applications",
+    "Mechanics – Linear Motion",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Physical Education",
+   "topics": [
+    "Track and Field Events – Review",
+    "Ball Games – Football",
+    "Ball Games – Basketball",
+    "Ball Games – Volleyball",
+    "Ball Games – Handball",
+    "Swimming – Techniques",
+    "Gymnastics – Advanced Routines",
+    "Indoor Games – Badminton and Table Tennis",
+    "Martial Arts – Taekwondo Basics",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Health Education",
+   "topics": [
+    "Community Health",
+    "Environmental Health Hazards",
+    "Diseases – Communicable",
+    "Diseases – Non-Communicable",
+    "First Aid in Emergencies",
+    "Drug Use, Misuse and Abuse",
+    "Mental Health and Wellbeing",
+    "Family Life Education",
+    "HIV/AIDS and Sexually Transmitted Infections (STIs)",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Food and Nutrition",
+   "topics": [
+    "Advanced Food Nutrients – Review",
+    "Balanced Diet and Malnutrition",
+    "Meal Planning for Different Age Groups",
+    "Special Diets – Diabetic and Hypertensive",
+    "Food Storage and Safety",
+    "Food Poisoning and Prevention",
+    "Modern Catering Practices",
+    "Nigerian Dishes – Practical Activities",
+    "International Dishes – Practical Activities",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Geography",
+   "topics": [
+    "World Population Distribution",
+    "Population Theories – Malthus and Others",
+    "Settlement Geography – Types",
+    "Urbanization – Causes and Effects",
+    "Transport and Communication",
+    "Manufacturing Industries",
+    "Agriculture and Its Importance",
+    "Trade – Domestic and International",
+    "Environmental Management",
+    "Revision and Tests"
+   ]
+  },
+  {
+   "name": "Technical Drawing",
+   "topics": [
+    "Revision of Orthographic Projections",
+    "Advanced Sectional Views",
+    "Pictorial Drawings – Isometric",
+    "Oblique Projection",
+    "Perspective Drawing – One-Point",
+    "Perspective Drawing – Two-Point",
+    "Building Drawing – Elevations",
+    "Structural Drawing – Beams and Trusses",
+    "Working Drawings",
+    "Revision and Tests"
+   ]
+  }
+ ]
+}
