@@ -98,6 +98,44 @@
       <button class="nav-link teacher-nav" data-page="setTheory" hidden><span>✍</span>Set Theory Questions</button>
     </nav>
 
+    <div class="nav-label admin-label">ADMIN · OVERVIEW</div>
+    <nav class="main-nav admin-label">
+      <button class="nav-link admin-link" data-page="admin-home"><span>⌂</span>Executive Dashboard</button>
+      <button class="nav-link admin-link" data-page="admin-analytics"><span>↗</span>Analytics & Reports</button>
+    </nav>
+    <div class="nav-label admin-label">ADMIN · USER MANAGEMENT</div>
+    <nav class="main-nav admin-label">
+      <button class="nav-link admin-link" data-page="admin-students"><span>⚇</span>Students</button>
+      <button class="nav-link admin-link" data-page="admin-teachers"><span>✎</span>Teachers</button>
+      <button class="nav-link admin-link" data-page="admin-schools"><span>▣</span>Schools</button>
+    </nav>
+    <div class="nav-label admin-label">ADMIN · ACADEMIC MANAGEMENT</div>
+    <nav class="main-nav admin-label">
+      <button class="nav-link admin-link" data-page="admin-curriculum"><span>▤</span>Curriculum Management</button>
+      <button class="nav-link admin-link" data-page="admin-questions"><span>☑</span>Questions & Examinations</button>
+      <button class="nav-link admin-link" data-page="admin-performance"><span>▦</span>Student Performance</button>
+    </nav>
+    <div class="nav-label admin-label">ADMIN · AI MANAGEMENT</div>
+    <nav class="main-nav admin-label">
+      <button class="nav-link admin-link" data-page="admin-ai-control"><span>✳</span>AI Control Centre</button>
+      <button class="nav-link admin-link" data-page="admin-ai-usage"><span>▲</span>AI Usage & Monitoring</button>
+    </nav>
+    <div class="nav-label admin-label">ADMIN · BUSINESS & CONTENT</div>
+    <nav class="main-nav admin-label">
+      <button class="nav-link admin-link" data-page="admin-subscriptions"><span>◫</span>Subscriptions & Payments</button>
+      <button class="nav-link admin-link" data-page="admin-content"><span>▥</span>Website Content</button>
+      <button class="nav-link admin-link" data-page="admin-announcements"><span>✉</span>Announcements</button>
+    </nav>
+    <div class="nav-label admin-label">ADMIN · SYSTEM</div>
+    <nav class="main-nav admin-label">
+      <button class="nav-link admin-link" data-page="admin-security"><span>⛨</span>Security & Permissions</button>
+      <button class="nav-link admin-link" data-page="admin-backups"><span>⛁</span>Database & Backups</button>
+      <button class="nav-link admin-link" data-page="admin-health"><span>▮</span>System Health</button>
+      <button class="nav-link admin-link" data-page="admin-features"><span>≡</span>Feature Controls</button>
+      <button class="nav-link admin-link" data-page="admin-support"><span>✆</span>Support & Feedback</button>
+      <button class="nav-link admin-link" data-page="admin-settings"><span>⚙</span>Settings</button>
+    </nav>
+
     <div class="nav-label">ACCOUNT</div>
     <nav class="main-nav">
       <button class="nav-link" data-page="about"><span>ⓘ</span>About KeneTech</button>
@@ -736,6 +774,282 @@
           <p class="about-tagline">Built with vision. Driven by innovation. Inspired by possibilities.</p>
         </div>
       </article>
+    </section>
+
+    <!-- ---------- ADMIN ---------- -->
+    <section class="page" id="admin-home">
+      <div class="page-heading">
+        <p class="eyebrow">Admin</p>
+        <h1>Control <span>Centre</span></h1>
+        <p class="muted">Everything for running Kene Math AI, in one place.</p>
+      </div>
+      <div class="stat-grid admin-stats">
+        <div class="stat"><b>—</b><span>Students</span></div>
+        <div class="stat"><b>—</b><span>Teachers</span></div>
+        <div class="stat"><b>—</b><span>Questions saved</span></div>
+        <div class="stat"><b>—</b><span>AI requests today</span></div>
+      </div>
+      <p class="muted small">Live numbers connect in the next stage. Until then, nothing is shown as a real figure.</p>
+      <div class="admin-grid">
+          <div class="admin-card">
+            <h3>Overview</h3>
+            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-home">Executive Dashboard</button><button type="button" class="admin-chip" data-go="admin-analytics">Analytics & Reports</button></div>
+          </div>
+          <div class="admin-card">
+            <h3>User Management</h3>
+            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-students">Students</button><button type="button" class="admin-chip" data-go="admin-teachers">Teachers</button><button type="button" class="admin-chip" data-go="admin-schools">Schools</button></div>
+          </div>
+          <div class="admin-card">
+            <h3>Academic Management</h3>
+            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-curriculum">Curriculum Management</button><button type="button" class="admin-chip" data-go="admin-questions">Questions & Examinations</button><button type="button" class="admin-chip" data-go="admin-performance">Student Performance</button></div>
+          </div>
+          <div class="admin-card">
+            <h3>Ai Management</h3>
+            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-ai-control">AI Control Centre</button><button type="button" class="admin-chip" data-go="admin-ai-usage">AI Usage & Monitoring</button></div>
+          </div>
+          <div class="admin-card">
+            <h3>Business &amp; Content</h3>
+            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-subscriptions">Subscriptions & Payments</button><button type="button" class="admin-chip" data-go="admin-content">Website Content</button><button type="button" class="admin-chip" data-go="admin-announcements">Announcements</button></div>
+          </div>
+          <div class="admin-card">
+            <h3>System</h3>
+            <div class="admin-chips"><button type="button" class="admin-chip" data-go="admin-security">Security & Permissions</button><button type="button" class="admin-chip" data-go="admin-backups">Database & Backups</button><button type="button" class="admin-chip" data-go="admin-health">System Health</button><button type="button" class="admin-chip" data-go="admin-features">Feature Controls</button><button type="button" class="admin-chip" data-go="admin-support">Support & Feedback</button><button type="button" class="admin-chip" data-go="admin-settings">Settings</button></div>
+          </div>
+      </div>
+    </section>
+
+    <section class="page" id="admin-analytics">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · Overview</p>
+        <h1>Analytics &amp; Reports</h1>
+        <p class="muted">Trends over time, learner activity and downloadable reports.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-students">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · User Management</p>
+        <h1>Students</h1>
+        <p class="muted">View, search and manage student accounts.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-teachers">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · User Management</p>
+        <h1>Teachers</h1>
+        <p class="muted">Approve, suspend or remove teacher accounts.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-schools">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · User Management</p>
+        <h1>Schools</h1>
+        <p class="muted">Register schools and link teachers to them.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-curriculum">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · Academic Management</p>
+        <h1>Curriculum Management</h1>
+        <p class="muted">Manage class topics, subjects and the curriculum files.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-questions">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · Academic Management</p>
+        <h1>Questions &amp; Examinations</h1>
+        <p class="muted">Review the question bank and examination papers.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-performance">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · Academic Management</p>
+        <h1>Student Performance</h1>
+        <p class="muted">See how learners are doing by topic and class.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-ai-control">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · Ai Management</p>
+        <h1>AI Control Centre</h1>
+        <p class="muted">Choose the AI models, fallbacks and safety settings.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-ai-usage">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · Ai Management</p>
+        <h1>AI Usage &amp; Monitoring</h1>
+        <p class="muted">Track AI requests, daily limits and errors.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-subscriptions">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · Business &amp; Content</p>
+        <h1>Subscriptions &amp; Payments</h1>
+        <p class="muted">Plans, payments and billing status.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-content">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · Business &amp; Content</p>
+        <h1>Website Content</h1>
+        <p class="muted">Edit the founder section, project portfolio and page text.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-announcements">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · Business &amp; Content</p>
+        <h1>Announcements</h1>
+        <p class="muted">Post notices for students and teachers.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-security">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · System</p>
+        <h1>Security &amp; Permissions</h1>
+        <p class="muted">Roles, access rules and the audit trail.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-backups">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · System</p>
+        <h1>Database &amp; Backups</h1>
+        <p class="muted">Backup status and data export.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-health">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · System</p>
+        <h1>System Health</h1>
+        <p class="muted">Service status and uptime.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-features">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · System</p>
+        <h1>Feature Controls</h1>
+        <p class="muted">Switch features on or off for everyone.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-support">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · System</p>
+        <h1>Support &amp; Feedback</h1>
+        <p class="muted">Messages and feedback from users.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
+    </section>
+
+    <section class="page" id="admin-settings">
+      <div class="page-heading">
+        <p class="eyebrow">Admin · System</p>
+        <h1>Settings</h1>
+        <p class="muted">Admin preferences and site settings.</p>
+      </div>
+      <div class="lab-card">
+        <span class="soon-badge">Connected later</span>
+        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
+        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
+      </div>
     </section>
 
     <!-- ---------- TEACHER TOOLS HUB ---------- -->

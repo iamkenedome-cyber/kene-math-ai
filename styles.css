@@ -895,3 +895,15 @@ body.reduce-motion::before,body.reduce-motion::after,.pie-slice{animation:none!i
 
 /* Teachers do not have student results */
 .is-teacher .nav-link[data-page="results"]{display:none!important}
+
+/* Admin board: visible to admin accounts only */
+.admin-label,.admin-link{display:none!important}
+.is-admin .admin-label{display:block!important}
+.is-admin .admin-link{display:flex!important}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.admin-card{padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.admin-card h3{margin:0 0 12px;color:var(--cyan)}
+.admin-chips{display:flex;flex-wrap:wrap;gap:8px}
+.admin-chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--white);font-size:13px;cursor:pointer}
+.admin-chip:hover{border-color:var(--cyan)}
+.admin-stats{margin-bottom:8px}
