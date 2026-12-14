@@ -1,0 +1,858 @@
+{
+ "status": "Topics and performance objectives copied from the official NERDC document. Terms and weeks are not in this document, so they are left blank.",
+ "sourceTitle": "NERDC Mathematics Curriculum, Primary 4–6 (pri4-6_maths.pdf)",
+ "sourceUrl": "https://nerdc.gov.ng/content_manager/primary/pri4-6_maths.pdf",
+ "classes": {
+  "Primary 4": {
+   "themes": [
+    {
+     "theme": "Number and Numeration",
+     "topics": [
+      {
+       "title": "Whole numbers",
+       "objectives": [
+        "count in thousands up to one million",
+        "solve problems on quantitative reasoning",
+        "apply counting in groups of fives, sevens and sixties in local situations",
+        "state the place value of a digit in four-digit numbers",
+        "count Roman numerals up to 100 (I to C)",
+        "order whole numbers up to 1000 using the symbols < and >"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "LCM",
+       "objectives": [
+        "find the LCM of two numbers up to 9 by the factor method"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "HCF",
+       "objectives": [
+        "find the HCF of 2-digit numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Fractions",
+       "objectives": [
+        "differentiate between proper and improper fractions",
+        "change improper fractions to mixed numbers and vice versa",
+        "apply fractions in sharing commodities at home, market and school",
+        "use decimal fractions up to hundredths",
+        "obtain equivalent fractions of a given fraction",
+        "order pairs of fractions",
+        "solve quantitative reasoning problems on fractions"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Basic Operations",
+     "topics": [
+      {
+       "title": "Addition and subtraction",
+       "objectives": [
+        "add and subtract whole numbers in Th, H, T, U with or without renaming",
+        "carry out correct addition and subtraction in everyday life",
+        "add and subtract three 4-digit numbers taking two at a time",
+        "solve quantitative aptitude problems on addition and subtraction of four-digit numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Addition and subtraction of fractions",
+       "objectives": [
+        "add and subtract two proper fractions",
+        "add and subtract improper and mixed fractions",
+        "apply addition and subtraction of fractions in everyday life",
+        "solve quantitative aptitude problems on fractions"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Addition and subtraction of decimals",
+       "objectives": [
+        "add and subtract decimals up to 3 decimal places",
+        "apply decimal addition and subtraction in everyday life",
+        "solve quantitative reasoning problems on decimals"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Multiplication",
+       "objectives": [
+        "multiply whole numbers by a 2-digit number not exceeding 50",
+        "multiply decimals by 2-digit numbers",
+        "calculate the squares of 1- and 2-digit numbers",
+        "find square roots of perfect squares up to 400 using the square chart and the factor method",
+        "solve quantitative aptitude problems on multiplication and squares"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Division",
+       "objectives": [
+        "divide two- or three-digit numbers by numbers up to 9, with or without remainder",
+        "divide two- or three-digit numbers by multiples of 10 up to 50",
+        "solve quantitative aptitude problems involving division"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Estimation",
+       "objectives": [
+        "estimate sums and products of numbers, heights, lengths and widths within and outside the school"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Algebraic Processes",
+     "topics": [
+      {
+       "title": "Open sentences",
+       "objectives": [
+        "define open sentences",
+        "find the missing number in an open sentence",
+        "solve related quantitative aptitude problems involving multiplication and division"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Mensuration and Geometry",
+     "topics": [
+      {
+       "title": "Money",
+       "objectives": [
+        "solve problems on addition and subtraction of money",
+        "relate correct addition and subtraction of money to business transactions",
+        "multiply money by a whole number",
+        "divide money by a whole number",
+        "calculate profit and loss",
+        "solve quantitative aptitude problems on money"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Length",
+       "objectives": [
+        "estimate and measure lengths in centimetres and metres, and distances in kilometres",
+        "add and subtract lengths"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Weight",
+       "objectives": [
+        "add and subtract weights in kilograms and grams",
+        "multiply and divide weights by whole numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Time",
+       "objectives": [
+        "give time on the clock, read a calendar and write dates",
+        "solve quantitative aptitude problems on time",
+        "use the notation am and pm for the time of day"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Area",
+       "objectives": [
+        "find the area of rectangles, including squares, using the formula",
+        "calculate areas of shapes and farmlands in the environment",
+        "solve quantitative aptitude problems on area"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Capacity",
+       "objectives": [
+        "add and subtract in litres",
+        "multiply and divide in litres by whole numbers",
+        "solve quantitative aptitude problems on litres"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Plane shapes",
+       "objectives": [
+        "identify symmetrical plane shapes",
+        "locate lines of symmetry of objects in school and homes",
+        "distinguish between horizontal and vertical lines",
+        "indicate the four cardinal points and relate sunrise and sunset to East and West"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Three dimensional shapes",
+       "objectives": [
+        "distinguish between open and closed shapes",
+        "identify the uses of 3-dimensional shapes in homes and the environment"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Everyday Statistics",
+     "topics": [
+      {
+       "title": "Bar graph",
+       "objectives": [
+        "draw bar graphs",
+        "read bar graphs",
+        "identify the mode of a bar graph",
+        "identify the most common events or data in daily life activities"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    }
+   ]
+  },
+  "Primary 5": {
+   "themes": [
+    {
+     "theme": "Number and Numeration",
+     "topics": [
+      {
+       "title": "Whole numbers",
+       "objectives": [
+        "count in thousands and millions",
+        "apply counting of large numbers such as populations of states or countries",
+        "solve quantitative aptitude problems on thousands and millions",
+        "identify prime numbers less than 100"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Fractions (percentages and ratio)",
+       "objectives": [
+        "change fractions to decimals and decimals to percentages, and vice versa",
+        "solve quantitative aptitude problems on percentages",
+        "state the relationship between fraction and ratio",
+        "solve quantitative aptitude problems on ratio"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Basic Operations",
+     "topics": [
+      {
+       "title": "Multiplication",
+       "objectives": [
+        "multiply a 3-digit number by a 3-digit number",
+        "solve quantitative aptitude problems on multiplication",
+        "apply 'of' as multiplication when dealing with fractions of whole numbers",
+        "multiply numbers by zero and one",
+        "multiply decimals by whole numbers",
+        "calculate squares of whole numbers more than 50 and square roots of perfect squares greater than 400"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Division",
+       "objectives": [
+        "divide numbers by 10 and multiples of 10 up to 90",
+        "solve quantitative aptitude problems on division by 10 and multiples of 10 up to 900",
+        "divide numbers by 100 and 200"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Addition and subtraction",
+       "objectives": [
+        "add and subtract numbers involving three or more digits",
+        "add and subtract mixed fractions and mixed numbers",
+        "solve quantitative aptitude problems on addition and subtraction of fractions",
+        "add and subtract decimal fractions"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Division (continued)",
+       "objectives": [
+        "divide decimals by multiples of 10 up to 900",
+        "divide decimals by 100 and 200",
+        "divide whole numbers by 2-digit numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Use of number line in addition and subtraction",
+       "objectives": [
+        "add and subtract positive and negative integers using the number line",
+        "solve quantitative aptitude problems involving the number line"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Algebraic Processes",
+     "topics": [
+      {
+       "title": "Open sentences",
+       "objectives": [
+        "find the missing number in open sentences",
+        "use letters to represent boxes in open sentences",
+        "find the value of the letter that represents a missing number",
+        "solve simple equations such as 2t − 7 = 5",
+        "solve quantitative aptitude problems on open sentences"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Mensuration and Geometry",
+     "topics": [
+      {
+       "title": "Money",
+       "objectives": [
+        "compare Nigerian money with pounds sterling, American dollars and some West African currencies",
+        "solve problems on profit and loss, simple interest, commission, discount and transactions in post offices and markets",
+        "solve quantitative reasoning problems on money"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Length (perimeter and circumference)",
+       "objectives": [
+        "find the perimeter of regular shapes such as squares, rectangles, trapezia and polygons",
+        "find the circumference of a circle when the radius is given",
+        "establish the relationship between circumference and π, and find the circumference from the diameter"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Weight",
+       "objectives": [
+        "solve word problems on weight involving kg and g",
+        "solve quantitative aptitude problems involving weight"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Time (average speed)",
+       "objectives": [
+        "calculate the average speed of a moving object",
+        "solve word problems involving average speed"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Temperature",
+       "objectives": [
+        "compare the hotness of objects and locations in degrees Celsius",
+        "read thermometers",
+        "identify the usefulness of temperature in daily life"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Area",
+       "objectives": [
+        "find the area of a right-angled triangle"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Volume",
+       "objectives": [
+        "use cubes to find the volume of cuboids and cubes",
+        "use the formula to find the volume of cuboids",
+        "identify the difference between cubes and cuboids"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Capacity",
+       "objectives": [
+        "find the relationship between litres and cubic centimetres (1 litre = 1000 cm³)",
+        "identify the use of the litre as a unit of capacity"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Structure of the Earth",
+       "objectives": [
+        "describe the shape of the Earth",
+        "compare the volume of a sphere with the volume of an enclosing cuboid"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Plane shapes",
+       "objectives": [
+        "identify parallel and perpendicular lines",
+        "solve quantitative aptitude problems on plane shapes",
+        "state properties of equilateral, isosceles and right-angled triangles",
+        "solve quantitative aptitude problems involving triangles"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Three dimensional shapes",
+       "objectives": [
+        "state properties of 3-dimensional shapes such as cubes, cuboids and pyramids",
+        "solve quantitative aptitude problems related to 3-dimensional shapes"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Circle",
+       "objectives": [
+        "identify the radius, diameter and circumference of a circle",
+        "solve quantitative aptitude problems on circles"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Everyday Statistics",
+     "topics": [
+      {
+       "title": "Data presentation",
+       "objectives": [
+        "prepare a tally of data",
+        "draw bar graphs and pictograms of information collected locally",
+        "present data in tabular form"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Measures of central tendency",
+       "objectives": [
+        "find the mode of given data",
+        "identify the mode in daily life activities",
+        "calculate the mean of given data",
+        "identify the mean of a set of data in daily life"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Chance and events",
+       "objectives": [
+        "record data from experiments on coin tossing and dice throwing",
+        "identify chance events in daily life activities"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    }
+   ]
+  },
+  "Primary 6": {
+   "themes": [
+    {
+     "theme": "Number and Numeration",
+     "topics": [
+      {
+       "title": "Whole numbers",
+       "objectives": [
+        "count in millions and billions",
+        "write and read numbers up to one million (and one billion)",
+        "solve problems involving quantitative reasoning",
+        "give the place value and the value of a digit in a given whole number"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Whole numbers (continued)",
+       "objectives": [
+        "solve quantitative reasoning problems on value and place value",
+        "give the value and place value of a digit in a decimal fraction",
+        "solve quantitative aptitude problems related to place value",
+        "find the LCM of 2-digit whole numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "HCF",
+       "objectives": [
+        "find the HCF of 2-digit whole numbers",
+        "solve quantitative aptitude problems on LCM and HCF"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Demography",
+       "objectives": [
+        "read, write and compare populations of small and big cities",
+        "read and compare HIV prevalence in different countries",
+        "use counting in thousands and millions in population studies"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Fractions",
+       "objectives": [
+        "order fractions",
+        "solve problems on quantitative reasoning involving fractions",
+        "express decimals as fractions and vice versa"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Ratios and proportions",
+       "objectives": [
+        "solve problems on ratio and apply ratio to everyday life",
+        "solve quantitative reasoning problems involving ratio",
+        "solve problems in direct proportion",
+        "solve problems on inverse proportions and identify daily activities that are inversely related"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Ratio of family size and resources",
+       "objectives": [
+        "find the ratio of family size and resources",
+        "correctly use ratio in relating the proportion of resources to family size"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Ratio of two populations",
+       "objectives": [
+        "express two populations in ratio form"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Ratio of HIV/AIDS prevalence",
+       "objectives": [
+        "express the ratio of prevalence of HIV/AIDS between two sexes, or two states",
+        "solve quantitative aptitude problems on the ratio of HIV/AIDS prevalence"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Percentages",
+       "objectives": [
+        "express one number as a percentage of another",
+        "calculate numbers expressed as a percentage of another",
+        "express one population as a percentage of another",
+        "solve problems on percentage increase",
+        "solve problems on percentage decrease",
+        "solve quantitative aptitude problems on percentage increase and decrease"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Basic Operations",
+     "topics": [
+      {
+       "title": "Addition and subtraction",
+       "objectives": [
+        "add any set of numbers",
+        "solve problems on subtraction of whole numbers",
+        "solve word problems involving addition and subtraction of whole numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Multiplication",
+       "objectives": [
+        "multiply a 3-digit number by a 3-digit number",
+        "apply multiplication to daily life activities",
+        "multiply decimals by a decimal (to one decimal place)",
+        "multiply fractions by a fraction",
+        "calculate the square of numbers up to 500",
+        "calculate the square roots of perfect squares"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Division",
+       "objectives": [
+        "divide whole numbers and decimals by 2-digit and 3-digit numbers",
+        "solve quantitative problems on division by 2-digit and 3-digit numbers"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Order of operations (BODMAS)",
+       "objectives": [
+        "use basic operations in the correct order (BODMAS)",
+        "solve quantitative aptitude problems involving BODMAS"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Indices (powers)",
+       "objectives": [
+        "write numbers in index form (power not exceeding 5)",
+        "solve problems involving powers (indices)",
+        "solve quantitative reasoning problems involving indices"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Ratio and percentage",
+       "objectives": [
+        "solve problems on ratios",
+        "express a number as a percentage of another number",
+        "solve problems on profit and loss percent",
+        "apply profit and loss percent to business",
+        "solve quantitative aptitude problems on ratio, percentage, profit and loss"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Algebraic Processes",
+     "topics": [
+      {
+       "title": "Open sentences",
+       "objectives": [
+        "solve problems expressed as open sentences",
+        "interpret words in open sentences and solve them",
+        "solve quantitative aptitude problems involving three or more arithmetic operations"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Measurement",
+     "topics": [
+      {
+       "title": "Money (taxes, rates and currency conversion)",
+       "objectives": [
+        "solve problems on taxes and rates",
+        "solve problems involving buying and selling of shares and dividends",
+        "use a calculator to convert from one currency to another"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Length (Pythagoras rule)",
+       "objectives": [
+        "use the Pythagoras rule to find the unknown length of a right-angled triangle",
+        "solve quantitative aptitude problems involving the Pythagoras rule"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Weight",
+       "objectives": [
+        "express the same weight in different units (gram, kilogram, tonne)",
+        "solve word problems on weights"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Time",
+       "objectives": [
+        "tell time in seconds and minutes",
+        "solve quantitative aptitude problems on time",
+        "read timetables of journeys, especially trains and aeroplanes",
+        "use time to plan daily activities"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Perimeter",
+       "objectives": [
+        "discover that rectangles with the same area can have different perimeters"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Area",
+       "objectives": [
+        "calculate the areas of figures that can be divided into rectangles and triangles, including trapeziums",
+        "calculate land areas in hectares"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Volume",
+       "objectives": [
+        "calculate the volume of prisms, cylinders and spheres",
+        "solve quantitative aptitude problems on the volume of prisms, cylinders and spheres"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Capacity",
+       "objectives": [
+        "use standard units of capacity",
+        "solve word problems involving litres"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Speed",
+       "objectives": [
+        "calculate average speed",
+        "solve quantitative aptitude problems on time and speed"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Athletics time",
+       "objectives": [
+        "estimate the time needed to complete races"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Plane figures",
+       "objectives": [
+        "identify the basic properties of plane figures such as squares and rectangles"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Angles",
+       "objectives": [
+        "measure angles in degrees",
+        "measure angles in a plane using a protractor"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Height and distances",
+       "objectives": [
+        "measure heights of people, buildings and trees",
+        "measure distances using metre rules and tapes"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Polygons",
+       "objectives": [
+        "solve more problems on two-dimensional and three-dimensional shapes",
+        "identify the number of lines of symmetry, sides and angles of polygons"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Scale drawing",
+       "objectives": [
+        "draw plans to a given scale",
+        "apply and use scale drawing to convert lengths and distances of objects in the environment"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    },
+    {
+     "theme": "Everyday Statistics",
+     "topics": [
+      {
+       "title": "Population (pictograms and bar graphs)",
+       "objectives": [
+        "interpret pictograms and bar graphs",
+        "use pictograms and bar graphs to represent the population of people or data"
+       ],
+       "term": null,
+       "week": null
+      },
+      {
+       "title": "Measures of central tendency",
+       "objectives": [
+        "find the mode of data",
+        "calculate the mean of given data"
+       ],
+       "term": null,
+       "week": null
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
