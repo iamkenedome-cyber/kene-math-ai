@@ -911,3 +911,9 @@ body.reduce-motion::before,body.reduce-motion::after,.pie-slice{animation:none!i
 /* Admin dashboard button on the homepage: admins only */
 .admin-only{display:none!important}
 .is-admin .admin-only{display:grid!important}
+
+/* Support & Feedback */
+.feedback-list{display:grid;gap:12px;margin:12px 0}
+.feedback-item{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;gap:6px}
+.feedback-item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback-item small{font-size:12px}

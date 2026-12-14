@@ -139,6 +139,7 @@
     <div class="nav-label">ACCOUNT</div>
     <nav class="main-nav">
       <button class="nav-link" data-page="about"><span>ⓘ</span>About KeneTech</button>
+      <button class="nav-link" data-page="feedback"><span>✉</span>Support &amp; Feedback</button>
       <button class="nav-link" data-page="settings"><span>⚙</span>Settings</button>
     </nav>
 
@@ -1023,14 +1024,11 @@
     <section class="page" id="admin-support">
       <div class="page-heading">
         <p class="eyebrow">Admin · System</p>
-        <h1>Support &amp; Feedback</h1>
-        <p class="muted">Messages and feedback from users.</p>
+        <h1>Support <span>&amp; Feedback</span></h1>
+        <p class="muted">Reviews, suggestions and problems sent by users, newest first.</p>
       </div>
-      <div class="lab-card">
-        <span class="soon-badge">Connected later</span>
-        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
-        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
-      </div>
+      <div id="adminFeedbackList" class="feedback-list"><p class="muted">Loading…</p></div>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
     </section>
 
     <section class="page" id="admin-settings">
@@ -1117,6 +1115,28 @@
       </div>
       <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
     </section>
+    <!-- ---------- SUPPORT AND FEEDBACK (all users) ---------- -->
+    <section class="page" id="feedback">
+      <div class="page-heading">
+        <p class="eyebrow">We listen</p>
+        <h1>Support <span>&amp; Feedback</span></h1>
+        <p class="muted">Tell us what you think, what you would like, or what is not working.</p>
+      </div>
+      <form id="feedbackForm" class="lab-card">
+        <label>What is it about?
+          <select id="fbCategory"><option>Review</option><option>Suggestion</option><option>Problem</option></select>
+        </label>
+        <label>How would you rate Kene Math AI? (optional)
+          <select id="fbRating"><option value="">No rating</option><option value="5">5 · Excellent</option><option value="4">4 · Good</option><option value="3">3 · Okay</option><option value="2">2 · Poor</option><option value="1">1 · Very poor</option></select>
+        </label>
+        <label>Your message
+          <textarea id="fbMessage" rows="5" maxlength="1000" placeholder="Write your review, idea or problem (up to 1,000 characters)"></textarea>
+        </label>
+        <button class="primary-button" type="submit">Send feedback</button>
+        <p id="fbMsg" class="lab-out" role="status"></p>
+      </form>
+    </section>
+
     <!-- ---------- TEACHER TOOLS HUB ---------- -->
     <section class="page" id="tools">
       <div class="page-heading">
