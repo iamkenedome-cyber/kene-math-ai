@@ -19,6 +19,16 @@
     return fmt(r);
   }
 
+  // Adds the closing brackets that are still missing, so sin(60 works as sin(60).
+  function closeBrackets(expr) {
+    let depth = 0;
+    for (const ch of String(expr)) {
+      if (ch === "(") depth++;
+      else if (ch === ")" && depth > 0) depth--;
+    }
+    return String(expr) + ")".repeat(depth);
+  }
+
   function fraction(a, b, op, c, d) {
     if (![a, b, c, d].every(Number.isInteger)) throw new Error("Please use whole numbers.");
     if (!b || !d) throw new Error("A denominator cannot be 0.");
@@ -81,7 +91,7 @@
     return steps;
   }
 
-  if (typeof module !== "undefined") module.exports = { calc, fraction, percent, convert, linear, quadratic, UNITS };
+  if (typeof module !== "undefined") module.exports = { calc, closeBrackets, fraction, percent, convert, linear, quadratic, UNITS };
   if (typeof document === "undefined") return;
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -93,7 +103,17 @@
       try { const r = fn(); out.textContent = Array.isArray(r) ? r.join("\n") : r; out.style.color = ""; }
       catch (e) { out.textContent = e.message; out.style.color = "#ff9999"; }
     };
-    $("calcGo").addEventListener("click", () => run("calcOut", () => calc($("calcIn").value)));
+    // Live preview: shows the answer faintly while typing, with missing brackets closed automatically
+    const previewCalc = () => {
+      const raw = $("calcIn").value.trim();
+      const pv = $("calcPreview");
+      if (!pv) return;
+      if (!raw) { pv.textContent = ""; return; }
+      try { pv.textContent = "= " + calc(closeBrackets(raw)); }
+      catch (_) { pv.textContent = ""; }
+    };
+    $("calcIn").addEventListener("input", previewCalc);
+    $("calcGo").addEventListener("click", () => run("calcOut", () => calc(closeBrackets($("calcIn").value))));
     $("keypad").addEventListener("click", e => {
       const b = e.target.closest("button");
       if (!b) return;
@@ -101,6 +121,7 @@
       if (b.dataset.act === "clear") { inp.value = ""; $("calcOut").textContent = ""; }
       else if (b.dataset.act === "back") inp.value = inp.value.slice(0, -1);
       else if (b.dataset.ins !== undefined) inp.value += b.dataset.ins;
+      previewCalc();
       inp.focus();
     });
     $("calcIn").addEventListener("keydown", e => { if (e.key === "Enter") $("calcGo").click(); });
@@ -122,4 +143,4 @@
     $("eqGo").addEventListener("click", () => run("eqOut", () => ($("eqMode").value === "linear" ? linear : quadratic)(num("ea"), num("eb"), num("ec"))));
   });
 })();
-        
+             
