@@ -761,3 +761,12 @@ body[data-theme="light"] .key{background:#fff;color:#17283d;border-color:#c3d2e0
 
 /* Live calculator preview: faint answer shown while typing */
 .calc-preview{min-height:22px;text-align:right;font-size:16px;color:var(--muted);opacity:.65;padding:0 4px;margin:-2px 0 2px}
+
+/* Calculator 20% smaller */
+.lab-card:has(#keypad) #calcIn{width:80%;margin:0 auto;font-size:12px;padding:9px}
+.lab-card:has(#keypad) .keypad{width:80%;margin:0 auto;gap:6px}
+.lab-card:has(#keypad) .key{padding:10px 0;font-size:14px}
+.lab-card:has(#keypad) .key.fn{font-size:11px}
+.lab-card:has(#keypad) .key.eq{font-size:16px}
+.lab-card:has(#keypad) .calc-preview{font-size:13px;width:80%;margin:0 auto}
+.lab-card:has(#keypad) small{width:80%;margin:0 auto;text-align:center}
