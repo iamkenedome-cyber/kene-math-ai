@@ -122,7 +122,6 @@
       else if (b.dataset.act === "back") inp.value = inp.value.slice(0, -1);
       else if (b.dataset.ins !== undefined) inp.value += b.dataset.ins;
       previewCalc();
-      inp.focus();
     });
     $("calcIn").addEventListener("keydown", e => { if (e.key === "Enter") $("calcGo").click(); });
     $("fracGo").addEventListener("click", () => run("fracOut", () => {
@@ -143,4 +142,4 @@
     $("eqGo").addEventListener("click", () => run("eqOut", () => ($("eqMode").value === "linear" ? linear : quadratic)(num("ea"), num("eb"), num("ec"))));
   });
 })();
-             
+                                                                
