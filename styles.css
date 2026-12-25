@@ -934,6 +934,17 @@ body.is-teacher .school-nav,body.is-school .school-nav,body.is-principal-applica
 
 /* Password show / hide */
 .pw-wrap{position:relative;display:block;width:100%}
-.pw-wrap input{width:100%;padding-right:70px}
-.pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--cyan);font-size:13px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:8px}
+.pw-wrap input{width:100%;padding-right:52px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:38px;height:38px;background:transparent;border:0;color:var(--muted);cursor:pointer;border-radius:10px}
+.pw-toggle:hover,.pw-toggle[aria-pressed="true"]{color:var(--cyan)}
 .pw-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* Sign-up page: fits more of the form on phones */
+@media (max-width:560px){
+  .auth-screen{place-items:start center;padding:10px 10px}
+  .auth-card{padding:16px}
+  .auth-photo-wrap img{height:112px}
+  .auth-card h1{font-size:22px;margin:4px 0 6px}
+  .auth-tabs{margin:10px 0}
+  .auth-form{gap:9px}
+}
