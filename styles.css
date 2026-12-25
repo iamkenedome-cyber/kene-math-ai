@@ -925,3 +925,15 @@ body.reduce-motion::before,body.reduce-motion::after,.pie-slice{animation:none!i
 .member-card{padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);display:grid;gap:8px;align-content:start}
 .member-card h3{margin:0;color:var(--cyan)}
 .member-card button:disabled{opacity:.6;cursor:not-allowed}
+
+/* My School: navigation and tabs */
+.school-nav{display:none!important}
+body.is-teacher .school-nav,body.is-school .school-nav,body.is-principal-applicant .school-nav{display:flex!important}
+.school-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.stab{margin-top:10px}
+
+/* Password show / hide */
+.pw-wrap{position:relative;display:block;width:100%}
+.pw-wrap input{width:100%;padding-right:70px}
+.pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--cyan);font-size:13px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:8px}
+.pw-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}

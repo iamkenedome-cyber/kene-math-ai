@@ -36,6 +36,7 @@
           <option>SS 1–3</option>
           <option>Advanced / Other</option>
           <option>Teacher</option>
+          <option>Principal / School leader</option>
         </select>
       </label>
       <button class="primary-button" type="submit">Create my learning space →</button>
@@ -141,6 +142,7 @@
       <button class="nav-link" data-page="about"><span>ⓘ</span>About KeneTech</button>
       <button class="nav-link" data-page="membership"><span>★</span>Membership</button>
       <button class="nav-link" data-page="feedback"><span>✉</span>Support &amp; Feedback</button>
+      <button class="nav-link school-nav" data-page="school"><span>⌂</span>My School</button>
       <button class="nav-link" data-page="settings"><span>⚙</span>Settings</button>
     </nav>
 
@@ -875,13 +877,10 @@
       <div class="page-heading">
         <p class="eyebrow">Admin · User Management</p>
         <h1>Schools</h1>
-        <p class="muted">Register schools and link teachers to them.</p>
+        <p class="muted">Principal applications. Approving one creates their school.</p>
       </div>
-      <div class="lab-card">
-        <span class="soon-badge">Connected later</span>
-        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
-        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
-      </div>
+      <div id="principalApps" class="feedback-list"><p class="muted">Loading…</p></div>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
     </section>
 
     <section class="page" id="admin-curriculum">
@@ -992,13 +991,15 @@
       <div class="page-heading">
         <p class="eyebrow">Admin · System</p>
         <h1>Security &amp; Permissions</h1>
-        <p class="muted">Roles, access rules and the audit trail.</p>
+        <p class="muted">Only the Super Admin can add or remove admins. Every change is recorded.</p>
       </div>
-      <div class="lab-card">
-        <span class="soon-badge">Connected later</span>
-        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
-        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
-      </div>
+      <div id="adminTeam" class="feedback-list"><p class="muted">Loading…</p></div>
+      <form id="adminTeamForm" class="lab-card apply-form" hidden>
+        <label>Email of an existing account to make admin<input id="adminEmail" type="email" maxlength="120"></label>
+        <button type="button" class="primary-button" id="grantAdmin">Make admin</button>
+        <p id="adminTeamMsg" class="lab-out" role="status"></p>
+      </form>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
     </section>
 
     <section class="page" id="admin-backups">
@@ -1165,6 +1166,80 @@
       <div id="memberStudent" class="member-grid"></div>
       <h2 class="practice-h">Teacher ranks (approved teachers)</h2>
       <div id="memberTeacher" class="member-grid"></div>
+      <button type="button" class="text-button" data-go="dashboard">← Back to Dashboard</button>
+    </section>
+
+    <!-- ---------- MY SCHOOL (principals, vice principals, heads of department, teachers) ---------- -->
+    <section class="page" id="school">
+      <div class="page-heading">
+        <p class="eyebrow">Your school</p>
+        <h1 id="schoolTitle">My <span>School</span></h1>
+        <p class="muted" id="schoolRole"></p>
+      </div>
+      <p id="schoolHint" class="lab-out"></p>
+      <div id="schoolGate">
+        <form id="pForm" class="lab-card apply-form">
+          <h3>Apply as a principal or school leader</h3>
+          <p class="muted small">The Super Admin reviews your application. Your school is created when it is approved.</p>
+          <div class="t-grid">
+            <label>Full name<input id="pName" required maxlength="100"></label>
+            <label>Phone number<input id="pPhone" type="tel" required maxlength="20"></label>
+            <label>Email<input id="pEmail" type="email" required maxlength="120"></label>
+            <label>School name<input id="prSchool" required maxlength="150"></label>
+            <label>School location<input id="prLocation" required maxlength="150"></label>
+            <label>Years of experience<input id="pYears" type="number" min="0" max="60" required></label>
+          </div>
+          <label>Why do you want to lead this school on Kene Math AI?<textarea id="pReason" rows="4" required maxlength="1000"></textarea></label>
+          <label class="timed"><input id="pConfirm" type="checkbox"> I confirm the information above is accurate.</label>
+          <button class="primary-button" type="submit">Send application</button>
+          <p id="pMsg" class="lab-out" role="status"></p>
+        </form>
+        <p id="pStatus" class="muted"></p>
+        <form id="joinForm" class="lab-card apply-form" hidden>
+          <h3>Join a school with a code</h3>
+          <p class="muted small">Ask your principal for the joining code. Your principal approves you before you join.</p>
+          <label>Joining code<input id="joinCode" maxlength="20" autocomplete="off"></label>
+          <button class="primary-button" type="submit">Send request</button>
+          <p id="joinMsg" class="lab-out" role="status"></p>
+        </form>
+        <p id="joinStatus" class="muted"></p>
+      </div>
+      <div id="schoolDash" hidden>
+        <div class="school-tabs">
+          <button type="button" class="admin-chip" data-stab="overview">Overview</button>
+          <button type="button" class="admin-chip" data-stab="teachers">Teachers</button>
+          <button type="button" class="admin-chip" data-stab="departments">Departments</button>
+          <button type="button" class="admin-chip" data-stab="growth">Growth</button>
+          <button type="button" class="admin-chip principal-only" data-stab="codes" hidden>Joining codes</button>
+          <button type="button" class="admin-chip" data-stab="subscription">Subscription</button>
+        </div>
+        <div class="stab" id="stab-overview"><p id="overviewBody" class="muted"></p></div>
+        <div class="stab" id="stab-teachers" hidden><div id="schoolMembers" class="feedback-list"></div></div>
+        <div class="stab" id="stab-departments" hidden>
+          <div class="lab-card apply-form">
+            <label>New department name<input id="deptName" maxlength="60" placeholder="e.g. Sciences"></label>
+            <button type="button" class="primary-button" id="addDept">Add department</button>
+            <p id="deptMsg" class="lab-out"></p>
+          </div>
+          <div id="deptList" class="feedback-list"></div>
+        </div>
+        <div class="stab" id="stab-growth" hidden>
+          <div id="growthBody" class="feedback-list"></div>
+          <p class="muted small">Growth counts the questions each teacher has written, by month, over the last six months.</p>
+        </div>
+        <div class="stab" id="stab-codes" hidden>
+          <div class="lab-card apply-form">
+            <label>Code valid for<select id="codeDays"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></label>
+            <button type="button" class="primary-button" id="createCode">Create joining code</button>
+            <p id="codeShown" class="ai-bar"></p>
+            <p id="codeMsg" class="lab-out"></p>
+          </div>
+          <div id="codeList" class="feedback-list"></div>
+        </div>
+        <div class="stab" id="stab-subscription" hidden>
+          <div class="lab-card"><span class="soon-badge">Available from April 1</span><p class="muted">School subscriptions — Available from April 1.</p></div>
+        </div>
+      </div>
       <button type="button" class="text-button" data-go="dashboard">← Back to Dashboard</button>
     </section>
 
