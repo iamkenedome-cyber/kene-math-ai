@@ -615,7 +615,24 @@
           </div>
         </div>
       </div>
-      <p class="muted small settings-note">Preferences such as theme and default mode are saved on this device. Your name and password are saved to your account.</p>
+<div class="settings-group" id="adminPreviewCard" hidden>
+        <h2 class="settings-title">Admin theme preview</h2>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>Preview a membership theme</strong>
+              <small class="muted">Only you see it. It is not a real membership and does not change your admin access.</small>
+            </div>
+          </div>
+          <label>Theme<select id="previewSelect"><option value="">Default (Kene cyan)</option></select></label>
+          <div class="ai-actions">
+            <button type="button" class="primary-button" id="previewApply">Apply preview</button>
+            <button type="button" class="text-button" id="previewReset">Back to default</button>
+          </div>
+          <p id="previewMsg" class="lab-out" role="status"></p>
+        </div>
+      </div>
+            <p class="muted small settings-note">Preferences such as theme and default mode are saved on this device. Your name and password are saved to your account.</p>
     </section>
 
     <section class="page" id="setObjective">
