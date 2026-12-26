@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/styles.css?v=20261226a">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 </head>
-<body>
+<body data-theme="light">
 
 <!-- ============ AUTH SCREEN ============ -->
 <section id="authScreen" class="auth-screen">
@@ -182,6 +182,7 @@
     <!-- ---------- DASHBOARD ---------- -->
     <section class="page active-page" id="dashboard">
       <div id="roleHome" class="lab-card role-home" hidden></div>
+      <div id="notifyCard" class="lab-card" hidden></div>
       <div class="teacher-dash" id="teacherDash" hidden>
         <div class="welcome-row">
           <div><p class="eyebrow">Educator workspace</p><h1>Welcome, <span>teacher</span>.</h1><p class="muted">Manage your question bank and prepare printable papers.</p></div>
@@ -1230,15 +1231,38 @@
           <button type="button" class="admin-chip" data-stab="overview">Overview</button>
           <button type="button" class="admin-chip" data-stab="teachers">Teachers</button>
           <button type="button" class="admin-chip" data-stab="department">My department</button>
-          <button type="button" class="admin-chip" data-stab="students">Students</button>
+          <button type="button" class="admin-chip" data-stab="reports">Attendance &amp; tests</button>
           <button type="button" class="admin-chip" data-stab="departments">Departments</button>
           <button type="button" class="admin-chip" data-stab="growth">Growth</button>
           <button type="button" class="admin-chip principal-only" data-stab="codes" hidden>Joining codes</button>
           <button type="button" class="admin-chip" data-stab="subscription">Subscription</button>
         </div>
-        <div class="stab" id="stab-overview"><p id="overviewBody" class="muted"></p></div>
+        <div class="stab" id="stab-overview"><p id="overviewBody" class="muted"></p>
+          <div class="lab-card apply-form" id="schoolProfileBox" hidden>
+            <h3>School profile</h3>
+            <label>School name<input id="schoolEditName" maxlength="150"></label>
+            <label>Location<input id="schoolEditLocation" maxlength="150"></label>
+            <button type="button" class="primary-button" id="saveSchoolProfile">Save profile</button>
+            <p id="schoolEditMsg" class="lab-out" role="status"></p>
+          </div>
+        </div>
         <div class="stab" id="stab-teachers" hidden><div id="schoolMembers" class="feedback-list"></div></div>
         <div class="stab" id="stab-department" hidden><div id="deptMembers" class="feedback-list"></div><p class="muted small">Teachers in your department. Growth for your department is under Growth.</p></div>
+        <div class="stab" id="stab-reports" hidden>
+          <div id="reportsBox" class="feedback-list"></div>
+          <div class="ai-actions"><button type="button" class="primary-button" id="exportReport">Export school report (PDF)</button></div>
+          <p class="muted small">Tap Export, then choose Save as PDF in the print menu.</p>
+          <div id="recBox" class="feedback-list"></div>
+          <form id="recForm" class="lab-card apply-form" hidden>
+            <h3>Send a recommendation</h3>
+            <label>Your recommendation for the principal and VP<textarea id="recBody" rows="4" maxlength="1000"></textarea></label>
+            <button type="submit" class="primary-button">Send recommendation</button>
+            <p id="recMsg" class="lab-out" role="status"></p>
+          </form>
+          <h2 class="practice-h">Students</h2>
+          <div id="studentsBox" class="ai-actions"></div>
+          <div id="studentDetail" class="lab-card" hidden></div>
+        </div>
         <div class="stab" id="stab-students" hidden>
           <div class="lab-card"><span class="soon-badge">Coming with classes</span><p class="muted">Student records for your department open once classes are set up and students are linked to their teachers.</p></div>
         </div>
@@ -1310,7 +1334,15 @@
       <div id="testList" class="feedback-list"></div>
       <div id="testDetail" class="lab-card" hidden>
         <h3 id="testDetailTitle"></h3>
-        <p class="muted small">Pick your multiple-choice questions from the question bank (at least 20).</p>
+        <p class="muted small">Pick your multiple-choice questions from the question bank, generate them with AI, or do both. A test needs at least 20.</p>
+        <div id="aiTestBox" class="lab-card apply-form" hidden>
+          <h3>Or generate questions with AI</h3>
+          <label>Topic<input id="aiTestTopic" maxlength="100" placeholder="e.g. Fractions"></label>
+          <label>Difficulty<select id="aiTestDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
+          <label>How many questions (20 to 40)<input id="aiTestCount" type="number" min="20" max="40" value="20"></label>
+          <button type="button" class="primary-button" id="aiTestGo">Generate and add to this test</button>
+          <p id="aiTestMsg" class="lab-out" role="status"></p>
+        </div>
         <div id="qPicker" class="feedback-list"></div>
         <div class="ai-actions"><button type="button" class="primary-button" id="saveQuestions">Save questions</button><button type="button" class="primary-button" id="publishTest">Publish test</button></div>
         <p id="testQMsg" class="lab-out" role="status"></p>
@@ -1486,6 +1518,64 @@
 <div id="printArea" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<div id="gateOverlay" class="gate-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <div id="gateTeacher" hidden>
+      <p class="eyebrow">Step 1 of 1</p>
+      <h2 id="gateTitle">Teacher registration</h2>
+      <p class="muted">Complete this form to continue. Your teacher access opens after an administrator approves it.</p>
+      <form id="gtForm" class="apply-form">
+        <div class="t-grid">
+          <label>Full name<input id="gtName" required maxlength="100"></label>
+          <label>Phone number<input id="gtPhone" type="tel" required maxlength="20"></label>
+          <label>Email<input id="gtEmail" type="email" required maxlength="120"></label>
+          <label>School<input id="gtSchool" required maxlength="150"></label>
+          <label>Your role<input id="gtRole" required maxlength="100" placeholder="e.g. Mathematics teacher"></label>
+          <label>Years of teaching<input id="gtYears" type="number" min="0" max="60" required></label>
+        </div>
+        <label>Subjects you teach<input id="gtSubjects" required maxlength="200"></label>
+        <label>Classes you teach<input id="gtClasses" required maxlength="200"></label>
+        <label>Why do you want to join Kene Math AI? (at least 10 characters)<textarea id="gtReason" rows="4" required minlength="10" maxlength="1000"></textarea></label>
+        <label>Reference name (optional)<input id="gtRefName" maxlength="100"></label>
+        <label>Reference contact (optional)<input id="gtRefContact" maxlength="120"></label>
+        <label class="timed"><input id="gtConfirm" type="checkbox"> I confirm the information above is accurate.</label>
+        <button class="primary-button" type="submit">Submit for approval</button>
+        <p id="gtMsg" class="lab-out" role="status"></p>
+      </form>
+    </div>
+    <div id="gatePrincipal" hidden>
+      <p class="eyebrow">Step 1 of 1</p>
+      <h2>Principal registration</h2>
+      <p class="muted">Complete this form to continue. Your school dashboard opens after an administrator approves your school.</p>
+      <form id="gpForm" class="apply-form">
+        <div class="t-grid">
+          <label>Full name<input id="gpName" required maxlength="100"></label>
+          <label>Phone number<input id="gpPhone" type="tel" required maxlength="20"></label>
+          <label>Email<input id="gpEmail" type="email" required maxlength="120"></label>
+          <label>School name<input id="gpSchool" required maxlength="150"></label>
+          <label>School location<input id="gpLocation" required maxlength="150"></label>
+          <label>Years of experience<input id="gpYears" type="number" min="0" max="60" required></label>
+        </div>
+        <label>Why do you want to lead this school? (at least 10 characters)<textarea id="gpReason" rows="4" required minlength="10" maxlength="1000"></textarea></label>
+        <label class="timed"><input id="gpConfirm" type="checkbox"> I confirm the information above is accurate.</label>
+        <button class="primary-button" type="submit">Submit for approval</button>
+        <p id="gpMsg" class="lab-out" role="status"></p>
+      </form>
+    </div>
+    <div id="gateWaiting" hidden>
+      <h2 id="gwTitle">Waiting for approval</h2>
+      <p id="gwText" class="muted"></p>
+      <div id="gpEditBox" hidden class="apply-form">
+        <p class="muted small">Teacher settings stay locked until approval. You can correct your school details while you wait.</p>
+        <label>School name<input id="gpEditName" maxlength="150"></label>
+        <label>School location<input id="gpEditLocation" maxlength="150"></label>
+        <button type="button" class="primary-button" id="gpEditSave">Save school details</button>
+        <p id="gpEditMsg" class="lab-out" role="status"></p>
+      </div>
+      <button type="button" class="text-button" id="gateLogout">Log out</button>
+    </div>
+  </div>
+</div>
 <script src="/supabase-config.js?v=20261226a"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>

@@ -31,7 +31,7 @@ body[data-theme="light"]{
   --line:#d2dce7;
   --white:#14253b;
   --muted:#52657c;
-  --cyan:#0a8fa0;
+  --cyan:#07707e;
   --green:#14865a;
   --gold:#7d5a0c;
   --red:#c42b2b;
@@ -951,7 +951,7 @@ body.is-teacher .school-nav,body.is-school .school-nav,body.is-principal-applica
 
 /* Rank colours: buttons use the rank's primary colour; text uses its accent */
 :root{--cyan-rgb:18,217,233;--theme-primary:#12d9e9}
-body[data-theme="light"]{--cyan-rgb:10,143,160;--theme-primary:#0a8fa0}
+body[data-theme="light"]{--cyan-rgb:7,112,126;--theme-primary:#08707f}
 .primary-button{background:var(--theme-primary)!important;color:#fff!important;box-shadow:0 12px 28px -14px var(--theme-primary)}
 
 /* Role panel on the Dashboard */
@@ -987,3 +987,58 @@ body[data-theme="light"] .hero-card .math-art{opacity:.45}
 .pie-row{display:flex;align-items:center;gap:8px;font-size:14px}
 .pie-swatch{width:12px;height:12px;border-radius:3px;flex-shrink:0}
 .pie-explain{max-width:340px;font-size:13px;color:var(--muted);text-align:left;margin:4px 0 0}
+
+/* Registration gate: covers the whole app until the account is approved */
+.gate-overlay{position:fixed;inset:0;z-index:2000;background:var(--bg);overflow-y:auto;display:grid;place-items:start center;padding:16px}
+.gate-overlay[hidden]{display:none}
+.gate-card{width:100%;max-width:560px;padding:20px;border-radius:20px;background:var(--panel);border:1px solid var(--line);margin:12px 0}
+.gate-card h2{margin:6px 0 8px}
+
+/* Light theme: notices keep strong contrast (dark text on a soft tint) */
+body[data-theme="light"] .notice{background:#e4f4f7;border-color:#8fd0da;color:#1f3442}
+body[data-theme="light"] .notice b{color:#0a6f7e}
+
+/* ---------- Phase B: section designs in light mode ----------
+   Each section keeps its colour identity. The active rank theme sets --theme-primary and --cyan,
+   so principals and VPs show gold, teachers and the admin board show their own accents. */
+body[data-theme="light"] .page-heading{border-left:4px solid var(--theme-primary);padding-left:14px;margin-bottom:16px}
+body[data-theme="light"] .page-heading h1 span{color:var(--cyan)}
+body[data-theme="light"] .page-heading .eyebrow{color:var(--cyan)}
+body[data-theme="light"] .feature-card{background:#ffffff;border:1px solid #d3e2ee;box-shadow:0 10px 24px -18px rgba(20,40,70,.40)}
+body[data-theme="light"] .feature-card strong{color:#0c2634}
+body[data-theme="light"] .feature-card small{color:#3d5566}
+body[data-theme="light"] .feature-icon.cyan{background:rgba(var(--cyan-rgb),.14);color:var(--cyan)}
+body[data-theme="light"] .feature-icon.blue{background:rgba(29,78,216,.12);color:#1d4ed8}
+body[data-theme="light"] .feature-icon.gold{background:rgba(166,107,8,.14);color:#8a5a06}
+body[data-theme="light"] .lab-card,
+body[data-theme="light"] .role-home,
+body[data-theme="light"] .admin-card,
+body[data-theme="light"] .member-card,
+body[data-theme="light"] .feedback-item,
+body[data-theme="light"] .setting-row,
+body[data-theme="light"] .pie-wrap{background:#ffffff;border:1px solid #d3e2ee}
+body[data-theme="light"] .admin-card h3,
+body[data-theme="light"] .role-home h3,
+body[data-theme="light"] .member-card h3{color:var(--cyan)}
+body[data-theme="light"] .admin-chip{background:#f3f8fb;color:#0c2634;border-color:#c5d7e4}
+body[data-theme="light"] .admin-chip:hover{border-color:var(--cyan)}
+body[data-theme="light"] .soon-badge{background:#fff7e6;color:#7a4f05;border-color:#e0b35a}
+body[data-theme="light"] .ai-bar{background:#f3f8fb;border-color:#c5d7e4;color:#0c2634}
+body[data-theme="light"] .pie-explain{color:#3d5566}
+body[data-theme="light"] .pie-row{color:#0c2634}
+body[data-theme="light"] .school-tabs .admin-chip{font-weight:600}
+
+/* Smooth switch between light and dark */
+body,.lab-card,.feature-card,.admin-card,.feedback-item,.setting-row,.notice,.topbar,.sidebar,.pie-wrap,.member-card{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+@media (prefers-reduced-motion: reduce){body,.lab-card,.feature-card,.admin-card,.feedback-item,.setting-row,.notice,.topbar,.sidebar,.pie-wrap,.member-card{transition:none}}
+
+/* Contrast fixes: the calculator's equals key and white text on light buttons */
+#calcGo{color:#04222b!important;font-weight:700}
+body[data-theme="light"] #calcGo{color:#ffffff!important}
+body[data-theme="light"] .primary-button{background:var(--theme-primary)!important;color:#ffffff!important}
+/* Contrast: equals key in both themes, and icon tints in light mode */
+.key.eq,#calcGo{background:var(--theme-primary)!important;color:#04222b!important}
+body[data-theme="light"] .key.eq,body[data-theme="light"] #calcGo{color:#ffffff!important}
+body[data-theme="light"] .feature-icon{color:#07515c}
+body[data-theme="light"] .feature-icon.gold{color:#6b4505}
+body[data-theme="light"] .feature-icon.blue{color:#1e3fa0}
