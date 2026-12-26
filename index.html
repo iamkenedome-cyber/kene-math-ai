@@ -1225,6 +1225,8 @@
         <div class="school-tabs">
           <button type="button" class="admin-chip" data-stab="overview">Overview</button>
           <button type="button" class="admin-chip" data-stab="teachers">Teachers</button>
+          <button type="button" class="admin-chip" data-stab="department">My department</button>
+          <button type="button" class="admin-chip" data-stab="students">Students</button>
           <button type="button" class="admin-chip" data-stab="departments">Departments</button>
           <button type="button" class="admin-chip" data-stab="growth">Growth</button>
           <button type="button" class="admin-chip principal-only" data-stab="codes" hidden>Joining codes</button>
@@ -1232,6 +1234,10 @@
         </div>
         <div class="stab" id="stab-overview"><p id="overviewBody" class="muted"></p></div>
         <div class="stab" id="stab-teachers" hidden><div id="schoolMembers" class="feedback-list"></div></div>
+        <div class="stab" id="stab-department" hidden><div id="deptMembers" class="feedback-list"></div><p class="muted small">Teachers in your department. Growth for your department is under Growth.</p></div>
+        <div class="stab" id="stab-students" hidden>
+          <div class="lab-card"><span class="soon-badge">Coming with classes</span><p class="muted">Student records for your department open once classes are set up and students are linked to their teachers.</p></div>
+        </div>
         <div class="stab" id="stab-departments" hidden>
           <div class="lab-card apply-form">
             <label>New department name<input id="deptName" maxlength="60" placeholder="e.g. Sciences"></label>
