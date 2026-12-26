@@ -876,13 +876,11 @@
       <div class="page-heading">
         <p class="eyebrow">Admin · User Management</p>
         <h1>Students</h1>
-        <p class="muted">View, search and manage student accounts.</p>
       </div>
-      <div class="lab-card">
-        <span class="soon-badge">Connected later</span>
-        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
-        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
-      </div>
+      <div class="ai-actions"><input id="studentSearch" placeholder="Search by name" maxlength="60"><button type="button" class="primary-button" id="studentSearchGo">Search</button></div>
+      <div id="studentList" class="feedback-list"></div>
+      <p class="muted small">Email addresses and private AI conversations are never shown here.</p>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
     </section>
 
     <section class="page" id="admin-teachers">
@@ -901,6 +899,9 @@
         <h1>Schools</h1>
         <p class="muted">Principal applications. Approving one creates their school.</p>
       </div>
+      <h2 class="practice-h">Schools</h2>
+      <div id="schoolsList" class="feedback-list"><p class="muted">Loading…</p></div>
+      <h2 class="practice-h">Principal applications</h2>
       <div id="principalApps" class="feedback-list"><p class="muted">Loading…</p></div>
       <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
     </section>
@@ -935,13 +936,10 @@
       <div class="page-heading">
         <p class="eyebrow">Admin · Academic Management</p>
         <h1>Student Performance</h1>
-        <p class="muted">See how learners are doing by topic and class.</p>
       </div>
-      <div class="lab-card">
-        <span class="soon-badge">Connected later</span>
-        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
-        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
-      </div>
+      <div id="performanceBox" class="feedback-list"></div>
+      <p class="muted small">Averages come from practice sets across the whole platform.</p>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
     </section>
 
     <section class="page" id="admin-ai-control">
@@ -959,15 +957,12 @@
 
     <section class="page" id="admin-ai-usage">
       <div class="page-heading">
-        <p class="eyebrow">Admin · Ai Management</p>
+        <p class="eyebrow">Admin · AI Management</p>
         <h1>AI Usage &amp; Monitoring</h1>
-        <p class="muted">Track AI requests, daily limits and errors.</p>
       </div>
-      <div class="lab-card">
-        <span class="soon-badge">Connected later</span>
-        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
-        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
-      </div>
+      <div id="usageBox" class="feedback-list"></div>
+      <p class="muted small">Requests per feature over the last seven days. Daily limits protect the AI budget.</p>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
     </section>
 
     <section class="page" id="admin-subscriptions">
@@ -1016,6 +1011,8 @@
         <p class="muted">Only the Super Admin can add or remove admins. Every change is recorded.</p>
       </div>
       <div id="adminTeam" class="feedback-list"><p class="muted">Loading…</p></div>
+      <h2 class="practice-h">Audit log</h2>
+      <div id="auditList" class="feedback-list"><p class="muted">Loading…</p></div>
       <form id="adminTeamForm" class="lab-card apply-form" hidden>
         <label>Email of an existing account to make admin<input id="adminEmail" type="email" maxlength="120"></label>
         <button type="button" class="primary-button" id="grantAdmin">Make admin</button>
@@ -1028,13 +1025,10 @@
       <div class="page-heading">
         <p class="eyebrow">Admin · System</p>
         <h1>Database &amp; Backups</h1>
-        <p class="muted">Backup status and data export.</p>
       </div>
-      <div class="lab-card">
-        <span class="soon-badge">Connected later</span>
-        <p class="muted">This page is part of the admin board. Its working functions will be connected in the next stage.</p>
-        <button type="button" class="text-button" data-go="admin-home">← Back to Control Centre</button>
-      </div>
+      <div id="countsBox" class="feedback-list"></div>
+      <div class="lab-card"><p class="muted">Automatic backups are handled by Supabase. Check them in the Supabase dashboard under Database, then Backups.</p></div>
+      <button type="button" class="text-button" data-go="admin-home">← Back to Admin Dashboard</button>
     </section>
 
     <section class="page" id="admin-health">
@@ -1368,6 +1362,49 @@
       <button type="button" class="text-button" data-go="dashboard">← Back to Dashboard</button>
     </section>
 
+    <!-- ---------- SNAP TO PDF (teachers) ---------- -->
+    <section class="page" id="snap">
+      <div class="page-heading">
+        <p class="eyebrow">Teachers</p>
+        <h1>Snap to <span>PDF</span></h1>
+        <p class="muted">Take photos of printed pages, arrange them, then save one PDF. Pictures are kept on your phone, not on our server.</p>
+      </div>
+      <div class="lab-card apply-form">
+        <div class="ai-actions">
+          <label class="primary-button snap-btn">Take photo<input id="snapCamera" type="file" accept="image/*" capture="environment" hidden></label>
+          <label class="primary-button snap-btn">From gallery<input id="snapGallery" type="file" accept="image/*" multiple hidden></label>
+        </div>
+        <p class="muted small">Tip: lay the page flat in good light, and keep all four edges in the photo.</p>
+        <p id="snapMsg" class="lab-out" role="status"></p>
+      </div>
+      <div id="snapPages" class="snap-pages"></div>
+      <div id="snapEditor" class="lab-card" hidden>
+        <h3>Edit page <span id="snapPageNo"></span></h3>
+        <div class="ai-actions">
+          <button type="button" class="admin-chip" id="snapRotate">Rotate ↻</button>
+          <button type="button" class="admin-chip" id="snapUp">Move up</button>
+          <button type="button" class="admin-chip" id="snapDown">Move down</button>
+          <button type="button" class="admin-chip" id="snapDelete">Delete page</button>
+        </div>
+        <label>Crop top <span id="snapTopV">0</span>%<input id="snapTop" type="range" min="0" max="30" value="0"></label>
+        <label>Crop bottom <span id="snapBottomV">0</span>%<input id="snapBottom" type="range" min="0" max="30" value="0"></label>
+        <label>Crop left <span id="snapLeftV">0</span>%<input id="snapLeft" type="range" min="0" max="30" value="0"></label>
+        <label>Crop right <span id="snapRightV">0</span>%<input id="snapRight" type="range" min="0" max="30" value="0"></label>
+        <canvas id="snapPreviewCanvas" class="snap-canvas"></canvas>
+      </div>
+      <div id="snapExport" class="lab-card apply-form" hidden>
+        <h3>Save your PDF</h3>
+        <label>File name<input id="snapName" maxlength="80" value="scanned-document"></label>
+        <div class="ai-actions">
+          <button type="button" class="primary-button" id="snapSave">Save PDF</button>
+          <button type="button" class="admin-chip" id="snapShare">Share</button>
+          <button type="button" class="admin-chip" id="snapPrint">Print</button>
+        </div>
+        <p id="snapExportMsg" class="lab-out" role="status"></p>
+      </div>
+      <button type="button" class="text-button" data-go="tools">← Back to Teacher Tools</button>
+    </section>
+
     <!-- ---------- TEACHER TOOLS HUB ---------- -->
     <section class="page" id="tools">
       <div class="page-heading">
@@ -1377,6 +1414,7 @@
       </div>
       <div class="feature-grid">
         <button class="feature-card" type="button" data-go="tool-theory"><span class="feature-icon cyan">✎</span><strong>Manual Theory Question Creator</strong><small>Write your own theory questions, one at a time.</small><span class="tool-badge ready">Ready</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="snap"><span class="feature-icon cyan">▣</span><strong>Snap to PDF</strong><small>Scan printed pages with your camera and save them as one PDF.</small><span class="card-arrow">↗</span></button>
         <button class="feature-card" type="button" data-go="tool-bank"><span class="feature-icon cyan">▤</span><strong>Question Bank</strong><small>Save, organise, search and reuse your questions.</small><span class="tool-badge ready">Ready</span><span class="card-arrow">↗</span></button>
         <button class="feature-card" type="button" data-go="tool-paper"><span class="feature-icon cyan">▣</span><strong>Examination Paper Builder</strong><small>Combine questions into a professional examination paper.</small><span class="tool-badge partial">Partly ready</span><span class="card-arrow">↗</span></button>
         <button class="feature-card" type="button" data-go="tool-answers"><span class="feature-icon cyan">✓</span><strong>Answer Key Generator</strong><small>Generate separate answers and explanations for each paper.</small><span class="soon-badge">Coming soon</span><span class="card-arrow">↗</span></button>

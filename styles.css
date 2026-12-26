@@ -1042,3 +1042,12 @@ body[data-theme="light"] .key.eq,body[data-theme="light"] #calcGo{color:#ffffff!
 body[data-theme="light"] .feature-icon{color:#07515c}
 body[data-theme="light"] .feature-icon.gold{color:#6b4505}
 body[data-theme="light"] .feature-icon.blue{color:#1e3fa0}
+
+/* Snap to PDF */
+.snap-btn{position:relative;display:inline-grid;place-items:center;cursor:pointer;padding:12px 18px}
+.snap-pages{display:flex;gap:10px;overflow-x:auto;padding:8px 2px;margin:10px 0}
+.snap-thumb{flex:0 0 auto;display:grid;justify-items:center;gap:4px;padding:6px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--white);cursor:pointer}
+.snap-thumb.active{border-color:var(--cyan)}
+.snap-thumb-img{max-width:110px;max-height:150px;border-radius:6px;background:#fff}
+.snap-thumb span{font-size:12px}
+.snap-canvas{width:100%;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;margin-top:10px}
