@@ -96,6 +96,8 @@
       <button class="nav-link teacher-nav" data-page="tools" hidden><span>⚒</span>Teacher Tools</button>
       <button class="nav-link" data-page="teacher"><span>✎</span>Teacher Question Centre</button>
       <button class="nav-link teacher-nav" data-page="setObjective" hidden><span>☑</span>Set Objective Questions</button>
+      <button class="nav-link teacher-nav" data-page="attendance" hidden><span>✔</span>Class Attendance</button>
+      <button class="nav-link teacher-nav" data-page="assessments" hidden><span>✎</span>Tests &amp; Results</button>
       <button class="nav-link teacher-nav" data-page="setTheory" hidden><span>✍</span>Set Theory Questions</button>
     </nav>
 
@@ -142,6 +144,7 @@
       <button class="nav-link" data-page="about"><span>ⓘ</span>About KeneTech</button>
       <button class="nav-link" data-page="membership"><span>★</span>Membership</button>
       <button class="nav-link" data-page="feedback"><span>✉</span>Support &amp; Feedback</button>
+      <button class="nav-link" data-page="mytests" data-edu-hide><span>✔</span>My Tests &amp; Attendance</button>
       <button class="nav-link school-nav" data-page="school"><span>⌂</span>My School</button>
       <button class="nav-link" data-page="settings"><span>⚙</span>Settings</button>
     </nav>
@@ -1264,6 +1267,72 @@
           <div class="lab-card"><span class="soon-badge">Available from April 1</span><p class="muted">School subscriptions — Available from April 1.</p></div>
         </div>
       </div>
+      <button type="button" class="text-button" data-go="dashboard">← Back to Dashboard</button>
+    </section>
+
+    <!-- ---------- CLASS ATTENDANCE (teachers) ---------- -->
+    <section class="page" id="attendance">
+      <div class="page-heading"><p class="eyebrow">Teachers</p><h1>Class <span>Attendance</span></h1><p class="muted">Lessons happen in your school WhatsApp group. Record attendance here.</p></div>
+      <form id="regForm" class="lab-card apply-form">
+        <h3>New attendance register</h3>
+        <label>Class<select id="regClass"></select></label>
+        <label>Subject<input id="regSubject" maxlength="60" placeholder="e.g. Mathematics"></label>
+        <button class="primary-button" type="submit">Create register</button>
+        <p id="regMsg" class="lab-out" role="status"></p>
+      </form>
+      <div id="regList" class="feedback-list"></div>
+      <div id="regDetail" class="lab-card" hidden>
+        <h3 id="regTitle"></h3>
+        <label>Lesson date<input id="markDate" type="date"></label>
+        <div id="roster" class="feedback-list"></div>
+        <div class="ai-actions"><button type="button" class="primary-button" id="saveAttendance">Save attendance</button><button type="button" class="text-button" id="showSummary">Summary</button></div>
+        <p id="markMsg" class="lab-out" role="status"></p>
+        <div id="summaryBox" class="feedback-list"></div>
+      </div>
+      <button type="button" class="text-button" data-go="dashboard">← Back to Dashboard</button>
+    </section>
+
+    <!-- ---------- TESTS AND RESULTS (teachers) ---------- -->
+    <section class="page" id="assessments">
+      <div class="page-heading"><p class="eyebrow">Teachers</p><h1>Tests <span>&amp; Results</span></h1><p class="muted">A test needs at least 20 questions, a time limit and a deadline.</p></div>
+      <form id="testForm" class="lab-card apply-form">
+        <h3>New test</h3>
+        <label>Attendance register<select id="testRegister"></select></label>
+        <label>Title<input id="testTitle" maxlength="120"></label>
+        <label>Subject<input id="testSubject" maxlength="60"></label>
+        <label>Instructions (optional)<textarea id="testInstructions" rows="3" maxlength="600"></textarea></label>
+        <label>Time limit (minutes, 5 to 180)<input id="testMinutes" type="number" min="5" max="180" value="30"></label>
+        <label>Opens<input id="testOpens" type="datetime-local"></label>
+        <label>Deadline<input id="testCloses" type="datetime-local"></label>
+        <button class="primary-button" type="submit">Create test</button>
+        <p id="testMsg" class="lab-out" role="status"></p>
+      </form>
+      <div id="testList" class="feedback-list"></div>
+      <div id="testDetail" class="lab-card" hidden>
+        <h3 id="testDetailTitle"></h3>
+        <p class="muted small">Pick your multiple-choice questions from the question bank (at least 20).</p>
+        <div id="qPicker" class="feedback-list"></div>
+        <div class="ai-actions"><button type="button" class="primary-button" id="saveQuestions">Save questions</button><button type="button" class="primary-button" id="publishTest">Publish test</button></div>
+        <p id="testQMsg" class="lab-out" role="status"></p>
+        <div id="resultsBox" class="feedback-list"></div>
+      </div>
+      <button type="button" class="text-button" data-go="dashboard">← Back to Dashboard</button>
+    </section>
+
+    <!-- ---------- MY TESTS AND ATTENDANCE (students) ---------- -->
+    <section class="page" id="mytests">
+      <div class="page-heading"><p class="eyebrow">Your class</p><h1>My Tests <span>&amp; Attendance</span></h1><p class="muted">Join your class with your teacher's code, then take tests when they open.</p></div>
+      <form id="joinRegForm" class="lab-card apply-form">
+        <h3>Join your class</h3>
+        <label>Class code from your teacher<input id="joinRegCode" maxlength="20" autocomplete="off"></label>
+        <button class="primary-button" type="submit">Join class</button>
+        <p id="joinRegMsg" class="lab-out" role="status"></p>
+      </form>
+      <h2 class="practice-h">My attendance</h2>
+      <div id="myAttendance" class="feedback-list"></div>
+      <h2 class="practice-h">My tests</h2>
+      <div id="myTests" class="feedback-list"></div>
+      <div id="testPlayer" class="lab-card" hidden></div>
       <button type="button" class="text-button" data-go="dashboard">← Back to Dashboard</button>
     </section>
 

@@ -974,3 +974,16 @@ body[data-theme="light"] .hero-copy h2{color:#0c2634}
 body[data-theme="light"] .hero-copy p{color:#3d5566}
 body[data-theme="light"] .hero-card .tag{color:var(--cyan)}
 body[data-theme="light"] .hero-card .math-art{opacity:.45}
+
+/* Tests and attendance: small layout helpers */
+.setting-row input[type=checkbox],.setting-row input[type=radio]{width:auto;margin-right:8px}
+#testPlayer .feedback-item{margin-top:8px}
+
+/* Pie charts for results */
+.pie-wrap{display:grid;justify-items:center;gap:8px;margin:10px 0;text-align:center}
+.pie-wrap h4{margin:0;color:var(--cyan)}
+.pie-svg{width:180px;height:180px;max-width:60vw}
+.pie-legend{display:grid;gap:6px;width:100%;max-width:340px;text-align:left}
+.pie-row{display:flex;align-items:center;gap:8px;font-size:14px}
+.pie-swatch{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.pie-explain{max-width:340px;font-size:13px;color:var(--muted);text-align:left;margin:4px 0 0}
