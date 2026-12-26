@@ -82,9 +82,9 @@
     <nav class="main-nav">
       <button class="nav-link active" data-page="dashboard"><span>⌂</span>Dashboard</button>
       <button class="nav-link" data-page="tutor"><span>✳</span>AI Math Tutor</button>
-      <button class="nav-link" data-page="learning"><span>▤</span>Learning Centre</button>
-      <button class="nav-link" data-page="practice"><span>◈</span>Practice Centre</button>
-      <button class="nav-link" data-page="exams"><span>▣</span>Exam Preparation</button>
+      <button class="nav-link" data-page="learning" data-edu-hide><span>▤</span>Learning Centre</button>
+      <button class="nav-link" data-page="practice" data-edu-hide><span>◈</span>Practice Centre</button>
+      <button class="nav-link" data-page="exams" data-edu-hide><span>▣</span>Exam Preparation</button>
       <button class="nav-link" data-page="lab"><span>ƒ</span>Math Laboratory</button>
       <button class="nav-link" data-page="formulas"><span>∑</span>Formula Book</button>
       <button class="nav-link" data-page="results"><span>▥</span>My Results</button>
@@ -178,6 +178,7 @@
 
     <!-- ---------- DASHBOARD ---------- -->
     <section class="page active-page" id="dashboard">
+      <div id="roleHome" class="lab-card role-home" hidden></div>
       <div class="teacher-dash" id="teacherDash" hidden>
         <div class="welcome-row">
           <div><p class="eyebrow">Educator workspace</p><h1>Welcome, <span>teacher</span>.</h1><p class="muted">Manage your question bank and prepare printable papers.</p></div>
@@ -229,14 +230,14 @@
       </div>
       <div class="feature-grid">
         <button class="feature-card" type="button" data-go="tutor"><span class="feature-icon cyan">✳</span><strong>AI Math Tutor</strong><small>Get clear, step-by-step help.</small><span class="card-arrow">↗</span></button>
-        <button class="feature-card" type="button" data-go="learning"><span class="feature-icon blue">▤</span><strong>Learning Centre</strong><small>Explore topics by class and level.</small><span class="card-arrow">↗</span></button>
-        <button class="feature-card" type="button" data-go="practice"><span class="feature-icon purple">◈</span><strong>Practice Centre</strong><small>Strengthen your maths skills.</small><span class="card-arrow">↗</span></button>
-        <button class="feature-card" type="button" data-go="exams"><span class="feature-icon gold">▣</span><strong>Exam Preparation</strong><small>Prepare with focused revision.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="learning" data-edu-hide><span class="feature-icon blue">▤</span><strong>Learning Centre</strong><small>Explore topics by class and level.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="practice" data-edu-hide><span class="feature-icon purple">◈</span><strong>Practice Centre</strong><small>Strengthen your maths skills.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" type="button" data-go="exams" data-edu-hide><span class="feature-icon gold">▣</span><strong>Exam Preparation</strong><small>Prepare with focused revision.</small><span class="card-arrow">↗</span></button>
         <button class="feature-card" type="button" data-go="lab"><span class="feature-icon green">ƒ</span><strong>Math Laboratory</strong><small>Explore useful maths tools.</small><span class="card-arrow">↗</span></button>
         <button class="feature-card" type="button" data-go="teacher"><span class="feature-icon cyan">✎</span><strong>Teacher Question Centre</strong><small>Create, organise and print questions.</small><span class="card-arrow">↗</span></button>
       </div>
 
-      <div class="lab-card" style="margin-bottom:14px"><span class="soon-badge">Coming soon</span><h3>Leaderboard</h3><p class="muted small">See how you rank among learners. Coming later.</p></div>
+      <div class="lab-card" data-edu-hide style="margin-bottom:14px"><span class="soon-badge">Coming soon</span><h3>Leaderboard</h3><p class="muted small">See how you rank among learners. Coming later.</p></div>
       <p class="bottom-note"><span>✦</span> Small steps today can lead to big progress tomorrow.</p>
 
 

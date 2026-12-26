@@ -953,3 +953,24 @@ body.is-teacher .school-nav,body.is-school .school-nav,body.is-principal-applica
 :root{--cyan-rgb:18,217,233;--theme-primary:#12d9e9}
 body[data-theme="light"]{--cyan-rgb:10,143,160;--theme-primary:#0a8fa0}
 .primary-button{background:var(--theme-primary)!important;color:#fff!important;box-shadow:0 12px 28px -14px var(--theme-primary)}
+
+/* Role panel on the Dashboard */
+.role-home{margin-bottom:14px}
+.role-home h3{margin:0 0 4px;color:var(--cyan)}
+.role-home .school-tabs{margin-top:10px}
+
+/* Educators: no Learning Centre, Practice Centre, Exam Preparation or Leaderboard */
+.is-educator [data-edu-hide]{display:none!important}
+
+/* Light theme: the study-partner card is light, with dark text that reads clearly */
+body[data-theme="light"] .hero-card{
+  background:
+    radial-gradient(circle at 74% 42%,rgba(var(--cyan-rgb),.16),transparent 55%),
+    linear-gradient(135deg,#ffffff 0%,#eef6fb 100%);
+  border:1px solid rgba(var(--cyan-rgb),.45);
+  box-shadow:0 0 0 1px rgba(var(--cyan-rgb),.10),0 16px 40px -20px rgba(20,40,70,.30);
+}
+body[data-theme="light"] .hero-copy h2{color:#0c2634}
+body[data-theme="light"] .hero-copy p{color:#3d5566}
+body[data-theme="light"] .hero-card .tag{color:var(--cyan)}
+body[data-theme="light"] .hero-card .math-art{opacity:.45}
