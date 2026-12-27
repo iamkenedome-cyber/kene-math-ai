@@ -411,8 +411,41 @@
         </div>
       </div>
       <div class="lab-grid">
-        <div class="lab-card"><span class="soon-badge">Coming soon</span><h3>Graph plotter</h3><p class="muted small">Plot equations and see their graphs.</p></div>
-        <div class="lab-card"><span class="soon-badge">Coming soon</span><h3>Geometry tools</h3><p class="muted small">Construct and measure shapes step by step.</p></div>
+        <div class="lab-card">
+          <h3>Graph plotter</h3>
+          <p class="muted small">Type a formula using x, for example x^2 - 3*x + 2 or sin(x). Angles are in radians here.</p>
+          <label>y =<input id="plotExpr" maxlength="120" placeholder="x^2 - 3*x + 2" autocomplete="off"></label>
+          <div class="t-grid">
+            <label>x from<input id="plotXmin" type="number" value="-10"></label>
+            <label>x to<input id="plotXmax" type="number" value="10"></label>
+          </div>
+          <button type="button" class="primary-button" id="plotGo">Draw graph</button>
+          <p id="plotMsg" class="lab-out" role="status"></p>
+          <canvas id="plotCanvas" class="plot-canvas" width="600" height="400"></canvas>
+        </div>
+        <div class="lab-card">
+          <h3>Geometry tools</h3>
+          <p class="muted small">Work out the missing parts of a shape.</p>
+          <h4>Triangle from three sides</h4>
+          <div class="t-grid">
+            <label>Side a<input id="triA" type="number" min="0" step="any"></label>
+            <label>Side b<input id="triB" type="number" min="0" step="any"></label>
+            <label>Side c<input id="triC" type="number" min="0" step="any"></label>
+          </div>
+          <button type="button" class="primary-button" id="triGo">Work it out</button>
+          <p id="triOut" class="lab-out" role="status"></p>
+          <h4>Circle from radius</h4>
+          <label>Radius<input id="circR" type="number" min="0" step="any"></label>
+          <button type="button" class="primary-button" id="circGo">Work it out</button>
+          <p id="circOut" class="lab-out" role="status"></p>
+          <h4>Pythagoras (right-angled triangle)</h4>
+          <div class="t-grid">
+            <label>Leg a<input id="pyA" type="number" min="0" step="any"></label>
+            <label>Leg b<input id="pyB" type="number" min="0" step="any"></label>
+          </div>
+          <button type="button" class="primary-button" id="pyGo">Find hypotenuse</button>
+          <p id="pyOut" class="lab-out" role="status"></p>
+        </div>
         <div class="lab-card"><span class="soon-badge">Coming soon</span><h3>Formula explorer</h3><p class="muted small">Explore how formulas change as values change.</p></div>
       </div>
     </section>

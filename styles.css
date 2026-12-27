@@ -1051,3 +1051,7 @@ body[data-theme="light"] .feature-icon.blue{color:#1e3fa0}
 .snap-thumb-img{max-width:110px;max-height:150px;border-radius:6px;background:#fff}
 .snap-thumb span{font-size:12px}
 .snap-canvas{width:100%;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;margin-top:10px}
+
+/* Math Laboratory: graph plotter and geometry tools */
+.plot-canvas{width:100%;max-width:600px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;margin-top:10px}
+.lab-card h4{margin:14px 0 6px}
